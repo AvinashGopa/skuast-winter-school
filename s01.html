@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Day 1 · Introduction to Python · SKUAST-K × Avyagraha Winter School</title><meta name="description" content="Day 1 of the SKUAST-Kashmir and Avyagraha winter school: introduction to Python, Google Colab, variables and operators, and a first program on crop data.">
+<title>Day 1 · Introduction to Python: Data Types and Operators · SKUAST-K × Avyagraha Winter School</title><meta name="description" content="Day 1 of the SKUAST-Kashmir and Avyagraha winter school: introduction to Python, Google Colab, variables, data types and operators, and a first program on crop data.">
 <meta name="author" content="Dr. Avinash Gopa, Avyagraha Research and Analytics LLP">
 <link rel="icon" href="assets/avyagraha_logo_blue.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="assets/site.css"></head>
 <body data-files="" data-packages="matplotlib" data-micropip="">
 <button id="menu" aria-label="Contents">☰</button>
-<nav id="side"><a class="brand" href="index.html"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha"><b>Day 1<br><span>Introduction to Python</span></b></a><a class="nbh" href="#top">Overview</a><a href="#plan">The 90-minute plan</a><div class="grp">Part A · Notes</div><a href="#n-about-this-session">About this session</a><a href="#n-1-what-is-python">1. What is Python?</a><a href="#n-2-where-do-we-write-python-google-colab-and-jupyte">2. Where do we write Python? Google Colab and Jupyter notebooks</a><a href="#n-3-your-first-line-of-code-print">3. Your first line of code: print()</a><a href="#n-4-comments">4. Comments</a><a href="#n-5-variables">5. Variables</a><a href="#n-6-every-value-has-a-type">6. Every value has a type</a><a href="#n-7-arithmetic-operators">7. Arithmetic operators</a><a href="#n-8-order-of-operations">8. Order of operations</a><a href="#n-9-assignment-operators">9. Assignment operators</a><a href="#n-10-comparison-operators">10. Comparison operators</a><a href="#n-11-logical-operators-and-or-not">11. Logical operators: and, or, not</a><a href="#n-12-your-first-program-on-crop-data">12. Your first program on crop data</a><a href="#n-13-reading-error-messages">13. Reading error messages</a><a href="#n-14-what-comes-next-and-good-habits">14. What comes next, and good habits</a><a href="#n-appendix-a-quick-reference">Appendix A. Quick reference</a><a href="#n-appendix-b-think-first-questions-with-answers">Appendix B. Think-first questions (with answers)</a><a href="#n-appendix-c-homework-before-day-2">Appendix C. Homework before Day 2</a><a href="#n-sources-and-further-reading">Sources and further reading</a><div class="grp">Part B · Practical</div><a class="nbh" href="#nbs01-1">Colab notebook · Google Colab, variables and operators</a><a href="#nbs01-1-part-1-your-environment-google-colab">Part 1 · Your environment: Google Colab</a><a href="#nbs01-1-part-2-print-comments-and-variables">Part 2 · print, comments and variables</a><a href="#nbs01-1-part-3-arithmetic-operators">Part 3 · Arithmetic operators</a><a href="#nbs01-1-part-4-assignment-operators">Part 4 · Assignment operators</a><a href="#nbs01-1-part-5-comparison-and-logical-operators">Part 5 · Comparison and logical operators</a><a href="#nbs01-1-part-6-your-first-program-on-crop-data">Part 6 · Your first program on crop data</a><a href="#nbs01-1-part-7-errors-are-messages-not-failures">Part 7 · Errors are messages, not failures</a><a href="#nbs01-1-homework-before-day-2">Homework before Day 2</a><div class="grp">Part C</div><a href="#downloads">Downloads &amp; references</a><div class="grp">More</div><a href="index.html">Winter School home</a><a href="quiz.html">📝 Practice quiz</a><a href="https://www.aviqlabs.com" target="_blank" rel="noopener">Avyagraha · aviqlabs.com</a></nav>
+<nav id="side"><a class="brand" href="index.html"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha"><b>Day 1<br><span>Introduction to Python</span></b></a><a class="nbh" href="#top">Overview</a><a href="#plan">The 90-minute plan</a><div class="grp">Part A · Notes</div><a href="#n-about-this-session">About this session</a><a href="#n-1-what-is-python">1. What is Python?</a><a href="#n-2-where-do-we-write-python-google-colab-and-jupyte">2. Where do we write Python? Google Colab and Jupyter notebooks</a><a href="#n-3-your-first-line-of-code-print">3. Your first line of code: print()</a><a href="#n-4-comments">4. Comments</a><a href="#n-5-variables">5. Variables</a><a href="#n-6-data-types">6. Data types</a><a href="#n-7-arithmetic-operators">7. Arithmetic operators</a><a href="#n-8-order-of-operations">8. Order of operations</a><a href="#n-9-assignment-operators">9. Assignment operators</a><a href="#n-10-comparison-operators">10. Comparison operators</a><a href="#n-11-logical-operators-and-or-not">11. Logical operators: and, or, not</a><a href="#n-12-your-first-program-on-crop-data">12. Your first program on crop data</a><a href="#n-13-reading-error-messages">13. Reading error messages</a><a href="#n-14-what-comes-next-and-good-habits">14. What comes next, and good habits</a><a href="#n-appendix-a-quick-reference">Appendix A. Quick reference</a><a href="#n-appendix-b-think-first-questions-with-answers">Appendix B. Think-first questions (with answers)</a><a href="#n-appendix-c-homework-before-day-2">Appendix C. Homework before Day 2</a><a href="#n-sources-and-further-reading">Sources and further reading</a><div class="grp">Part B · Practical</div><a class="nbh" href="#nbs01-1">Colab notebook · Google Colab, variables, data types and operators</a><a href="#nbs01-1-part-1-your-environment-google-colab">Part 1 · Your environment: Google Colab</a><a href="#nbs01-1-part-2-print-comments-and-variables">Part 2 · print, comments and variables</a><a href="#nbs01-1-part-3-data-types-numbers-text-and-true-false">Part 3 · Data types: numbers, text and True/False</a><a href="#nbs01-1-part-4-arithmetic-operators">Part 4 · Arithmetic operators</a><a href="#nbs01-1-part-5-assignment-operators">Part 5 · Assignment operators</a><a href="#nbs01-1-part-6-comparison-and-logical-operators">Part 6 · Comparison and logical operators</a><a href="#nbs01-1-part-7-your-first-program-on-crop-data">Part 7 · Your first program on crop data</a><a href="#nbs01-1-part-8-errors-are-messages-not-failures">Part 8 · Errors are messages, not failures</a><a href="#nbs01-1-homework-before-day-2">Homework before Day 2</a><div class="grp">Part C</div><a href="#downloads">Downloads &amp; references</a><div class="grp">More</div><a href="index.html">Winter School home</a><a href="quiz.html">📝 Practice quiz</a><a href="https://www.aviqlabs.com" target="_blank" rel="noopener">Avyagraha · aviqlabs.com</a></nav>
 <main><header class="hero" id="top"><div class="wrap">
  <div class="hero-top"><a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha" class="hero-logo"></a>
  <div><div class="kicker">Winter School on AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture · SKUAST-Kashmir &amp; Avyagraha · 21 Dec 2026 – 11 Jan 2027</div>
- <h1>Day 1: Introduction to Python</h1>
+ <h1>Day 1: Introduction to Python: Data Types and Operators</h1>
  <div class="when">Monday 21 December 2026 · 4:00 to 5:30 PM IST · live via Zoom · Module M1</div></div><img src="assets/skuast_logo.jpg" alt="SKUAST-Kashmir" class="partner-logo"></div>
- <p class="lead">Inauguration and Python from zero: why Python for agricultural research, what this programme covers, Google Colab and Jupyter notebooks, then variables and operators (arithmetic, assignment, comparison, logical), ending with your first program on crop data: from plot yield to income and benefit-cost ratio. No coding experience needed.</p>
- <div class="person">Resource person: Dr. Latief Ahmad<small>Course Director; Senior Scientist, Division of Agrometeorology, SKUAST-Kashmir · material prepared by Dr. Avinash Gopa, Avyagraha Research and Analytics LLP · <a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a></small></div>
+ <p class="lead">Inauguration and Python from zero: why Python for agricultural research, what this programme covers, Google Colab and Jupyter notebooks, variables, data types (whole numbers, decimals, text, True/False and converting between them) and operators (arithmetic, assignment, comparison, logical), ending with your first program on crop data: from plot yield to income and benefit-cost ratio. No coding experience needed.</p>
+ <div class="person"><small>Material prepared by Dr. Avinash Gopa, Avyagraha Research and Analytics LLP · <a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a></small></div>
  <div class="cta"><a class="btn" href="#plan">90-minute plan</a><a class="btn" href="#n-about-this-session">Notes</a>
  <a class="btn" href="#nbs01-1">Practical</a><a class="btn colab" href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S01_NB1_Python_Fundamentals_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Colab</a>
  <a class="btn ghost" href="#downloads">Notes PDF / DOCX</a><a class="btn ghost" href="quiz.html">📝 Quiz</a></div>
@@ -25,8 +25,8 @@
 can be run <b>here in your browser</b> with ▶ (nothing to install; the first start takes up to a minute), edited and run again.
 <b>Part B</b> is the hands-on notebook we use in class: open it in <b>Google Colab</b> (recommended: then <i>File → Save a copy in Drive</i>)
 or run it on this page. The notes are also available as <a href="#downloads">PDF and Word</a>.</div>
-<div class="glance"><div class="stat-tile"><div class="num">90 min</div><div class="lbl">4:00–5:30 PM IST, live via Zoom, for complete beginners</div></div><div class="stat-tile"><div class="num">4 kinds of operators</div><div class="lbl">arithmetic, assignment, comparison and logical</div></div><div class="stat-tile"><div class="num">31 examples</div><div class="lbl">in the notes, every one runnable on this page; outputs shown are real</div></div><div class="stat-tile"><div class="num">6 exercises</div><div class="lbl">in the Colab notebook (16 cells), from a station card to your own crop program</div></div><div class="stat-tile"><div class="num">First program</div><div class="lbl">rice plot yield to net return and benefit-cost ratio</div></div><div class="stat-tile"><div class="num">30 questions</div><div class="lbl">practice quiz with instant feedback and explanations</div></div></div>
-<section class="part" id="plan"><div class="part-head"><span class="tag">Plan</span><h1>The 90-minute plan and learning outcomes</h1></div><table class="plain wide plan"><thead><tr><th>Time (IST)</th><th>Segment</th><th>What we do</th><th>Where</th></tr></thead><tbody><tr><td>4:00–4:15</td><td>Inauguration</td><td>Welcome; the 15 days of the winter school; certificate (75 % attendance and at least 75 % in the online quiz); how to use this page</td><td><a href="index.html">Home</a></td></tr><tr><td>4:15–4:25</td><td>Why Python; notebooks</td><td>Python in agricultural research; what you will learn; Google Colab and Jupyter notebooks</td><td><a href="#n-1-what-is-python">Notes 1–2</a></td></tr><tr><td>4:25–4:35</td><td>Live in Google Colab</td><td>Open the notebook, save a copy in Drive, run the first cell</td><td><a href="#nbs01-1">Notebook part 1</a></td></tr><tr><td>4:35–4:50</td><td>print, comments, variables</td><td>print(), comments, variables and their names, the four basic types</td><td><a href="#n-3-your-first-line-of-code-print">Notes 3–6</a> · notebook part 2</td></tr><tr><td>4:50–5:05</td><td>Arithmetic and assignment</td><td>+ − * / // % **, order of operations, round(), growing degree days, += and −=</td><td><a href="#n-7-arithmetic-operators">Notes 7–9</a> · notebook parts 3–4</td></tr><tr><td>5:05–5:15</td><td>Comparison and logical</td><td>== != &lt; &gt; &lt;= &gt;=, and/or/not: frost, rainy-day and disease-risk checks</td><td><a href="#n-10-comparison-operators">Notes 10–11</a> · notebook part 5</td></tr><tr><td>5:15–5:25</td><td>First program on crop data</td><td>Rice plot to yield, net return and B:C ratio; change an input and run again</td><td><a href="#n-12-your-first-program-on-crop-data">Notes 12</a> · notebook part 6</td></tr><tr><td>5:25–5:30</td><td>Errors and wrap-up</td><td>Reading an error message; homework; questions</td><td><a href="#n-13-reading-error-messages">Notes 13</a> · <a href="quiz.html">Quiz</a></td></tr></tbody></table><div class="grid2"><div class="box key"><div class="box-title">After this session you can</div><ol><li>say what Python is and why it is used in agricultural research;</li><li>open Google Colab, run a cell and save your own copy of a notebook;</li><li>use print(), comments and variables with good names;</li><li>use arithmetic, assignment, comparison and logical operators;</li><li>write a small program on crop data: inputs, calculations, results;</li><li>read the most common error messages.</li></ol></div><div class="box try"><div class="box-title">Before the session</div>A laptop with a modern browser (Chrome, Edge or Firefox) and a Google account. Nothing to install. Open <a href="https://colab.research.google.com" target="_blank" rel="noopener">colab.research.google.com</a> once and sign in, so that the notebook opens at once in class. Keep this page open in a second tab. No coding experience needed.</div></div></section>
+<div class="glance"><div class="stat-tile"><div class="num">90 min</div><div class="lbl">4:00–5:30 PM IST, live via Zoom, for complete beginners</div></div><div class="stat-tile"><div class="num">5 data types, 4 kinds of operators</div><div class="lbl">int, float, str, bool, None; arithmetic, assignment, comparison, logical</div></div><div class="stat-tile"><div class="num">42 examples</div><div class="lbl">in the notes, every one runnable on this page; outputs shown are real</div></div><div class="stat-tile"><div class="num">7 exercises</div><div class="lbl">in the Colab notebook (21 cells), from a station card to your own crop program</div></div><div class="stat-tile"><div class="num">First program</div><div class="lbl">rice plot yield to net return and benefit-cost ratio</div></div><div class="stat-tile"><div class="num">35 questions</div><div class="lbl">practice quiz with instant feedback and explanations</div></div></div>
+<section class="part" id="plan"><div class="part-head"><span class="tag">Plan</span><h1>The 90-minute plan and learning outcomes</h1></div><table class="plain wide plan"><thead><tr><th>Time (IST)</th><th>Segment</th><th>What we do</th><th>Where</th></tr></thead><tbody><tr><td>4:00–4:12</td><td>Inauguration</td><td>Welcome; the 15 days of the winter school; certificate (75 % attendance and at least 75 % in the online quiz); how to use this page</td><td><a href="index.html">Home</a></td></tr><tr><td>4:12–4:18</td><td>Why Python; notebooks</td><td>Python in agricultural research; what you will learn; Google Colab and Jupyter notebooks</td><td><a href="#n-1-what-is-python">Notes 1–2</a></td></tr><tr><td>4:18–4:25</td><td>Live in Google Colab</td><td>Open the notebook, save a copy in Drive, run the first cell</td><td><a href="#nbs01-1">Notebook part 1</a></td></tr><tr><td>4:25–4:37</td><td>print, comments, variables</td><td>print(), comments, variables and the rules for their names</td><td><a href="#n-3-your-first-line-of-code-print">Notes 3–5</a> · notebook part 2</td></tr><tr><td>4:37–4:52</td><td>Data types</td><td>int, float, str, bool and None; type(); text: len, positions, joining, f-strings; converting with int(), float(), str()</td><td><a href="#n-6-data-types">Notes 6</a> · notebook part 3</td></tr><tr><td>4:52–5:05</td><td>Arithmetic and assignment</td><td>+ − * / // % **, order of operations, round(), growing degree days, += and −=</td><td><a href="#n-7-arithmetic-operators">Notes 7–9</a> · notebook parts 4–5</td></tr><tr><td>5:05–5:15</td><td>Comparison and logical</td><td>== != &lt; &gt; &lt;= &gt;=, and/or/not: frost, rainy-day and disease-risk checks</td><td><a href="#n-10-comparison-operators">Notes 10–11</a> · notebook part 6</td></tr><tr><td>5:15–5:25</td><td>First program on crop data</td><td>Rice plot to yield, net return and B:C ratio; change an input and run again</td><td><a href="#n-12-your-first-program-on-crop-data">Notes 12</a> · notebook part 7</td></tr><tr><td>5:25–5:30</td><td>Errors and wrap-up</td><td>Reading an error message; homework; questions</td><td><a href="#n-13-reading-error-messages">Notes 13</a> · <a href="quiz.html">Quiz</a></td></tr></tbody></table><div class="grid2"><div class="box key"><div class="box-title">After this session you can</div><ol><li>say what Python is and why it is used in agricultural research;</li><li>open Google Colab, run a cell and save your own copy of a notebook;</li><li>use print(), comments and variables with good names;</li><li>recognise the basic data types and convert between them;</li><li>use arithmetic, assignment, comparison and logical operators;</li><li>write a small program on crop data: inputs, calculations, results;</li><li>read the most common error messages.</li></ol></div><div class="box try"><div class="box-title">Before the session</div>A laptop with a modern browser (Chrome, Edge or Firefox) and a Google account. Nothing to install. Open <a href="https://colab.research.google.com" target="_blank" rel="noopener">colab.research.google.com</a> once and sign in, so that the notebook opens at once in class. Keep this page open in a second tab. No coding experience needed.</div></div></section>
 <section class="part notes" id="notes"><div class="part-head"><span class="tag">Part A</span><h1>Course notes</h1></div><h2 id="n-about-this-session">About this session</h2>
 <table>
 <thead>
@@ -50,11 +50,7 @@ or run it on this page. The notes are also available as <a href="#downloads">PDF
 </tr>
 <tr>
   <td><strong>Topic</strong></td>
-  <td>Inauguration · Introduction to Python: variables and operators</td>
-</tr>
-<tr>
-  <td><strong>Resource person</strong></td>
-  <td>Dr. Latief Ahmad, Course Director; Senior Scientist, Division of Agrometeorology, SKUAST-Kashmir</td>
+  <td>Inauguration · Introduction to Python: variables, data types and operators</td>
 </tr>
 <tr>
   <td><strong>You need</strong></td>
@@ -69,13 +65,14 @@ or run it on this page. The notes are also available as <a href="#downloads">PDF
 <li>Open Google Colab, run a cell and save your own copy of a notebook.</li>
 <li>Show values with <code>print()</code> and write comments.</li>
 <li>Store values in variables and choose good names for them.</li>
+<li>Recognise the basic data types (whole numbers, decimals, text, True/False) and convert between them.</li>
 <li>Use the arithmetic, assignment, comparison and logical operators.</li>
 <li>Write your first small program on crop data: from plot yield to income and benefit-cost ratio.</li>
 <li>Read the most common error messages.</li>
 </ol>
 <p><strong>How to use these notes.</strong> Every output shown was produced by running the code. Read the code, guess the output, then type it in Colab and run it. Typing it yourself is how you learn.</p>
-<p><strong>The three Module 1 days on the basics.</strong> Day 1 (today): variables and operators. Day 2: data types (numbers, text, lists, tuples, sets, dictionaries) and conditions. Day 3: loops and functions. Day 4: NumPy, pandas and Matplotlib, with importing and exporting data files.</p>
-<blockquote class="box key"><p><strong>The 90 minutes.</strong> 4:00 inauguration and welcome · 4:15 what Python is and where we write it · 4:25 live in Google Colab · 4:35 print, comments, variables · 4:50 arithmetic and assignment operators · 5:05 comparison and logical operators · 5:15 your first program on crop data · 5:25 errors, think-first questions, homework.</p>
+<p><strong>The Module 1 days.</strong> Day 1 (today): variables, data types and operators. Day 2: data structures (lists, tuples, sets, dictionaries) and conditions. Day 3: loops and functions. Day 4: NumPy, pandas and Matplotlib, with importing and exporting data files.</p>
+<blockquote class="box key"><p><strong>The 90 minutes.</strong> 4:00 inauguration and welcome · 4:12 what Python is and where we write it · 4:18 live in Google Colab · 4:25 print, comments, variables · 4:37 data types and converting between them · 4:52 arithmetic and assignment operators · 5:05 comparison and logical operators · 5:15 your first program on crop data · 5:25 errors, think-first questions, homework.</p>
 </blockquote>
 <h2 id="n-1-what-is-python">1. What is Python?</h2>
 <p>A computer only follows instructions. A <strong>programming language</strong> is a way of writing those instructions in words and symbols that both people and the computer can read. <strong>Python</strong> is one such language, and today it is the most widely used language for data analysis and science.</p>
@@ -261,8 +258,8 @@ print(tmin)</textarea><div class="output saved-out"><div class="out-label">Outpu
 </tbody>
 </table>
 <p><strong>Good habit:</strong> use lower-case names with <code>_</code>, and put the unit in the name when there is one: <code>rain_mm</code>, <code>area_ha</code>, <code>tmin_c</code>. The name <code>t2</code> tells a reader nothing.</p>
-<h2 id="n-6-every-value-has-a-type">6. Every value has a type</h2>
-<p>Python keeps track of what kind of value each variable holds. Today we only need to recognise four kinds; Day 2 goes into them in detail.</p>
+<h2 id="n-6-data-types">6. Data types</h2>
+<p>Every value in Python has a <strong>type</strong>: the kind of value it is. The type decides what you can do with the value. Today we learn the basic types. Collections of many values (lists, tuples, sets and dictionaries) come on Day 2.</p>
 <table>
 <thead>
 <tr>
@@ -284,7 +281,7 @@ print(tmin)</textarea><div class="output saved-out"><div class="out-label">Outpu
 </tr>
 <tr>
   <td><code>str</code></td>
-  <td>text, always inside quotes</td>
+  <td>text (a <em>string</em>), always inside quotes</td>
   <td><code>&quot;Shalimar&quot;</code>, <code>'apple'</code></td>
 </tr>
 <tr>
@@ -292,19 +289,117 @@ print(tmin)</textarea><div class="output saved-out"><div class="out-label">Outpu
   <td>truth value</td>
   <td><code>True</code>, <code>False</code></td>
 </tr>
+<tr>
+  <td><code>NoneType</code></td>
+  <td>&quot;no value yet&quot;</td>
+  <td><code>None</code></td>
+</tr>
 </tbody>
 </table>
-<p><code>type()</code> tells you the type of a value:</p>
+<p><code>type()</code> tells you the type of a value or a variable:</p>
 <div class="cell" data-nb="s01-notes" data-idx="9"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[9]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(type(1587))
 print(type(7.6))
 print(type(&quot;Shalimar&quot;))
-print(type(True))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">&lt;class &#x27;int&#x27;&gt;
+print(type(True))
+print(type(None))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">&lt;class &#x27;int&#x27;&gt;
 &lt;class &#x27;float&#x27;&gt;
 &lt;class &#x27;str&#x27;&gt;
-&lt;class &#x27;bool&#x27;&gt;</pre></div></div><p>The type matters because it decides what an operator does. <code>+</code> adds numbers but <strong>joins</strong> text:</p>
-<div class="cell" data-nb="s01-notes" data-idx="10"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[10]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(25 + 12)
+&lt;class &#x27;bool&#x27;&gt;
+&lt;class &#x27;NoneType&#x27;&gt;</pre></div></div><div class="cell" data-nb="s01-notes" data-idx="10"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[10]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">elevation_m = 1587
+tmin = -6.0
+station = &quot;Srinagar&quot;
+print(type(elevation_m), type(tmin), type(station))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">&lt;class &#x27;int&#x27;&gt; &lt;class &#x27;float&#x27;&gt; &lt;class &#x27;str&#x27;&gt;</pre></div></div><h3 id="n-6-1-numbers-int-and-float">6.1 Numbers: int and float</h3>
+<p>A number with a decimal point is a <code>float</code>, even when the decimal part is zero. Dividing with <code>/</code> always gives a <code>float</code>:</p>
+<div class="cell" data-nb="s01-notes" data-idx="11"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[11]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(type(7), type(7.0))
+print(6 / 2)
+print(type(6 / 2))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">&lt;class &#x27;int&#x27;&gt; &lt;class &#x27;float&#x27;&gt;
+3.0
+&lt;class &#x27;float&#x27;&gt;</pre></div></div><p>Three handy commands for numbers: <code>round()</code>, <code>abs()</code> (the size of a number without its sign), and <code>max()</code> / <code>min()</code>:</p>
+<div class="cell" data-nb="s01-notes" data-idx="12"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[12]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(round(3.14159, 2))
+print(abs(-6.0))
+print(max(7.6, 8.1, 5.3), min(7.6, 8.1, 5.3))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">3.14
+6.0
+8.1 5.3</pre></div></div><h3 id="n-6-2-text-str">6.2 Text: str</h3>
+<p>A string is text inside quotes. Single <code>'...'</code> and double <code>&quot;...&quot;</code> quotes both work. Use double quotes when the text contains an apostrophe:</p>
+<div class="cell" data-nb="s01-notes" data-idx="13"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[13]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">crop = &#x27;saffron&#x27;
+note = &quot;Kashmir&#x27;s saffron is grown at Pampore&quot;
+print(crop)
+print(note)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">saffron
+Kashmir&#x27;s saffron is grown at Pampore</pre></div></div><p><code>len()</code> counts the characters. Each character has a position that <strong>starts at 0</strong>; <code>-1</code> is the last one:</p>
+<div class="cell" data-nb="s01-notes" data-idx="14"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[14]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">crop = &quot;saffron&quot;
+print(len(crop))
+print(crop[0])
+print(crop[-1])</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">7
+s
+n</pre></div></div><p><code>+</code> joins strings, <code>*</code> repeats a string, and methods written after a dot change the text:</p>
+<div class="cell" data-nb="s01-notes" data-idx="15"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[15]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(&quot;Chillai&quot; + &quot; &quot; + &quot;Kalan&quot;)
+print(&quot;-&quot; * 20)
+print(crop.upper())
+print(&quot;Shalimar, Srinagar&quot;.replace(&quot;Srinagar&quot;, &quot;SKUAST-K&quot;))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Chillai Kalan
+--------------------
+SAFFRON
+Shalimar, SKUAST-K</pre></div></div><p><strong>The type matters.</strong> The same <code>+</code> adds numbers but <strong>joins</strong> text:</p>
+<div class="cell" data-nb="s01-notes" data-idx="16"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[16]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(25 + 12)
 print(&quot;25&quot; + &quot;12&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">37
-2512</pre></div></div><h2 id="n-7-arithmetic-operators">7. Arithmetic operators</h2>
+2512</pre></div></div><p><strong>f-strings</strong> put values into text. Write <code>f</code> before the quotes and put the names inside <code>{ }</code>; <code>:.1f</code> shows one decimal place:</p>
+<div class="cell" data-nb="s01-notes" data-idx="17"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[17]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = &quot;Srinagar&quot;
+tmin = -6.0
+print(f&quot;{station}: minimum temperature {tmin} °C&quot;)
+print(f&quot;Rain: {2.4 * 25.4:.1f} mm&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Srinagar: minimum temperature -6.0 °C
+Rain: 61.0 mm</pre></div></div><h3 id="n-6-3-true-and-false-bool">6.3 True and False: bool</h3>
+<p>A <code>bool</code> has only two values, <code>True</code> and <code>False</code> (capital first letter, no quotes). You will get them from comparisons in section 10. <code>True</code> counts as 1 and <code>False</code> as 0:</p>
+<div class="cell" data-nb="s01-notes" data-idx="18"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[18]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">frost_tonight = True
+rain_today = False
+print(frost_tonight, rain_today)
+print(type(frost_tonight))
+print(True + True + False)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">True False
+&lt;class &#x27;bool&#x27;&gt;
+2</pre></div></div><p><code>None</code> means &quot;no value yet&quot;, for example a reading that was not taken:</p>
+<div class="cell" data-nb="s01-notes" data-idx="19"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[19]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">reading = None
+print(reading)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">None</pre></div></div><h3 id="n-6-4-converting-between-types">6.4 Converting between types</h3>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th>Converts to</th>
+  <th>Example</th>
+  <th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>int()</code></td>
+  <td>whole number</td>
+  <td><code>int(27.9)</code></td>
+  <td><code>27</code> (cuts off, does not round)</td>
+</tr>
+<tr>
+  <td><code>float()</code></td>
+  <td>decimal number</td>
+  <td><code>float(&quot;-3.5&quot;)</code></td>
+  <td><code>-3.5</code></td>
+</tr>
+<tr>
+  <td><code>str()</code></td>
+  <td>text</td>
+  <td><code>str(1587)</code></td>
+  <td><code>&quot;1587&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Values typed by a user or read from a text file arrive as <strong>text</strong>, even when they look like numbers. Convert them before calculating:</p>
+<div class="cell" data-nb="s01-notes" data-idx="20"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[20]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">reading = &quot;-3.5&quot;              # a temperature that arrived as text
+print(reading + &quot;1&quot;)          # joins text
+print(float(reading) + 1)     # converts first, then adds
+print(int(27.9))              # cuts off the decimals
+print(str(1587) + &quot; m&quot;)       # number to text, then join</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">-3.51
+-2.5
+27
+1587 m</pre></div></div><div class="cell errdemo" data-nb="s01-notes" data-idx="21"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[21]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">&quot;Elevation: &quot; + 1587          # text and a number cannot be joined</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">TypeError: can only concatenate str (not &quot;int&quot;) to str</pre></div></div><p>Fix it with <code>&quot;Elevation: &quot; + str(1587)</code>, or simply <code>print(&quot;Elevation:&quot;, 1587)</code>.</p>
+<p><strong><code>input()</code></strong> asks the user to type something while the program runs. What is typed always comes back as <strong>text</strong>. Try this in Colab (it waits for you to type):</p>
+<div class="cell colab"><div class="cell-bar"><span class="badge colab-b">Google Colab only</span></div><pre class="static"><code><span class="n">tmin</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Tonight&#39;s minimum temperature (°C): &quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;In Fahrenheit:&quot;</span><span class="p">,</span> <span class="n">tmin</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">32</span><span class="p">)</span>
+</code></pre></div><h2 id="n-7-arithmetic-operators">7. Arithmetic operators</h2>
 <table>
 <thead>
 <tr>
@@ -359,7 +454,7 @@ print(&quot;25&quot; + &quot;12&quot;)</textarea><div class="output saved-out"><
 </tr>
 </tbody>
 </table>
-<div class="cell" data-nb="s01-notes" data-idx="11"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[11]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(7 + 2)
+<div class="cell" data-nb="s01-notes" data-idx="22"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[22]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(7 + 2)
 print(7 - 2)
 print(7 * 2)
 print(7 / 2)
@@ -372,10 +467,10 @@ print(2 ** 3)</textarea><div class="output saved-out"><div class="out-label">Out
 3
 1
 8</pre></div></div><p><code>/</code> always gives a decimal (<code>float</code>), even when the division is exact:</p>
-<div class="cell" data-nb="s01-notes" data-idx="12"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[12]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(6 / 2)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">3.0</pre></div></div><p><code>//</code> and <code>%</code> are handy for whole units. 135 days after sowing is how many weeks and days?</p>
-<div class="cell" data-nb="s01-notes" data-idx="13"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[13]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">days = 135
+<div class="cell" data-nb="s01-notes" data-idx="23"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[23]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(6 / 2)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">3.0</pre></div></div><p><code>//</code> and <code>%</code> are handy for whole units. 135 days after sowing is how many weeks and days?</p>
+<div class="cell" data-nb="s01-notes" data-idx="24"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[24]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">days = 135
 print(days // 7, &quot;weeks and&quot;, days % 7, &quot;days&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">19 weeks and 2 days</pre></div></div><p>Agricultural examples. The hot day at Srinagar, 16 July 2024:</p>
-<div class="cell" data-nb="s01-notes" data-idx="14"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[14]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 33.4
+<div class="cell" data-nb="s01-notes" data-idx="25"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[25]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 33.4
 tmin = 18.6
 tmean = (tmax + tmin) / 2          # mean daily temperature
 dtr = tmax - tmin                  # diurnal temperature range
@@ -385,21 +480,21 @@ print(&quot;DTR:&quot;, round(dtr, 1))
 print(&quot;Tmax in Fahrenheit:&quot;, round(tmax_f, 1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Tmean: 26.0
 DTR: 14.8
 Tmax in Fahrenheit: 92.1</pre></div></div><p><code>round(value, 1)</code> rounds to 1 decimal place. Without it, <code>33.4 - 18.6</code> shows as <code>14.799999999999997</code>, because computers store decimals in binary and tiny rounding errors appear. This is normal; round the result when you show it.</p>
-<div class="cell" data-nb="s01-notes" data-idx="15"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[15]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(33.4 - 18.6)
+<div class="cell" data-nb="s01-notes" data-idx="26"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[26]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(33.4 - 18.6)
 print(round(33.4 - 18.6, 1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">14.799999999999997
 14.8</pre></div></div><p>Growing degree days (GDD) measure the warmth a crop receives in a day above its base temperature:</p>
-<div class="cell" data-nb="s01-notes" data-idx="16"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[16]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 33.4
+<div class="cell" data-nb="s01-notes" data-idx="27"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[27]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 33.4
 tmin = 18.6
 base = 10                          # base temperature for rice and maize, °C
 gdd = (tmax + tmin) / 2 - base
 print(&quot;GDD on 16 July 2024:&quot;, gdd)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">GDD on 16 July 2024: 16.0</pre></div></div><h2 id="n-8-order-of-operations">8. Order of operations</h2>
 <p>Python follows the same order as mathematics: <strong>brackets first</strong>, then <code>**</code>, then <code>* / // %</code>, then <code>+ -</code>. Operators of the same level work from left to right.</p>
-<div class="cell" data-nb="s01-notes" data-idx="17"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[17]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(2 + 3 * 4)        # multiplication first: 14
+<div class="cell" data-nb="s01-notes" data-idx="28"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[28]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(2 + 3 * 4)        # multiplication first: 14
 print((2 + 3) * 4)      # brackets first: 20
 print(2 ** 3 * 2)       # power first: 16</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">14
 20
 16</pre></div></div><p>The most common mistake in agricultural formulas is a missing bracket:</p>
-<div class="cell" data-nb="s01-notes" data-idx="18"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[18]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 33.4
+<div class="cell" data-nb="s01-notes" data-idx="29"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[29]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 33.4
 tmin = 18.6
 print((tmax + tmin) / 2)     # the mean: correct
 print(tmax + tmin / 2)       # NOT the mean: tmin / 2 is done first</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">26.0
@@ -443,11 +538,11 @@ print(tmax + tmin / 2)       # NOT the mean: tmin / 2 is done first</textarea><d
 </tbody>
 </table>
 <p>Adding up growing degree days day by day, for the first three days of May 2024 (mean temperatures 12.9, 15.8 and 16.1 °C, base 10 °C):</p>
-<div class="cell" data-nb="s01-notes" data-idx="19"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[19]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">total_gdd = 0
+<div class="cell" data-nb="s01-notes" data-idx="30"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[30]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">total_gdd = 0
 total_gdd += 12.9 - 10       # 1 May
 total_gdd += 15.8 - 10       # 2 May
 total_gdd += 16.1 - 10       # 3 May
-print(&quot;GDD after 3 days:&quot;, round(total_gdd, 1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">GDD after 3 days: 14.8</pre></div></div><div class="cell" data-nb="s01-notes" data-idx="20"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[20]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">stock_kg = 500                # fertiliser in the store
+print(&quot;GDD after 3 days:&quot;, round(total_gdd, 1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">GDD after 3 days: 14.8</pre></div></div><div class="cell" data-nb="s01-notes" data-idx="31"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[31]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">stock_kg = 500                # fertiliser in the store
 stock_kg -= 120               # used on field 1
 stock_kg -= 95                # used on field 2
 print(&quot;Left in the store:&quot;, stock_kg, &quot;kg&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Left in the store: 285 kg</pre></div></div><h2 id="n-10-comparison-operators">10. Comparison operators</h2>
@@ -501,16 +596,16 @@ print(&quot;Left in the store:&quot;, stock_kg, &quot;kg&quot;)</textarea><div c
 </tbody>
 </table>
 <p>Remember: one <code>=</code> <strong>stores</strong> a value; two <code>==</code> <strong>compares</strong> two values.</p>
-<div class="cell" data-nb="s01-notes" data-idx="21"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[21]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0                  # 21 December 2024
+<div class="cell" data-nb="s01-notes" data-idx="32"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[32]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0                  # 21 December 2024
 print(tmin &lt; 0)              # below zero: a frost night?
 print(tmin == -6.0)          # exactly -6.0?
 print(tmin != 0)             # not zero?
 print(tmin &gt;= -4)            # -4 or warmer?</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">True
 True
 True
-False</pre></div></div><div class="cell" data-nb="s01-notes" data-idx="22"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[22]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">rain_mm = 3.1
+False</pre></div></div><div class="cell" data-nb="s01-notes" data-idx="33"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[33]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">rain_mm = 3.1
 print(rain_mm &gt;= 2.5)        # a rainy day by the IMD definition (2.5 mm or more)?</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">True</pre></div></div><p>Comparisons can be chained, like in mathematics:</p>
-<div class="cell" data-nb="s01-notes" data-idx="23"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[23]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmean = 5.5
+<div class="cell" data-nb="s01-notes" data-idx="34"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[34]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmean = 5.5
 print(0 &lt;= tmean &lt;= 7.2)     # between 0 and 7.2 °C, a rough chilling range for apple?</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">True</pre></div></div><h2 id="n-11-logical-operators-and-or-not">11. Logical operators: and, or, not</h2>
 <p>Logical operators combine yes/no questions:</p>
 <ul>
@@ -554,14 +649,14 @@ print(0 &lt;= tmean &lt;= 7.2)     # between 0 and 7.2 °C, a rough chilling ran
 </tr>
 </tbody>
 </table>
-<div class="cell" data-nb="s01-notes" data-idx="24"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[24]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0      # 21 December 2024
+<div class="cell" data-nb="s01-notes" data-idx="35"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[35]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0      # 21 December 2024
 rh = 59          # relative humidity, %
 print(tmin &lt; 0 and rh &gt; 80)     # frost AND very humid?
 print(tmin &lt; 0 or rh &gt; 80)      # frost OR very humid?
 print(not tmin &lt; 0)             # NOT a frost night?</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">False
 True
 False</pre></div></div><p>A disease-risk rule written with operators. Many fungal diseases need warm and humid weather together:</p>
-<div class="cell" data-nb="s01-notes" data-idx="25"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[25]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 29.7      # 18 July 2024
+<div class="cell" data-nb="s01-notes" data-idx="36"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[36]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 29.7      # 18 July 2024
 rh = 64
 warm = tmax &gt; 28
 humid = rh &gt; 80
@@ -572,7 +667,7 @@ Humid: False
 Fungal risk (warm and humid): False</pre></div></div><p>On Day 2 you will use such <code>True</code>/<code>False</code> answers with <code>if</code> to make the program choose what to do.</p>
 <h2 id="n-12-your-first-program-on-crop-data">12. Your first program on crop data</h2>
 <p>Everything comes together in a small program. The values below are for <strong>one rice field and its crop-cutting plot</strong>. They are <strong>illustrative values</strong> for practice, except the paddy price, which is the Minimum Support Price for common paddy for 2024-25 (Rs 2,300 per quintal, that is Rs 23 per kg).</p>
-<div class="cell" data-nb="s01-notes" data-idx="26"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[26]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># ---------- Inputs: one rice field (illustrative values) ----------
+<div class="cell" data-nb="s01-notes" data-idx="37"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[37]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># ---------- Inputs: one rice field (illustrative values) ----------
 crop = &quot;Rice&quot;
 plot_area_m2 = 20          # crop-cutting plot harvested
 grain_kg_plot = 13.6       # grain weight from the plot, kg
@@ -604,7 +699,7 @@ Benefit-cost ratio: 1.84
 Profitable (B:C above 1)? True</pre></div></div><p><code>round(x)</code> with no decimals gives a whole number; <code>round(x, 2)</code> keeps two decimals.</p>
 <p>A program like this has three parts: <strong>inputs</strong> (the values), <strong>calculations</strong> (the operators), and <strong>results</strong> (<code>print</code>). Change one input, for example <code>grain_kg_plot = 10.5</code> or <code>cost_rs_ha = 120000</code>, and run the cell again: every result is recalculated at once. That is the first advantage of code over a calculator.</p>
 <p>A second example: the mean yield of a small trial with three replications (illustrative plot yields, t/ha):</p>
-<div class="cell" data-nb="s01-notes" data-idx="27"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[27]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">rep1 = 6.4
+<div class="cell" data-nb="s01-notes" data-idx="38"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[38]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">rep1 = 6.4
 rep2 = 7.1
 rep3 = 6.7
 mean_yield = (rep1 + rep2 + rep3) / 3
@@ -652,12 +747,12 @@ All three above 6 t/ha? True</pre></div></div><p>Typing one variable per replica
 </tr>
 </tbody>
 </table>
-<div class="cell errdemo" data-nb="s01-notes" data-idx="28"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[28]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(&quot;Srinagar&quot;</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">SyntaxError: &#x27;(&#x27; was never closed</pre></div></div><div class="cell errdemo" data-nb="s01-notes" data-idx="29"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[29]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0
-print(Tmin)        # capital T: a different name</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">NameError: name &#x27;Tmin&#x27; is not defined</pre></div></div><div class="cell errdemo" data-nb="s01-notes" data-idx="30"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[30]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(&quot;Frost nights: &quot; + 5)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">TypeError: can only concatenate str (not &quot;int&quot;) to str</pre></div></div><div class="cell errdemo" data-nb="s01-notes" data-idx="31"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[31]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">area_ha = 0
+<div class="cell errdemo" data-nb="s01-notes" data-idx="39"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[39]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(&quot;Srinagar&quot;</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">SyntaxError: &#x27;(&#x27; was never closed</pre></div></div><div class="cell errdemo" data-nb="s01-notes" data-idx="40"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[40]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0
+print(Tmin)        # capital T: a different name</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">NameError: name &#x27;Tmin&#x27; is not defined</pre></div></div><div class="cell errdemo" data-nb="s01-notes" data-idx="41"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[41]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(&quot;Frost nights: &quot; + 5)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">TypeError: can only concatenate str (not &quot;int&quot;) to str</pre></div></div><div class="cell errdemo" data-nb="s01-notes" data-idx="42"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[42]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">area_ha = 0
 print(100 / area_ha)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">ZeroDivisionError: division by zero</pre></div></div><p><strong>A routine that works:</strong> (1) read the last line of the error; (2) look at the line it points to; (3) check the spelling of names and the brackets and quotes; (4) Runtime → Restart session and Run all; (5) in Colab, the <strong>Explain error</strong> button asks Gemini to explain it. Read the explanation; do not just accept the fix.</p>
 <h2 id="n-14-what-comes-next-and-good-habits">14. What comes next, and good habits</h2>
 <ul>
-<li><strong>Day 2:</strong> data types in detail (numbers, text, lists, tuples, sets, dictionaries) and conditions with <code>if</code>, <code>elif</code>, <code>else</code>.</li>
+<li><strong>Day 2:</strong> data structures (lists, tuples, sets, dictionaries) and conditions with <code>if</code>, <code>elif</code>, <code>else</code>.</li>
 <li><strong>Day 3:</strong> loops and functions, to repeat a step for every day of a season.</li>
 <li><strong>Day 4:</strong> NumPy, pandas and Matplotlib: whole data files, tables and graphs.</li>
 </ul>
@@ -694,6 +789,18 @@ print(100 / area_ha)</textarea><div class="output saved-out"><div class="out-lab
 <tr>
   <td>know a type</td>
   <td><code>type(x)</code></td>
+</tr>
+<tr>
+  <td>convert a type</td>
+  <td><code>int(x)</code>, <code>float(x)</code>, <code>str(x)</code></td>
+</tr>
+<tr>
+  <td>text length, first character</td>
+  <td><code>len(s)</code>, <code>s[0]</code></td>
+</tr>
+<tr>
+  <td>put values into text</td>
+  <td><code>f&quot;Tmin {x:.1f} °C&quot;</code></td>
 </tr>
 <tr>
   <td>add, subtract, multiply, divide</td>
@@ -745,6 +852,11 @@ print(100 / area_ha)</textarea><div class="output saved-out"><div class="out-lab
 <li>A plot of 20 m² gave 12 kg of grain. What is the yield in t/ha? → <code>12 / 20 * 10000 / 1000</code> = <code>6.0</code></li>
 <li>What is wrong with <code>print(&quot;Srinagar&quot;</code>? → the closing bracket is missing (SyntaxError).</li>
 <li>Why does <code>&quot;Tmin: &quot; + -6.0</code> fail? → text and a number cannot be joined with <code>+</code>; write <code>print(&quot;Tmin:&quot;, -6.0)</code>.</li>
+<li><code>print(type(&quot;7.6&quot;))</code> → <code>&lt;class 'str'&gt;</code> (quotes make it text)</li>
+<li><code>print(int(9.9))</code> → <code>9</code> (int cuts off, it does not round)</li>
+<li><code>print(float(&quot;2.5&quot;) * 2)</code> → <code>5.0</code></li>
+<li><code>print(len(&quot;Shalimar&quot;))</code> → <code>8</code></li>
+<li><code>print(&quot;Kashmir&quot;[0], &quot;Kashmir&quot;[-1])</code> → <code>K r</code></li>
 </ol>
 <h2 id="n-appendix-c-homework-before-day-2">Appendix C. Homework before Day 2</h2>
 <ol>
@@ -764,8 +876,8 @@ print(100 / area_ha)</textarea><div class="output saved-out"><div class="out-lab
 </section>
 
 <section class="part nb" id="nbs01-1">
-<div class="part-head"><span class="tag">Notebook 1 of 1 · Colab · print and variables · arithmetic · assignment · comparison and logical operators · first crop program · errors</span><h1>Google Colab, variables and operators</h1></div>
-<div class="nb-intro"><p>The practical of Day 1, in seven short parts for complete beginners. Run every cell, read the explanation under it, and do the six exercises (fill in each <code>____</code>).</p>
+<div class="part-head"><span class="tag">Notebook 1 of 1 · Colab · print and variables · data types · arithmetic · assignment · comparison and logical operators · first crop program · errors</span><h1>Google Colab, variables, data types and operators</h1></div>
+<div class="nb-intro"><p>The practical of Day 1, in eight short parts for complete beginners. Run every cell, read the explanation under it, and do the seven exercises (fill in each <code>____</code>).</p>
 </div>
 <div class="nb-actions">
   <a class="btn colab" href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S01_NB1_Python_Fundamentals_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
@@ -804,7 +916,7 @@ print(station, elevation_m, tmax, tmin)
 print(type(station), type(elevation_m), type(tmax))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Srinagar 1587 7.6 -6.0
 &lt;class &#x27;str&#x27;&gt; &lt;class &#x27;int&#x27;&gt; &lt;class &#x27;float&#x27;&gt;</pre></div></div>
 <div class="box interp"><div class="box-title">Interpretation</div><p><code>=</code> stores the value on the right under the name on the left. <code>type()</code> shows the kind of value: <code>str</code> (text),
-<code>int</code> (whole number), <code>float</code> (decimal number). Day 2 goes into data types in detail.</p>
+<code>int</code> (whole number), <code>float</code> (decimal number). Part 3 looks at data types more closely.</p>
 </div>
 <div class="box exercise-task"><div class="box-title">Exercise 1 · Your station card</div><p>Make three variables for your own district or research station: its name (text), its elevation in metres (whole number) and a typical January minimum temperature (decimal). Print all three in one <code>print()</code>.</p>
 </div>
@@ -812,11 +924,50 @@ print(type(station), type(elevation_m), type(tmax))</textarea><div class="output
 my_elevation_m = ____
 my_jan_tmin = ____
 print(____)</textarea></div>
-<h2 id="nbs01-1-part-3-arithmetic-operators">Part 3 · Arithmetic operators</h2>
+<h2 id="nbs01-1-part-3-data-types-numbers-text-and-true-false">Part 3 · Data types: numbers, text and True/False</h2>
+
+
+<div class="cell" data-nb="s01-1" data-idx="5"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[5]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(type(1587), type(7.6), type(&quot;Shalimar&quot;), type(True), type(None))
+print(type(6 / 2))       # / always gives a float</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">&lt;class &#x27;int&#x27;&gt; &lt;class &#x27;float&#x27;&gt; &lt;class &#x27;str&#x27;&gt; &lt;class &#x27;bool&#x27;&gt; &lt;class &#x27;NoneType&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;</pre></div></div>
+<div class="cell" data-nb="s01-1" data-idx="6"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[6]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">crop = &quot;saffron&quot;
+print(len(crop), crop[0], crop[-1])      # length, first and last character
+print(crop.upper())
+print(&quot;Chillai&quot; + &quot; &quot; + &quot;Kalan&quot;)         # + joins text
+print(&quot;-&quot; * 20)                          # * repeats text
+print(25 + 12, &quot;25&quot; + &quot;12&quot;)              # numbers add, text joins</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">7 s n
+SAFFRON
+Chillai Kalan
+--------------------
+37 2512</pre></div></div>
+<div class="cell" data-nb="s01-1" data-idx="7"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[7]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = &quot;Srinagar&quot;
+tmin = -6.0
+print(f&quot;{station}: minimum temperature {tmin} °C&quot;)
+print(f&quot;Rain: {2.4 * 25.4:.1f} mm&quot;)      # :.1f shows one decimal</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Srinagar: minimum temperature -6.0 °C
+Rain: 61.0 mm</pre></div></div>
+<div class="cell" data-nb="s01-1" data-idx="8"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[8]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">reading = &quot;-3.5&quot;                 # a temperature that arrived as text
+print(reading + &quot;1&quot;)             # joins text
+print(float(reading) + 1)        # convert first, then add
+print(int(27.9), str(1587) + &quot; m&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">-3.51
+-2.5
+27 1587 m</pre></div></div>
+<div class="box interp"><div class="box-title">Interpretation</div><p><code>int()</code>, <code>float()</code> and <code>str()</code> convert between types. <code>int()</code> cuts off the decimals; it does not round. Values typed by a
+user with <code>input()</code> or read from a text file always arrive as <strong>text</strong>, so convert them before calculating.</p>
+</div>
+<div class="box exercise-task"><div class="box-title">Exercise 2 · Readings that arrived as text</div><p>A weather logger sent the readings for 22 December 2024 as text: <code>tmax_txt = &quot;8.1&quot;</code> and <code>tmin_txt = &quot;-1.7&quot;</code>. Convert both to decimal numbers, calculate the mean temperature, and print it with an f-string rounded to 1 decimal, for example <code>Mean: 3.2 °C</code>. Also print the type of <code>mean_c</code>.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s01-1" data-idx="9"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[9]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax_txt = &quot;8.1&quot;
+tmin_txt = &quot;-1.7&quot;
+tmax_c = ____(tmax_txt)
+tmin_c = ____(tmin_txt)
+mean_c = ____
+print(f&quot;Mean: {____:.1f} °C&quot;)
+print(type(____))</textarea></div>
+<h2 id="nbs01-1-part-4-arithmetic-operators">Part 4 · Arithmetic operators</h2>
 
 <p>🤔 <strong>Predict first</strong>: what will each line print? Decide, then run.</p>
 
-<div class="cell" data-nb="s01-1" data-idx="5"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[5]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(7 + 2, 7 - 2, 7 * 2)
+<div class="cell" data-nb="s01-1" data-idx="10"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[10]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(7 + 2, 7 - 2, 7 * 2)
 print(7 / 2)       # divide: always a decimal
 print(7 // 2)      # floor division: whole part only
 print(7 % 2)       # remainder
@@ -825,9 +976,9 @@ print(2 ** 3)      # power</textarea><div class="output saved-out"><div class="o
 3
 1
 8</pre></div></div>
-<div class="cell" data-nb="s01-1" data-idx="6"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[6]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">days = 135                                   # days after sowing
+<div class="cell" data-nb="s01-1" data-idx="11"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[11]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">days = 135                                   # days after sowing
 print(days // 7, &quot;weeks and&quot;, days % 7, &quot;days&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">19 weeks and 2 days</pre></div></div>
-<div class="cell" data-nb="s01-1" data-idx="7"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[7]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># A hot day at Srinagar, 16 July 2024 (ERA5)
+<div class="cell" data-nb="s01-1" data-idx="12"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[12]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># A hot day at Srinagar, 16 July 2024 (ERA5)
 tmax = 33.4
 tmin = 18.6
 tmean = (tmax + tmin) / 2        # mean temperature
@@ -840,9 +991,9 @@ DTR rounded: 14.8</pre></div></div>
 <div class="box interp"><div class="box-title">Interpretation</div><p><code>33.4 - 18.6</code> prints as <code>14.799999999999997</code>: computers store decimals in binary, so tiny rounding errors appear.
 This is normal. <code>round(value, 1)</code> shows it with one decimal: 14.8.</p>
 </div>
-<div class="box exercise-task"><div class="box-title">Exercise 2 · Growing degree days and a unit conversion</div><p>Growing degree days (GDD) for one day = mean temperature − base temperature. With tmax = 33.4 and tmin = 18.6 (16 July 2024) and a base of 10 °C, calculate the GDD. Then convert a rainfall of 2.4 inches to mm (1 inch = 25.4 mm) and print it rounded to 1 decimal.</p>
+<div class="box exercise-task"><div class="box-title">Exercise 3 · Growing degree days and a unit conversion</div><p>Growing degree days (GDD) for one day = mean temperature − base temperature. With tmax = 33.4 and tmin = 18.6 (16 July 2024) and a base of 10 °C, calculate the GDD. Then convert a rainfall of 2.4 inches to mm (1 inch = 25.4 mm) and print it rounded to 1 decimal.</p>
 </div>
-<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s01-1" data-idx="8"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[8]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 33.4
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s01-1" data-idx="13"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[13]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 33.4
 tmin = 18.6
 base = 10
 gdd = ____
@@ -851,15 +1002,15 @@ print(&quot;GDD:&quot;, gdd)
 rain_in = 2.4
 rain_mm = ____
 print(&quot;Rain:&quot;, round(____, 1), &quot;mm&quot;)</textarea></div>
-<div class="cell" data-nb="s01-1" data-idx="9"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[9]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># Order of operations: brackets first, then **, then * / // %, then + -
+<div class="cell" data-nb="s01-1" data-idx="14"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[14]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># Order of operations: brackets first, then **, then * / // %, then + -
 tmax = 33.4
 tmin = 18.6
 print((tmax + tmin) / 2)     # the mean
 print(tmax + tmin / 2)       # NOT the mean: tmin / 2 is done first</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">26.0
 42.7</pre></div></div>
-<h2 id="nbs01-1-part-4-assignment-operators">Part 4 · Assignment operators</h2>
+<h2 id="nbs01-1-part-5-assignment-operators">Part 5 · Assignment operators</h2>
 
-<div class="cell" data-nb="s01-1" data-idx="10"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[10]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># Add up growing degree days (base 10 °C) for 1-3 May 2024 (real mean temperatures 12.9, 15.8, 16.1 °C)
+<div class="cell" data-nb="s01-1" data-idx="15"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[15]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># Add up growing degree days (base 10 °C) for 1-3 May 2024 (real mean temperatures 12.9, 15.8, 16.1 °C)
 total_gdd = 0
 total_gdd += 12.9 - 10
 total_gdd += 15.8 - 10
@@ -868,16 +1019,16 @@ print(&quot;GDD after 3 days:&quot;, round(total_gdd, 1))</textarea><div class="
 <div class="box interp"><div class="box-title">Interpretation</div><p><code>total_gdd += x</code> is short for <code>total_gdd = total_gdd + x</code>. In the same way <code>-=</code>, <code>*=</code> and <code>/=</code> change a variable using its
 old value.</p>
 </div>
-<div class="box exercise-task"><div class="box-title">Exercise 3 · Fertiliser store</div><p>A store holds 500 kg of urea (illustrative). 120 kg go to field 1 and 95 kg to field 2, then a new delivery of 250 kg arrives. Use <code>-=</code> and <code>+=</code> to update <code>stock_kg</code> and print what is left.</p>
+<div class="box exercise-task"><div class="box-title">Exercise 4 · Fertiliser store</div><p>A store holds 500 kg of urea (illustrative). 120 kg go to field 1 and 95 kg to field 2, then a new delivery of 250 kg arrives. Use <code>-=</code> and <code>+=</code> to update <code>stock_kg</code> and print what is left.</p>
 </div>
-<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s01-1" data-idx="11"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[11]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">stock_kg = 500
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s01-1" data-idx="16"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[16]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">stock_kg = 500
 stock_kg ____ 120
 stock_kg ____ 95
 stock_kg ____ 250
 print(&quot;Urea in the store:&quot;, stock_kg, &quot;kg&quot;)</textarea></div>
-<h2 id="nbs01-1-part-5-comparison-and-logical-operators">Part 5 · Comparison and logical operators</h2>
+<h2 id="nbs01-1-part-6-comparison-and-logical-operators">Part 6 · Comparison and logical operators</h2>
 
-<div class="cell" data-nb="s01-1" data-idx="12"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[12]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0      # 21 December 2024
+<div class="cell" data-nb="s01-1" data-idx="17"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[17]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0      # 21 December 2024
 rh = 59          # relative humidity, %
 print(tmin &lt; 0)                 # below zero: a frost night?
 print(tmin == -6.0)             # == compares, = stores
@@ -891,19 +1042,19 @@ False</pre></div></div>
 <div class="box interp"><div class="box-title">Interpretation</div><p>Every comparison gives <code>True</code> or <code>False</code>. <code>and</code> needs both parts true; <code>or</code> needs at least one; <code>not</code> turns the answer
 round. These are the building blocks of every advisory rule.</p>
 </div>
-<div class="box exercise-task"><div class="box-title">Exercise 4 · Weather checks</div><p>For 18 July 2024 (tmax = 29.7 °C, RH = 64 %) and a rainfall of rain_mm = 3.1, print: (a) is it a rainy day (2.5 mm or more)? (b) is it warm (tmax above 28)? (c) is there a fungal-disease risk (warm AND RH above 80)?</p>
+<div class="box exercise-task"><div class="box-title">Exercise 5 · Weather checks</div><p>For 18 July 2024 (tmax = 29.7 °C, RH = 64 %) and a rainfall of rain_mm = 3.1, print: (a) is it a rainy day (2.5 mm or more)? (b) is it warm (tmax above 28)? (c) is there a fungal-disease risk (warm AND RH above 80)?</p>
 </div>
-<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s01-1" data-idx="13"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[13]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 29.7
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s01-1" data-idx="18"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[18]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 29.7
 rh = 64
 rain_mm = 3.1
 print(&quot;Rainy day:&quot;, rain_mm ____ 2.5)
 print(&quot;Warm:&quot;, ____)
 print(&quot;Fungal risk:&quot;, ____ and ____)</textarea></div>
-<h2 id="nbs01-1-part-6-your-first-program-on-crop-data">Part 6 · Your first program on crop data</h2>
+<h2 id="nbs01-1-part-7-your-first-program-on-crop-data">Part 7 · Your first program on crop data</h2>
 
 <p>One rice field and its crop-cutting plot. Plot, cost and field values are <strong>illustrative</strong>; the price is the MSP for common paddy, 2024-25 (Rs 2,300 per quintal = Rs 23 per kg).</p>
 
-<div class="cell" data-nb="s01-1" data-idx="14"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[14]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># ---------- Inputs ----------
+<div class="cell" data-nb="s01-1" data-idx="19"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[19]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># ---------- Inputs ----------
 crop = &quot;Rice&quot;
 plot_area_m2 = 20          # crop-cutting plot harvested
 grain_kg_plot = 13.6       # grain from the plot, kg
@@ -935,9 +1086,9 @@ Profitable (B:C above 1)? True</pre></div></div>
 <code>grain_kg_plot = 10.5</code> or <code>cost_rs_ha = 120000</code>) and run again: every result is recalculated at once.</p>
 </div>
 
-<div class="box exercise-task"><div class="box-title">Exercise 5 · Your own crop</div><p>Copy the rice program idea for a maize plot (illustrative values): plot 10 m², grain 5.2 kg, price Rs 22.25 per kg (MSP maize 2024-25: Rs 2,225 per quintal), cost Rs 60,000 per ha. Print the yield in t/ha, the net return and the benefit-cost ratio (2 decimals).</p>
+<div class="box exercise-task"><div class="box-title">Exercise 6 · Your own crop</div><p>Copy the rice program idea for a maize plot (illustrative values): plot 10 m², grain 5.2 kg, price Rs 22.25 per kg (MSP maize 2024-25: Rs 2,225 per quintal), cost Rs 60,000 per ha. Print the yield in t/ha, the net return and the benefit-cost ratio (2 decimals).</p>
 </div>
-<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s01-1" data-idx="15"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[15]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">plot_area_m2 = 10
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s01-1" data-idx="20"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[20]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">plot_area_m2 = 10
 grain_kg_plot = 5.2
 price_rs_kg = 22.25
 cost_rs_ha = 60000
@@ -949,21 +1100,21 @@ bc_ratio = ____
 print(&quot;Yield:&quot;, round(yield_kg_ha / 1000, 2), &quot;t/ha&quot;)
 print(&quot;Net return:&quot;, round(net_rs_ha), &quot;Rs/ha&quot;)
 print(&quot;B:C:&quot;, round(bc_ratio, 2))</textarea></div>
-<h2 id="nbs01-1-part-7-errors-are-messages-not-failures">Part 7 · Errors are messages, not failures</h2>
+<h2 id="nbs01-1-part-8-errors-are-messages-not-failures">Part 8 · Errors are messages, not failures</h2>
 
 <p>Read the <strong>last line</strong> of an error first: it names the error and the reason. Today's common ones: <code>SyntaxError</code>
 (missing bracket or quote), <code>NameError</code> (misspelt name, or its cell not run), <code>TypeError</code> (text joined to a number with <code>+</code>),
 <code>ZeroDivisionError</code> (dividing by zero).</p>
 
-<div class="box exercise-task"><div class="box-title">Exercise 6 · Fix the bugs</div><p>The cell below has three mistakes: a misspelt name, text joined to a number with <code>+</code>, and a missing closing bracket. Run it, read the error, fix one mistake at a time, until it prints the mean temperature.</p>
+<div class="box exercise-task"><div class="box-title">Exercise 7 · Fix the bugs</div><p>The cell below has three mistakes: a misspelt name, text joined to a number with <code>+</code>, and a missing closing bracket. Run it, read the error, fix one mistake at a time, until it prints the mean temperature.</p>
 </div>
-<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s01-1" data-idx="16"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[16]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 7.6
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s01-1" data-idx="21"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[21]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 7.6
 tmin = -6.0
 tmean = (Tmax + tmin) / 2
 print(&quot;Mean temperature: &quot; + tmean</textarea></div>
 <h2 id="nbs01-1-homework-before-day-2">Homework before Day 2</h2>
 <ol>
-<li>Finish all six exercises and keep your copy in Google Drive.</li>
+<li>Finish all seven exercises and keep your copy in Google Drive.</li>
 <li>Change the inputs of the rice program to a crop you know (apple, saffron, maize...) with your own yield, price and cost.</li>
 <li>Take the Day 1 practice quiz on the course page.</li>
 </ol>
@@ -971,7 +1122,7 @@ print(&quot;Mean temperature: &quot; + tmean</textarea></div>
 </section>
 <section class="part" id="downloads"><div class="part-head"><span class="tag">Part C</span><h1>Downloads, data and references</h1></div>
 <h2>Course notes</h2><p><a class="btn" href="notes/S01_Python_Fundamentals_Notes.pdf" download>⬇ Notes (PDF)</a> <a class="btn" href="notes/S01_Python_Fundamentals_Notes.docx" download>⬇ Notes (Word)</a> </p><p>The same notes as Part A, ready to print or read offline.</p>
-<h2>Practical notebook</h2><table class="plain wide"><thead><tr><th>Notebook</th><th>Download</th><th>Colab</th></tr></thead><tbody><tr><td>Google Colab, variables and operators</td><td><a href="notebooks/S01_NB1_Python_Fundamentals_Colab_STUDENT.ipynb" download>.ipynb</a></td><td><a href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S01_NB1_Python_Fundamentals_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Colab</a></td></tr></tbody></table>
+<h2>Practical notebook</h2><table class="plain wide"><thead><tr><th>Notebook</th><th>Download</th><th>Colab</th></tr></thead><tbody><tr><td>Google Colab, variables, data types and operators</td><td><a href="notebooks/S01_NB1_Python_Fundamentals_Colab_STUDENT.ipynb" download>.ipynb</a></td><td><a href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S01_NB1_Python_Fundamentals_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Colab</a></td></tr></tbody></table>
 <h2>Data</h2><p>No data file is needed today. Weather values are real daily values for the Srinagar grid cell (34.0 °N, 74.75 °E) of the ECMWF ERA5 reanalysis via the Open-Meteo Historical Weather API (CC BY 4.0). Crop-plot, cost and stock values are illustrative; paddy and maize prices are the Minimum Support Prices for 2024-25.</p>
 <h2>Sources and further reading</h2><ul class="refs"><li>The Python Tutorial (official documentation): <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">docs.python.org/3/tutorial</a>.</li><li>Google Colaboratory: <a href="https://colab.research.google.com" target="_blank" rel="noopener">colab.research.google.com</a> · <a href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener">Colab FAQ</a>.</li><li>Hersbach, H. et al. (2020). The ERA5 global reanalysis. <i>Quarterly Journal of the Royal Meteorological Society</i> 146: 1999–2049. Data via the <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> Historical Weather API, CC BY 4.0.</li><li>India Meteorological Department: terminology for daily rainfall intensity and the definition of a rainy day (2.5 mm or more).</li><li>Government of India: Minimum Support Prices for Kharif crops, marketing season 2024-25 (common paddy Rs 2,300 and maize Rs 2,225 per quintal).</li><li>Avyagraha teaching material for Python in agriculture and life sciences (PyBio-10 and agromet capacity-building courses, 2026).</li></ul></section>
 </div><footer><div class="wrap foot">
