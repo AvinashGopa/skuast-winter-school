@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 3 · Thinking in Code II: Loops and Functions · SKUAST-K × Avyagraha Winter School</title><meta name="description" content="Day 3 of the SKUAST-Kashmir and Avyagraha winter school: loops and functions in Python with real Srinagar weather.">
+<meta name="author" content="Dr. Avinash Gopa, Avyagraha Research and Analytics LLP">
+<link rel="icon" href="assets/avyagraha_logo_blue.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="assets/site.css"></head>
+<body data-files="" data-packages="matplotlib" data-micropip="">
+<button id="menu" aria-label="Contents">☰</button>
+<nav id="side"><a class="brand" href="index.html"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha"><b>Day 3<br><span>Loops and functions</span></b></a><a class="nbh" href="#top">Overview</a><a href="#plan">The 90-minute plan</a><div class="grp">Part A · Notes</div><a href="#n-about-this-session">About this session</a><a href="#n-1-why-loops">1. Why loops?</a><a href="#n-2-the-for-loop">2. The for loop</a><a href="#n-3-counting-and-adding-with-a-loop">3. Counting and adding with a loop</a><a href="#n-4-loop-if-labelling-every-value">4. Loop + if: labelling every value</a><a href="#n-5-range-positions-and-zip">5. range(), positions and zip()</a><a href="#n-6-building-a-new-list-in-a-loop">6. Building a new list in a loop</a><a href="#n-7-looping-over-a-dictionary">7. Looping over a dictionary</a><a href="#n-8-the-while-loop">8. The while loop</a><a href="#n-9-break-and-continue">9. break and continue</a><a href="#n-10-functions-packing-a-calculation-under-a-name">10. Functions: packing a calculation under a name</a><a href="#n-11-parameters-defaults-and-names">11. Parameters: defaults and names</a><a href="#n-12-functions-with-if-and-loops">12. Functions with if and loops</a><a href="#n-13-ready-made-functions-from-modules">13. Ready-made functions from modules</a><a href="#n-14-mini-project-a-weekly-agromet-bulletin">14. Mini project: a weekly agromet bulletin</a><a href="#n-15-errors-in-loops-and-functions">15. Errors in loops and functions</a><a href="#n-16-what-comes-next">16. What comes next</a><a href="#n-appendix-a-quick-reference">Appendix A. Quick reference</a><a href="#n-appendix-b-think-first-questions-with-answers">Appendix B. Think-first questions (with answers)</a><a href="#n-appendix-c-homework-before-day-4">Appendix C. Homework before Day 4</a><a href="#n-sources-and-further-reading">Sources and further reading</a><div class="grp">Part B · Practical</div><a class="nbh" href="#nbs03-1">Colab notebook · Loops and functions</a><a href="#nbs03-1-part-1-the-for-loop">Part 1 · The for loop</a><a href="#nbs03-1-part-2-counting-and-adding-with-a-loop">Part 2 · Counting and adding with a loop</a><a href="#nbs03-1-part-3-loop-if-a-label-for-every-night">Part 3 · Loop + if: a label for every night</a><a href="#nbs03-1-part-4-zip-building-lists-while">Part 4 · zip, building lists, while</a><a href="#nbs03-1-part-5-functions">Part 5 · Functions</a><a href="#nbs03-1-part-6-mini-project-a-weekly-agromet-bulletin">Part 6 · Mini project: a weekly agromet bulletin</a><a href="#nbs03-1-part-7-errors-are-messages-not-failures">Part 7 · Errors are messages, not failures</a><a href="#nbs03-1-homework-before-day-4">Homework before Day 4</a><div class="grp">Part C</div><a href="#downloads">Downloads &amp; references</a><div class="grp">More</div><a href="index.html">Winter School home</a><a href="quiz.html">📝 Practice quiz</a><a href="https://www.aviqlabs.com" target="_blank" rel="noopener">Avyagraha · aviqlabs.com</a></nav>
+<main><header class="hero" id="top"><div class="wrap">
+ <div class="hero-top"><a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha" class="hero-logo"></a>
+ <div><div class="kicker">Winter School on AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture · SKUAST-Kashmir &amp; Avyagraha · 21 Dec 2026 – 11 Jan 2027</div>
+ <h1>Day 3: Thinking in Code II: Loops and Functions</h1>
+ <div class="when">Wednesday 23 December 2026 · 4:00 to 5:30 PM IST · live via Zoom · Module M1</div></div><img src="assets/skuast_logo.jpg" alt="SKUAST-Kashmir" class="partner-logo"></div>
+ <p class="lead">Repeating and reusing: for loops over real Srinagar weather (frost nights in January 2024, daily ranges, filters), while loops for growing degree days, and your own functions with def, parameters and return, ending with a weekly agromet bulletin built from loops and functions.</p>
+ <div class="person">Resource person: Mr. Rajesh A<small>Research Scientist, Avyagraha Research and Analytics LLP · material prepared by Dr. Avinash Gopa, Avyagraha Research and Analytics LLP · <a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a></small></div>
+ <div class="cta"><a class="btn" href="#plan">90-minute plan</a><a class="btn" href="#n-about-this-session">Notes</a>
+ <a class="btn" href="#nbs03-1">Practical</a><a class="btn colab" href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S03_NB1_Loops_Functions_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+ <a class="btn ghost" href="#downloads">Notes PDF / DOCX</a><a class="btn ghost" href="quiz.html">📝 Quiz</a></div>
+</div></header>
+<div id="py-bar"><span id="py-status" class="py-status">Python is not started yet. It starts when you press ▶ on any code cell.</span>
+<button class="btn ghost start-py" type="button">Start Python now</button></div><div class="wrap">
+<div class="howto"><strong>How to use this page.</strong> <b>Part A</b> holds the complete notes of the session; every example in them
+can be run <b>here in your browser</b> with ▶ (nothing to install; the first start takes up to a minute), edited and run again.
+<b>Part B</b> is the hands-on notebook we use in class: open it in <b>Google Colab</b> (recommended: then <i>File → Save a copy in Drive</i>)
+or run it on this page. The notes are also available as <a href="#downloads">PDF and Word</a>.</div>
+<div class="glance"><div class="stat-tile"><div class="num">90 min</div><div class="lbl">4:00–5:30 PM IST, live via Zoom</div></div><div class="stat-tile"><div class="num">Loops + functions</div><div class="lbl">for, while, range, zip, break, continue; def, parameters, return</div></div><div class="stat-tile"><div class="num">33 examples</div><div class="lbl">in the notes, every one runnable on this page; outputs shown are real</div></div><div class="stat-tile"><div class="num">8 exercises</div><div class="lbl">in the Colab notebook (16 cells), from converting values to a bulletin</div></div><div class="stat-tile"><div class="num">18 frost nights</div><div class="lbl">counted with a loop in January 2024 at the Srinagar grid cell</div></div><div class="stat-tile"><div class="num">30 questions</div><div class="lbl">practice quiz with instant feedback and explanations</div></div></div>
+<section class="part" id="plan"><div class="part-head"><span class="tag">Plan</span><h1>The 90-minute plan and learning outcomes</h1></div><table class="plain wide plan"><thead><tr><th>Time (IST)</th><th>Segment</th><th>What we do</th><th>Where</th></tr></thead><tbody><tr><td>4:00–4:08</td><td>Recap; why loops</td><td>Day 2 labelled one night at a time; a loop does all of them</td><td><a href="#n-1-why-loops">Notes 1</a></td></tr><tr><td>4:08–4:20</td><td>The for loop</td><td>for over lists and strings; colon and indentation</td><td><a href="#n-2-the-for-loop">Notes 2</a> · notebook part 1</td></tr><tr><td>4:20–4:35</td><td>Counting, adding, labelling</td><td>frost nights in January 2024; total, mean, coldest; loop + if labels</td><td><a href="#n-3-counting-and-adding-with-a-loop">Notes 3–4</a> · notebook parts 2–3</td></tr><tr><td>4:35–4:50</td><td>range, zip, lists, while</td><td>range and positions; zip for daily ranges; building and filtering lists; while for GDD; break and continue</td><td><a href="#n-5-range-positions-and-zip">Notes 5–9</a> · notebook part 4</td></tr><tr><td>4:50–5:10</td><td>Functions</td><td>def, parameters, defaults, return vs print; functions with if and loops; modules</td><td><a href="#n-10-functions-packing-a-calculation-under-a-name">Notes 10–13</a> · notebook part 5</td></tr><tr><td>5:10–5:20</td><td>Mini project</td><td>A weekly agromet bulletin for 21–27 December 2024</td><td><a href="#n-14-mini-project-a-weekly-agromet-bulletin">Notes 14</a> · notebook part 6</td></tr><tr><td>5:20–5:30</td><td>Errors and wrap-up</td><td>Indentation, endless loops, None from a missing return; homework; questions</td><td><a href="#n-15-errors-in-loops-and-functions">Notes 15</a> · <a href="quiz.html">Quiz</a></td></tr></tbody></table><div class="grid2"><div class="box key"><div class="box-title">After this session you can</div><ol><li>repeat a step for every value in a list with a for loop;</li><li>count, add up and find extremes with a loop;</li><li>combine loops with if to label and select values, and build new lists;</li><li>repeat until a condition is met with while;</li><li>write your own functions with def, parameters and return;</li><li>combine loops and functions into a small bulletin.</li></ol></div><div class="box try"><div class="box-title">Before the session</div>A laptop with a modern browser (Chrome, Edge or Firefox) and a Google account. Nothing to install. Open <a href="https://colab.research.google.com" target="_blank" rel="noopener">colab.research.google.com</a> once and sign in, so that the notebook opens at once in class. Keep this page open in a second tab. Days 1 and 2 are assumed.</div></div></section>
+<section class="part notes" id="notes"><div class="part-head"><span class="tag">Part A</span><h1>Course notes</h1></div><h2 id="n-about-this-session">About this session</h2>
+<table>
+<thead>
+<tr>
+  <th>Item</th>
+  <th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Programme</strong></td>
+  <td>Winter School on AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture (Python-Based Scientific Applications)</td>
+</tr>
+<tr>
+  <td><strong>Organised by</strong></td>
+  <td>Division of Agrometeorology, Faculty of Horticulture, SKUAST-Kashmir, Shalimar, in collaboration with Avyagraha Research and Analytics LLP</td>
+</tr>
+<tr>
+  <td><strong>Session</strong></td>
+  <td>Day 3 · Module M1 (Scientific Computing with Python for Agricultural Research) · Wednesday 23 December 2026 · 4:00 to 5:30 PM IST · live via Zoom</td>
+</tr>
+<tr>
+  <td><strong>Topic</strong></td>
+  <td>Thinking in code II: loops (<code>for</code>, <code>while</code>) and functions (<code>def</code>)</td>
+</tr>
+<tr>
+  <td><strong>Resource person</strong></td>
+  <td>Mr. Rajesh A, Research Scientist, Avyagraha Research and Analytics LLP</td>
+</tr>
+<tr>
+  <td><strong>You need</strong></td>
+  <td>A laptop, a Google account and a web browser. Days 1 and 2 (variables, operators, lists, dictionaries, <code>if</code>) are assumed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What you will be able to do after this session</strong></p>
+<ol>
+<li>Repeat a step for every value in a list with a <code>for</code> loop.</li>
+<li>Count, add up and find the largest or smallest value with a loop.</li>
+<li>Combine a loop with <code>if</code> to label or select values, and build new lists.</li>
+<li>Repeat a step until a condition is met with a <code>while</code> loop.</li>
+<li>Write your own functions with <code>def</code>, parameters and <code>return</code>.</li>
+<li>Combine loops and functions into a small weekly agromet bulletin.</li>
+</ol>
+<p><strong>How to use these notes.</strong> Every output shown was produced by running the code. The weather lists are real daily values for the Srinagar grid cell of the ERA5 reanalysis: the 31 nights of January 2024, the first week of Chillai Kalan 2024 (21–27 December) and the first days of May 2024.</p>
+<blockquote class="box key"><p><strong>The 90 minutes.</strong> 4:00 recap: lists and if · 4:08 the for loop · 4:20 counting, adding, labelling · 4:35 range, zip, building lists, while, break · 4:50 functions · 5:10 mini project: weekly agromet bulletin · 5:20 errors, think-first questions, homework.</p>
+</blockquote>
+<h2 id="n-1-why-loops">1. Why loops?</h2>
+<p>On Day 2 you labelled one night at a time: change <code>tmin</code>, run the cell, read the answer, repeat. For seven nights that is tiresome; for the 3,653 days of a ten-year weather file it is impossible. A <strong>loop</strong> repeats the same steps for every value automatically.</p>
+<p>These are the real minimum temperatures for all 31 nights of January 2024 at the Srinagar grid cell (ERA5):</p>
+<div class="cell" data-nb="s03-notes" data-idx="1"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[1]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_jan = [1.2, 0.2, -0.8, -0.3, 0.5, -0.9, -1.5, -0.8, 0.4, 0.1, 0.2, -0.1, 1.6, -0.2, -0.1, -0.5,
+            0.3, -0.5, -0.1, -1.3, -0.3, -0.8, -1.3, -1.6, -0.8, 1.9, -0.1, 1.6, 1.1, 0.6, 2.1]
+print(len(tmin_jan), &quot;nights&quot;)
+print(&quot;Coldest:&quot;, min(tmin_jan), &quot;| warmest:&quot;, max(tmin_jan))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">31 nights
+Coldest: -1.6 | warmest: 2.1</pre></div></div><p>How many of these nights were frost nights (0 °C or below)? <code>min</code> and <code>max</code> cannot tell us. A loop can.</p>
+<h2 id="n-2-the-for-loop">2. The for loop</h2>
+<p>A <code>for</code> loop takes the values of a list <strong>one at a time</strong>, gives each one a name, and runs the indented block for it.</p>
+<div class="cell" data-nb="s03-notes" data-idx="2"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[2]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]    # 21-27 December 2024
+for t in tmin_week:
+    print(&quot;Tmin:&quot;, t)
+print(&quot;Done&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Tmin: -6.0
+Tmin: -1.7
+Tmin: -3.3
+Tmin: -5.5
+Tmin: -4.9
+Tmin: -5.3
+Tmin: -4.5
+Done</pre></div></div><p>Read it as: &quot;for each value <code>t</code> in <code>tmin_week</code>, print it&quot;. Three rules, the same as for <code>if</code>:</p>
+<ol>
+<li>The <code>for</code> line ends with a colon <code>:</code>.</li>
+<li>The repeated lines are <strong>indented</strong> by 4 spaces.</li>
+<li>The first line that is not indented (<code>print(&quot;Done&quot;)</code>) runs once, after the loop has finished.</li>
+</ol>
+<p>The name after <code>for</code> is your choice; pick one that says what each value is (<code>t</code>, <code>temp</code>, <code>variety</code>):</p>
+<div class="cell" data-nb="s03-notes" data-idx="3"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[3]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">varieties = [&quot;Delicious&quot;, &quot;Ambri&quot;, &quot;Maharaji&quot;]
+for variety in varieties:
+    print(&quot;Apple variety:&quot;, variety)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Apple variety: Delicious
+Apple variety: Ambri
+Apple variety: Maharaji</pre></div></div><p>A loop also works on the characters of a string:</p>
+<div class="cell" data-nb="s03-notes" data-idx="4"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[4]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">for letter in &quot;Kesar&quot;:
+    print(letter)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">K
+e
+s
+a
+r</pre></div></div><h2 id="n-3-counting-and-adding-with-a-loop">3. Counting and adding with a loop</h2>
+<p>The most useful loop pattern: start a counter (or a total) at 0 <strong>before</strong> the loop, and add to it <strong>inside</strong> the loop.</p>
+<p><strong>Counting frost nights</strong> in January 2024:</p>
+<div class="cell" data-nb="s03-notes" data-idx="5"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[5]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_jan = [1.2, 0.2, -0.8, -0.3, 0.5, -0.9, -1.5, -0.8, 0.4, 0.1, 0.2, -0.1, 1.6, -0.2, -0.1, -0.5,
+            0.3, -0.5, -0.1, -1.3, -0.3, -0.8, -1.3, -1.6, -0.8, 1.9, -0.1, 1.6, 1.1, 0.6, 2.1]
+frost_nights = 0                 # 1. start the counter before the loop
+for t in tmin_jan:
+    if t &lt;= 0:                   # 2. check each night
+        frost_nights += 1        # 3. add one when it is a frost night
+print(&quot;Frost nights in January 2024:&quot;, frost_nights)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Frost nights in January 2024: 18</pre></div></div><p><strong>Adding up</strong>, to get a total and a mean (this is what <code>sum()</code> does for you):</p>
+<div class="cell" data-nb="s03-notes" data-idx="6"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[6]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+total = 0
+for t in tmin_week:
+    total += t
+print(&quot;Total:&quot;, round(total, 1))
+print(&quot;Mean:&quot;, round(total / len(tmin_week), 2))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Total: -31.2
+Mean: -4.46</pre></div></div><p><strong>Finding the coldest value</strong> (this is what <code>min()</code> does): keep the coldest so far, and replace it when a colder night comes:</p>
+<div class="cell" data-nb="s03-notes" data-idx="7"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[7]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+coldest = tmin_week[0]
+for t in tmin_week:
+    if t &lt; coldest:
+        coldest = t
+print(&quot;Coldest night:&quot;, coldest)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Coldest night: -6.0</pre></div></div><p>Python already has <code>sum()</code>, <code>min()</code> and <code>max()</code>, but writing them once with a loop shows what they do inside, and the same pattern answers questions that have no ready-made command, such as &quot;how many frost nights?&quot;.</p>
+<h2 id="n-4-loop-if-labelling-every-value">4. Loop + if: labelling every value</h2>
+<p>The frost advisory from Day 2, now applied to every night of the week at once:</p>
+<div class="cell" data-nb="s03-notes" data-idx="8"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[8]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+for t in tmin_week:
+    if t &lt;= -4:
+        label = &quot;Severe frost&quot;
+    elif t &lt;= 0:
+        label = &quot;Frost&quot;
+    elif t &lt;= 4:
+        label = &quot;Cold night&quot;
+    else:
+        label = &quot;No cold stress&quot;
+    print(t, &quot;°C:&quot;, label)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">-6.0 °C: Severe frost
+-1.7 °C: Frost
+-3.3 °C: Frost
+-5.5 °C: Severe frost
+-4.9 °C: Severe frost
+-5.3 °C: Severe frost
+-4.5 °C: Severe frost</pre></div></div><p>Note the two levels of indentation: the <code>if</code> block is inside the <code>for</code> block. Everything indented under <code>for</code> runs once per night.</p>
+<p>Counting several categories at the same time:</p>
+<div class="cell" data-nb="s03-notes" data-idx="9"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[9]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_jan = [1.2, 0.2, -0.8, -0.3, 0.5, -0.9, -1.5, -0.8, 0.4, 0.1, 0.2, -0.1, 1.6, -0.2, -0.1, -0.5,
+            0.3, -0.5, -0.1, -1.3, -0.3, -0.8, -1.3, -1.6, -0.8, 1.9, -0.1, 1.6, 1.1, 0.6, 2.1]
+below_minus1 = 0
+zero_to_minus1 = 0
+above_zero = 0
+for t in tmin_jan:
+    if t &lt; -1:
+        below_minus1 += 1
+    elif t &lt;= 0:
+        zero_to_minus1 += 1
+    else:
+        above_zero += 1
+print(&quot;Below -1 °C:&quot;, below_minus1)
+print(&quot;-1 to 0 °C:&quot;, zero_to_minus1)
+print(&quot;Above 0 °C:&quot;, above_zero)
+print(&quot;Check, total:&quot;, below_minus1 + zero_to_minus1 + above_zero)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Below -1 °C: 4
+-1 to 0 °C: 14
+Above 0 °C: 13
+Check, total: 31</pre></div></div><p>The last line is a good habit: check that the parts add up to the whole (31 nights).</p>
+<h2 id="n-5-range-positions-and-zip">5. range(), positions and zip()</h2>
+<p><code>range(n)</code> gives the whole numbers 0, 1, ..., n − 1. It is used to repeat something a fixed number of times, or to walk through positions:</p>
+<div class="cell" data-nb="s03-notes" data-idx="10"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[10]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">for i in range(3):
+    print(&quot;Replication&quot;, i + 1)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Replication 1
+Replication 2
+Replication 3</pre></div></div><div class="cell" data-nb="s03-notes" data-idx="11"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[11]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(list(range(5)))
+print(list(range(1, 6)))
+print(list(range(0, 30, 10)))     # start, stop, step</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[0, 1, 2, 3, 4]
+[1, 2, 3, 4, 5]
+[0, 10, 20]</pre></div></div><p>Walking through positions lets you use two lists of the same length together. The dates of our week start at 21 December:</p>
+<div class="cell" data-nb="s03-notes" data-idx="12"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[12]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+for i in range(len(tmin_week)):
+    print(21 + i, &quot;Dec:&quot;, tmin_week[i], &quot;°C&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">21 Dec: -6.0 °C
+22 Dec: -1.7 °C
+23 Dec: -3.3 °C
+24 Dec: -5.5 °C
+25 Dec: -4.9 °C
+26 Dec: -5.3 °C
+27 Dec: -4.5 °C</pre></div></div><p><code>zip()</code> is the neater way to walk through two lists side by side. The diurnal temperature range (DTR) for each day:</p>
+<div class="cell" data-nb="s03-notes" data-idx="13"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[13]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax_week = [7.6, 8.1, 5.3, 8.0, 8.6, 9.4, 7.8]
+tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+for tx, tn in zip(tmax_week, tmin_week):
+    print(&quot;Tmax&quot;, tx, &quot;Tmin&quot;, tn, &quot;DTR&quot;, round(tx - tn, 1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Tmax 7.6 Tmin -6.0 DTR 13.6
+Tmax 8.1 Tmin -1.7 DTR 9.8
+Tmax 5.3 Tmin -3.3 DTR 8.6
+Tmax 8.0 Tmin -5.5 DTR 13.5
+Tmax 8.6 Tmin -4.9 DTR 13.5
+Tmax 9.4 Tmin -5.3 DTR 14.7
+Tmax 7.8 Tmin -4.5 DTR 12.3</pre></div></div><h2 id="n-6-building-a-new-list-in-a-loop">6. Building a new list in a loop</h2>
+<p>Start with an empty list and <code>append</code> a new value in each round:</p>
+<div class="cell" data-nb="s03-notes" data-idx="14"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[14]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+tmin_f = []
+for t in tmin_week:
+    tmin_f.append(round(t * 9 / 5 + 32, 1))     # Celsius to Fahrenheit
+print(tmin_f)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[21.2, 28.9, 26.1, 22.1, 23.2, 22.5, 23.9]</pre></div></div><p>Keeping only some values (a <strong>filter</strong>):</p>
+<div class="cell" data-nb="s03-notes" data-idx="15"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[15]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+severe = []
+for t in tmin_week:
+    if t &lt;= -5:
+        severe.append(t)
+print(&quot;Nights at -5 °C or colder:&quot;, severe)
+print(&quot;How many:&quot;, len(severe))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Nights at -5 °C or colder: [-6.0, -5.5, -5.3]
+How many: 3</pre></div></div><p><strong>List comprehension</strong> (optional, but you will see it everywhere): the same two loops written in one line each.</p>
+<div class="cell" data-nb="s03-notes" data-idx="16"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[16]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+tmin_f = [round(t * 9 / 5 + 32, 1) for t in tmin_week]
+severe = [t for t in tmin_week if t &lt;= -5]
+print(tmin_f)
+print(severe)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[21.2, 28.9, 26.1, 22.1, 23.2, 22.5, 23.9]
+[-6.0, -5.5, -5.3]</pre></div></div><h2 id="n-7-looping-over-a-dictionary">7. Looping over a dictionary</h2>
+<p><code>.items()</code> gives each key together with its value:</p>
+<div class="cell" data-nb="s03-notes" data-idx="17"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[17]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = {&quot;name&quot;: &quot;Srinagar&quot;, &quot;lat&quot;: 34.08, &quot;lon&quot;: 74.83, &quot;elevation_m&quot;: 1587}
+for key, value in station.items():
+    print(key, &quot;:&quot;, value)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">name : Srinagar
+lat : 34.08
+lon : 74.83
+elevation_m : 1587</pre></div></div><p>A dictionary of crop areas (illustrative values, hectares) and its total:</p>
+<div class="cell" data-nb="s03-notes" data-idx="18"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[18]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">area_ha = {&quot;rice&quot;: 1.2, &quot;maize&quot;: 0.5, &quot;apple&quot;: 2.0, &quot;saffron&quot;: 0.3}
+total = 0
+for crop, area in area_ha.items():
+    print(f&quot;{crop:8s} {area} ha&quot;)
+    total += area
+print(&quot;Total area:&quot;, round(total, 1), &quot;ha&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">rice     1.2 ha
+maize    0.5 ha
+apple    2.0 ha
+saffron  0.3 ha
+Total area: 4.0 ha</pre></div></div><h2 id="n-8-the-while-loop">8. The while loop</h2>
+<p>A <code>while</code> loop repeats <strong>as long as a condition stays true</strong>. It fits questions of the form &quot;how many days until ...?&quot;.</p>
+<p>How many days after 1 May 2024 did the crop collect 50 growing degree days (base 10 °C)? Real mean temperatures for 1–10 May 2024:</p>
+<div class="cell" data-nb="s03-notes" data-idx="19"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[19]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmean_may = [12.9, 15.8, 16.1, 15.1, 17.7, 19.0, 19.8, 20.9, 21.4, 18.3]
+gdd = 0
+day = 0
+while gdd &lt; 50:
+    gdd += tmean_may[day] - 10
+    day += 1
+print(&quot;50 GDD reached after&quot;, day, &quot;days; total&quot;, round(gdd, 1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">50 GDD reached after 8 days; total 57.3</pre></div></div><p>Inside a <code>while</code> loop something must move the condition towards <code>False</code> (here <code>gdd</code> grows each round). Otherwise the loop never ends. In Colab, stop a runaway loop with the stop button next to the cell.</p>
+<h2 id="n-9-break-and-continue">9. break and continue</h2>
+<p><code>break</code> leaves a loop at once; <code>continue</code> skips to the next value.</p>
+<p>The first night of the week warmer than −2 °C:</p>
+<div class="cell" data-nb="s03-notes" data-idx="20"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[20]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+for i in range(len(tmin_week)):
+    if tmin_week[i] &gt; -2:
+        print(&quot;First night above -2 °C:&quot;, 21 + i, &quot;Dec,&quot;, tmin_week[i], &quot;°C&quot;)
+        break</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">First night above -2 °C: 22 Dec, -1.7 °C</pre></div></div><p>Printing only the severe-frost nights, skipping the rest:</p>
+<div class="cell" data-nb="s03-notes" data-idx="21"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[21]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+for t in tmin_week:
+    if t &gt; -5:
+        continue
+    print(&quot;Severe:&quot;, t)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Severe: -6.0
+Severe: -5.5
+Severe: -5.3</pre></div></div><h2 id="n-10-functions-packing-a-calculation-under-a-name">10. Functions: packing a calculation under a name</h2>
+<p>You have already used many functions: <code>print()</code>, <code>len()</code>, <code>round()</code>, <code>max()</code>. A <strong>function</strong> takes input values, does a job and gives back a result. You can write your own with <code>def</code>:</p>
+<div class="cell" data-nb="s03-notes" data-idx="22"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[22]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def c_to_f(c):
+    return c * 9 / 5 + 32
+
+print(c_to_f(0))
+print(c_to_f(-6.0))
+print(round(c_to_f(33.4), 1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">32.0
+21.2
+92.1</pre></div></div><p>The parts of a function:</p>
+<ul>
+<li><code>def</code> starts it, then the <strong>name</strong> (<code>c_to_f</code>), then the <strong>parameters</strong> in brackets (<code>c</code>), then a colon.</li>
+<li>The indented <strong>body</strong> does the work.</li>
+<li><code>return</code> sends the result back to where the function was called.</li>
+<li>Nothing happens until you <strong>call</strong> it: <code>c_to_f(-6.0)</code>.</li>
+</ul>
+<p>Why write functions? You write the formula <strong>once</strong>, give it a clear name, and use it anywhere, with no copy-paste mistakes. If the formula must change, you change it in one place.</p>
+<p>A short text in triple quotes right under <code>def</code> (a <strong>docstring</strong>) says what the function does:</p>
+<div class="cell" data-nb="s03-notes" data-idx="23"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[23]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def gdd_day(tmax, tmin, base):
+    &quot;&quot;&quot;Growing degree days for one day: mean temperature minus base, never below zero.&quot;&quot;&quot;
+    gdd = (tmax + tmin) / 2 - base
+    if gdd &lt; 0:
+        gdd = 0
+    return round(gdd, 2)
+
+print(gdd_day(33.4, 18.6, 10))      # 16 July 2024
+print(gdd_day(7.6, -6.0, 10))       # 21 December 2024: too cold, no growth</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">16.0
+0</pre></div></div><h2 id="n-11-parameters-defaults-and-names">11. Parameters: defaults and names</h2>
+<p>A parameter can have a <strong>default value</strong>, used when you leave it out. Arguments can also be given <strong>by name</strong>, in any order:</p>
+<div class="cell" data-nb="s03-notes" data-idx="24"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[24]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def gdd_day(tmax, tmin, base=10):
+    &quot;&quot;&quot;Growing degree days for one day (default base 10 °C).&quot;&quot;&quot;
+    gdd = (tmax + tmin) / 2 - base
+    if gdd &lt; 0:
+        gdd = 0
+    return round(gdd, 2)
+
+print(gdd_day(33.4, 18.6))            # base 10 (default)
+print(gdd_day(33.4, 18.6, base=5))    # wheat often uses a base of about 5 °C
+print(gdd_day(tmin=18.6, tmax=33.4))  # by name, in any order</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">16.0
+21.0
+16.0</pre></div></div><p><strong><code>return</code> versus <code>print</code>.</strong> <code>print</code> only shows a value on the screen; <code>return</code> hands it back so you can store it and calculate with it. A function without <code>return</code> gives back <code>None</code>:</p>
+<div class="cell" data-nb="s03-notes" data-idx="25"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[25]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def show_mean(a, b):
+    print((a + b) / 2)
+
+def get_mean(a, b):
+    return (a + b) / 2
+
+x = show_mean(7.6, -6.0)
+y = get_mean(7.6, -6.0)
+print(&quot;x is&quot;, x)
+print(&quot;y is&quot;, round(y, 1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">0.7999999999999998
+x is None
+y is 0.8</pre></div></div><p>Variables made inside a function (like <code>gdd</code> above) are <strong>local</strong>: they exist only while the function runs. Give values in through parameters and take results out with <code>return</code>.</p>
+<h2 id="n-12-functions-with-if-and-loops">12. Functions with if and loops</h2>
+<p>A function can contain an <code>if</code>, a loop, or both. The frost advisory as a function:</p>
+<div class="cell" data-nb="s03-notes" data-idx="26"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[26]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def frost_label(tmin):
+    &quot;&quot;&quot;Classroom frost label for one night&#x27;s minimum temperature.&quot;&quot;&quot;
+    if tmin &lt;= -4:
+        return &quot;Severe frost&quot;
+    elif tmin &lt;= 0:
+        return &quot;Frost&quot;
+    elif tmin &lt;= 4:
+        return &quot;Cold night&quot;
+    else:
+        return &quot;No cold stress&quot;
+
+print(frost_label(-6.0))
+print(frost_label(2.5))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Severe frost
+Cold night</pre></div></div><p>A function that loops over a whole list:</p>
+<div class="cell" data-nb="s03-notes" data-idx="27"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[27]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def count_frost(temps):
+    &quot;&quot;&quot;Number of nights at or below 0 °C in a list of minimum temperatures.&quot;&quot;&quot;
+    n = 0
+    for t in temps:
+        if t &lt;= 0:
+            n += 1
+    return n
+
+tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+tmin_jan = [1.2, 0.2, -0.8, -0.3, 0.5, -0.9, -1.5, -0.8, 0.4, 0.1, 0.2, -0.1, 1.6, -0.2, -0.1, -0.5,
+            0.3, -0.5, -0.1, -1.3, -0.3, -0.8, -1.3, -1.6, -0.8, 1.9, -0.1, 1.6, 1.1, 0.6, 2.1]
+print(&quot;Week:&quot;, count_frost(tmin_week), &quot;frost nights&quot;)
+print(&quot;January:&quot;, count_frost(tmin_jan), &quot;frost nights&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Week: 7 frost nights
+January: 18 frost nights</pre></div></div><p>The same function answers the question for a week, a month or ten years: that is the power of writing it once.</p>
+<p>The IMD rainfall category as a function, used in a loop over several days (illustrative rainfall values, mm):</p>
+<div class="cell" data-nb="s03-notes" data-idx="28"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[28]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def rain_category(mm):
+    &quot;&quot;&quot;IMD category of one day&#x27;s rainfall at a station (mm).&quot;&quot;&quot;
+    if mm == 0:
+        return &quot;No rain&quot;
+    elif mm &lt; 2.5:
+        return &quot;Very light rain&quot;
+    elif mm &lt; 15.6:
+        return &quot;Light rain&quot;
+    elif mm &lt; 64.5:
+        return &quot;Moderate rain&quot;
+    elif mm &lt; 115.6:
+        return &quot;Heavy rain&quot;
+    elif mm &lt; 204.5:
+        return &quot;Very heavy rain&quot;
+    else:
+        return &quot;Extremely heavy rain&quot;
+
+for mm in [0, 1.2, 8.0, 23.0, 70.5, 130.0, 250.0]:
+    print(mm, &quot;mm:&quot;, rain_category(mm))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">0 mm: No rain
+1.2 mm: Very light rain
+8.0 mm: Light rain
+23.0 mm: Moderate rain
+70.5 mm: Heavy rain
+130.0 mm: Very heavy rain
+250.0 mm: Extremely heavy rain</pre></div></div><h2 id="n-13-ready-made-functions-from-modules">13. Ready-made functions from modules</h2>
+<p>A <strong>module</strong> is a file of functions someone else wrote. <code>import</code> brings it in. Python comes with many; two handy ones:</p>
+<div class="cell" data-nb="s03-notes" data-idx="29"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[29]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">import math
+import statistics
+
+tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+print(math.sqrt(16))
+print(statistics.mean(tmin_week))
+print(statistics.median(tmin_week))
+print(round(statistics.stdev(tmin_week), 2))     # standard deviation</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">4.0
+-4.457142857142857
+-4.9
+1.49</pre></div></div><p>On Day 4 we import the big scientific modules the same way: <code>import numpy as np</code>, <code>import pandas as pd</code>, <code>import matplotlib.pyplot as plt</code>.</p>
+<h2 id="n-14-mini-project-a-weekly-agromet-bulletin">14. Mini project: a weekly agromet bulletin</h2>
+<p>Loops, functions, lists, conditions and f-strings together. Real values for 21–27 December 2024, Srinagar grid cell (ERA5):</p>
+<div class="cell" data-nb="s03-notes" data-idx="30"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[30]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">dates = [&quot;21 Dec&quot;, &quot;22 Dec&quot;, &quot;23 Dec&quot;, &quot;24 Dec&quot;, &quot;25 Dec&quot;, &quot;26 Dec&quot;, &quot;27 Dec&quot;]
+tmax_week = [7.6, 8.1, 5.3, 8.0, 8.6, 9.4, 7.8]
+tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+rh_week = [59, 62, 71, 68, 58, 52, 58]
+
+def frost_label(tmin):
+    if tmin &lt;= -4:
+        return &quot;Severe frost&quot;
+    elif tmin &lt;= 0:
+        return &quot;Frost&quot;
+    elif tmin &lt;= 4:
+        return &quot;Cold night&quot;
+    return &quot;No cold stress&quot;
+
+def gdd_day(tmax, tmin, base=10):
+    return max((tmax + tmin) / 2 - base, 0)
+
+print(&quot;Weekly agromet bulletin · Srinagar · 21-27 December 2024&quot;)
+print(&quot;-&quot; * 58)
+total_gdd = 0
+severe_nights = 0
+for d, tx, tn, rh in zip(dates, tmax_week, tmin_week, rh_week):
+    label = frost_label(tn)
+    total_gdd += gdd_day(tx, tn)
+    if label == &quot;Severe frost&quot;:
+        severe_nights += 1
+    print(f&quot;{d}  Tmax {tx:4.1f}  Tmin {tn:5.1f}  RH {rh}%  {label}&quot;)
+print(&quot;-&quot; * 58)
+print(f&quot;Mean Tmin: {sum(tmin_week) / len(tmin_week):.1f} °C | severe frost nights: {severe_nights} | GDD (base 10): {total_gdd}&quot;)
+if severe_nights &gt;= 4:
+    print(&quot;Advisory: protect nurseries and young plants; irrigate lightly in the evening before frost nights.&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Weekly agromet bulletin · Srinagar · 21-27 December 2024
+----------------------------------------------------------
+21 Dec  Tmax  7.6  Tmin  -6.0  RH 59%  Severe frost
+22 Dec  Tmax  8.1  Tmin  -1.7  RH 62%  Frost
+23 Dec  Tmax  5.3  Tmin  -3.3  RH 71%  Frost
+24 Dec  Tmax  8.0  Tmin  -5.5  RH 68%  Severe frost
+25 Dec  Tmax  8.6  Tmin  -4.9  RH 58%  Severe frost
+26 Dec  Tmax  9.4  Tmin  -5.3  RH 52%  Severe frost
+27 Dec  Tmax  7.8  Tmin  -4.5  RH 58%  Severe frost
+----------------------------------------------------------
+Mean Tmin: -4.5 °C | severe frost nights: 5 | GDD (base 10): 0
+Advisory: protect nurseries and young plants; irrigate lightly in the evening before frost nights.</pre></div></div><p>Change the lists to another week and run it again: the whole bulletin is rewritten in a second. This is the kind of job that NumPy and pandas will do for whole data files from Day 4 onwards.</p>
+<p>The advisory sentence is a general cold-wave practice written for this exercise, not an official SKUAST advisory.</p>
+<h2 id="n-15-errors-in-loops-and-functions">15. Errors in loops and functions</h2>
+<table>
+<thead>
+<tr>
+  <th>Error or problem</th>
+  <th>Usual cause</th>
+  <th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>IndentationError</code></td>
+  <td>the line under <code>for</code>, <code>while</code> or <code>def</code> not indented</td>
+  <td>indent with 4 spaces</td>
+</tr>
+<tr>
+  <td>loop never ends</td>
+  <td>nothing inside the <code>while</code> changes the condition</td>
+  <td>update the variable inside the loop</td>
+</tr>
+<tr>
+  <td>result is <code>None</code></td>
+  <td>the function has <code>print</code> but no <code>return</code></td>
+  <td>add <code>return</code></td>
+</tr>
+<tr>
+  <td><code>NameError</code></td>
+  <td>function called before its cell was run, or a local variable used outside</td>
+  <td>run the <code>def</code> cell first; use the returned value</td>
+</tr>
+<tr>
+  <td><code>TypeError: missing 1 required positional argument</code></td>
+  <td>function called with too few values</td>
+  <td>give every parameter a value, or a default</td>
+</tr>
+<tr>
+  <td><code>IndexError</code> in a <code>while</code></td>
+  <td>the counter ran past the end of the list</td>
+  <td>add <code>and day &lt; len(values)</code> to the condition</td>
+</tr>
+</tbody>
+</table>
+<div class="cell errdemo" data-nb="s03-notes" data-idx="31"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[31]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">for t in [-6.0, -1.7]:
+print(t)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">IndentationError: expected an indented block after &#x27;for&#x27; statement on line 1</pre></div></div><div class="cell errdemo" data-nb="s03-notes" data-idx="32"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[32]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def gdd_day(tmax, tmin, base):
+    return (tmax + tmin) / 2 - base
+
+print(gdd_day(33.4, 18.6))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">TypeError: gdd_day() missing 1 required positional argument: &#x27;base&#x27;</pre></div></div><div class="cell errdemo" data-nb="s03-notes" data-idx="33"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[33]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def mean_of(values):
+    running_sum = 0
+    for v in values:
+        running_sum += v
+    return running_sum / len(values)
+
+print(running_sum)          # a local variable does not exist outside its function</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">NameError: name &#x27;running_sum&#x27; is not defined</pre></div></div><h2 id="n-16-what-comes-next">16. What comes next</h2>
+<ul>
+<li><strong>Day 4:</strong> NumPy, pandas and Matplotlib. Read a whole weather or crop file in one line, select and summarise columns, draw graphs, and save the results as CSV and Excel files.</li>
+<li>Loops and functions remain useful there, but pandas works on a whole column at once, so many loops become a single line.</li>
+</ul>
+<h2 id="n-appendix-a-quick-reference">Appendix A. Quick reference</h2>
+<table>
+<thead>
+<tr>
+  <th>You want to</th>
+  <th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>repeat for each value</td>
+  <td><code>for t in values:</code></td>
+</tr>
+<tr>
+  <td>repeat n times</td>
+  <td><code>for i in range(n):</code></td>
+</tr>
+<tr>
+  <td>two lists together</td>
+  <td><code>for a, b in zip(list1, list2):</code></td>
+</tr>
+<tr>
+  <td>keys and values of a dictionary</td>
+  <td><code>for k, v in d.items():</code></td>
+</tr>
+<tr>
+  <td>count</td>
+  <td><code>n = 0</code> before, <code>n += 1</code> inside</td>
+</tr>
+<tr>
+  <td>add up</td>
+  <td><code>total = 0</code> before, <code>total += t</code> inside</td>
+</tr>
+<tr>
+  <td>build a list</td>
+  <td><code>new = []</code> before, <code>new.append(x)</code> inside</td>
+</tr>
+<tr>
+  <td>list in one line</td>
+  <td><code>[f(t) for t in values if t &lt; 0]</code></td>
+</tr>
+<tr>
+  <td>repeat while true</td>
+  <td><code>while condition:</code></td>
+</tr>
+<tr>
+  <td>leave a loop / skip a value</td>
+  <td><code>break</code> / <code>continue</code></td>
+</tr>
+<tr>
+  <td>define a function</td>
+  <td><code>def name(a, b=10):</code></td>
+</tr>
+<tr>
+  <td>give back a result</td>
+  <td><code>return value</code></td>
+</tr>
+<tr>
+  <td>use a module</td>
+  <td><code>import statistics</code> then <code>statistics.mean(x)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="n-appendix-b-think-first-questions-with-answers">Appendix B. Think-first questions (with answers)</h2>
+<ol>
+<li><code>for t in [1, 2, 3]: print(t * 2)</code> → <code>2</code>, <code>4</code>, <code>6</code> on three lines</li>
+<li><code>print(list(range(4)))</code> → <code>[0, 1, 2, 3]</code></li>
+<li><code>print(list(range(2, 10, 3)))</code> → <code>[2, 5, 8]</code></li>
+<li><code>n = 0</code>, then <code>for t in [-1, 2, -3, 0]:</code> with <code>if t &lt;= 0: n += 1</code>, then <code>print(n)</code> → <code>3</code></li>
+<li><code>total = 0</code>, then <code>for t in [4, 5, 6]: total += t</code>, then <code>print(total)</code> → <code>15</code></li>
+<li>How many times does <code>print(&quot;hi&quot;)</code> run in <code>for i in range(5):</code>? → 5</li>
+<li><code>for a, b in zip([1, 2], [10, 20]): print(a + b)</code> → <code>11</code>, <code>22</code></li>
+<li><code>x = []</code>, then <code>for t in [3, 4]: x.append(t * t)</code>, then <code>print(x)</code> → <code>[9, 16]</code></li>
+<li><code>print([t for t in [5, -2, 0, -7] if t &lt; 0])</code> → <code>[-2, -7]</code></li>
+<li>In <code>while n &lt; 3: n += 1</code> starting from <code>n = 0</code>, what is <code>n</code> at the end? → <code>3</code></li>
+<li><code>for t in [-6, -1, 2, -5]:</code> with <code>if t &gt; 0: break</code> and <code>print(t)</code> after the <code>if</code> → prints <code>-6</code>, <code>-1</code>, then stops</li>
+<li>Same loop with <code>continue</code> instead of <code>break</code> → prints <code>-6</code>, <code>-1</code>, <code>-5</code></li>
+<li><code>def f(x): return x + 1</code> then <code>print(f(4))</code> → <code>5</code></li>
+<li><code>def f(x): print(x + 1)</code> then <code>y = f(4)</code> then <code>print(y)</code> → prints <code>5</code>, then <code>None</code></li>
+<li><code>def area(l, w=2): return l * w</code> then <code>print(area(5))</code> → <code>10</code></li>
+<li>Same function, <code>print(area(5, w=3))</code> → <code>15</code></li>
+<li><code>print(frost_label(-0.5))</code> with the function in section 12 → <code>Frost</code></li>
+<li><code>print(rain_category(15.6))</code> → <code>Moderate rain</code></li>
+<li>What is missing: <code>def gdd_day(tmax, tmin)</code> followed by an indented line? → the colon after the brackets</li>
+<li>Why can <code>while gdd &lt; 50:</code> run for ever? → if nothing inside the loop increases <code>gdd</code></li>
+</ol>
+<h2 id="n-appendix-c-homework-before-day-4">Appendix C. Homework before Day 4</h2>
+<ol>
+<li>Open the participant notebook in Colab, choose <strong>File → Save a copy in Drive</strong>, run every cell and complete the exercises.</li>
+<li>Write a function <code>chill_day(tmean)</code> that returns <code>True</code> when 0 ≤ tmean ≤ 7.2 °C (a rough daily stand-in for the winter chilling that apple needs). Use it in a loop to count the chill days in this real week of mean temperatures (21–27 December 2024): <code>[-0.2, 1.6, 0.8, 0.3, 0.2, 0.7, 1.0]</code>.</li>
+<li>Run the weekly bulletin in section 14 with the January 2024 minimum temperatures for the first week (1–7 January) and your own Tmax values.</li>
+<li>Take the Day 3 practice quiz on the course page.</li>
+</ol>
+<h2 id="n-sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li>The Python Tutorial (official documentation): control flow and defining functions, <a target="_blank" rel="noopener" href="https://docs.python.org/3/tutorial/controlflow.html">https://docs.python.org/3/tutorial/controlflow.html</a>.</li>
+<li>Hersbach, H. et al. (2020). The ERA5 global reanalysis. <em>Quarterly Journal of the Royal Meteorological Society</em> 146: 1999–2049. Daily values for the Srinagar grid cell (34.0 °N, 74.75 °E) via the Open-Meteo Historical Weather API (<a target="_blank" rel="noopener" href="https://open-meteo.com">https://open-meteo.com</a>), CC BY 4.0.</li>
+<li>India Meteorological Department, terminology for daily rainfall intensity (very light to extremely heavy rain).</li>
+<li>Avyagraha teaching material for Python in agriculture and life sciences (PyBio-10 Day 3, 2026).</li>
+</ul>
+</section>
+
+<section class="part nb" id="nbs03-1">
+<div class="part-head"><span class="tag">Notebook 1 of 1 · for loop · counting and adding · loop + if · zip, building lists, while · functions · weekly bulletin · errors</span><h1>Loops and functions</h1></div>
+<div class="nb-intro"><p>The practical of Day 3, in seven parts. Run every cell, read the explanation under it, and do the eight exercises (fill in each <code>____</code>). All temperatures are real Srinagar values.</p>
+</div>
+<div class="nb-actions">
+  <a class="btn colab" href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S03_NB1_Loops_Functions_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
+  <a class="btn ghost" href="notebooks/S03_NB1_Loops_Functions_Colab_STUDENT.ipynb" download>Download .ipynb</a>
+  <span class="grow"></span>
+  <button class="btn run-all" data-nb="s03-1" type="button">▶ Run all cells here</button>
+  <button class="btn ghost restart" data-nb="s03-1" type="button">Restart</button>
+</div><h2 id="nbs03-1-part-1-the-for-loop">Part 1 · The for loop</h2>
+
+
+<div class="cell" data-nb="s03-1" data-idx="1"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[1]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]    # 21-27 December 2024, Srinagar (ERA5)
+tmax_week = [7.6, 8.1, 5.3, 8.0, 8.6, 9.4, 7.8]
+for t in tmin_week:
+    print(&quot;Tmin:&quot;, t)
+print(&quot;Done&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Tmin: -6.0
+Tmin: -1.7
+Tmin: -3.3
+Tmin: -5.5
+Tmin: -4.9
+Tmin: -5.3
+Tmin: -4.5
+Done</pre></div></div>
+<div class="box interp"><div class="box-title">Interpretation</div><p>&quot;For each value <code>t</code> in <code>tmin_week</code>, run the indented lines.&quot; The indented block runs seven times, once per night; the
+last line is not indented, so it runs once, after the loop.</p>
+</div>
+<div class="box exercise-task"><div class="box-title">Exercise 1 · Convert every value</div><p>Loop over <code>tmax_week</code> and print each maximum temperature in °F (°C × 9/5 + 32), rounded to 1 decimal.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s03-1" data-idx="2"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[2]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">for t in ____:
+    print(t, &quot;°C =&quot;, round(____, 1), &quot;°F&quot;)</textarea></div>
+<h2 id="nbs03-1-part-2-counting-and-adding-with-a-loop">Part 2 · Counting and adding with a loop</h2>
+
+<div class="cell" data-nb="s03-1" data-idx="3"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[3]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_jan = [1.2, 0.2, -0.8, -0.3, 0.5, -0.9, -1.5, -0.8, 0.4, 0.1, 0.2, -0.1, 1.6, -0.2, -0.1, -0.5,
+            0.3, -0.5, -0.1, -1.3, -0.3, -0.8, -1.3, -1.6, -0.8, 1.9, -0.1, 1.6, 1.1, 0.6, 2.1]          # all 31 nights of January 2024
+frost_nights = 0                 # start the counter before the loop
+for t in tmin_jan:
+    if t &lt;= 0:
+        frost_nights += 1        # add one for each frost night
+print(&quot;Frost nights in January 2024:&quot;, frost_nights, &quot;of&quot;, len(tmin_jan))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Frost nights in January 2024: 18 of 31</pre></div></div>
+<div class="box interp"><div class="box-title">Interpretation</div><p>The counting pattern: set a counter to 0 <strong>before</strong> the loop, add to it <strong>inside</strong> the loop, print it <strong>after</strong> the loop.
+January 2024 had <strong>18</strong> frost nights at this grid cell.</p>
+</div>
+<div class="box exercise-task"><div class="box-title">Exercise 2 · Rainy days and total rain</div><p>Rainfall on seven days (illustrative, mm): <code>[12.5, 0.0, 3.1, 0.4, 25.0, 0.0, 2.5]</code>. With one loop, add up the total rain and count the rainy days (2.5 mm or more).</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s03-1" data-idx="4"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[4]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">rain_week = [12.5, 0.0, 3.1, 0.4, 25.0, 0.0, 2.5]
+total = 0
+rainy_days = 0
+for mm in rain_week:
+    total += ____
+    if ____:
+        rainy_days += 1
+print(&quot;Total rain:&quot;, total, &quot;mm | rainy days:&quot;, rainy_days)</textarea></div>
+<h2 id="nbs03-1-part-3-loop-if-a-label-for-every-night">Part 3 · Loop + if: a label for every night</h2>
+
+<div class="cell" data-nb="s03-1" data-idx="5"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[5]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">for t in tmin_week:
+    if t &lt;= -4:
+        label = &quot;Severe frost&quot;
+    elif t &lt;= 0:
+        label = &quot;Frost&quot;
+    elif t &lt;= 4:
+        label = &quot;Cold night&quot;
+    else:
+        label = &quot;No cold stress&quot;
+    print(t, &quot;°C:&quot;, label)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">-6.0 °C: Severe frost
+-1.7 °C: Frost
+-3.3 °C: Frost
+-5.5 °C: Severe frost
+-4.9 °C: Severe frost
+-5.3 °C: Severe frost
+-4.5 °C: Severe frost</pre></div></div>
+<div class="box exercise-task"><div class="box-title">Exercise 3 · Count the categories</div><p>Using <code>tmin_jan</code>, count how many nights were below −1 °C, how many between −1 and 0 °C, and how many above 0 °C. Check that the three counts add up to 31.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s03-1" data-idx="6"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[6]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">below_minus1 = 0
+zero_to_minus1 = 0
+above_zero = 0
+for t in tmin_jan:
+    if ____:
+        below_minus1 += 1
+    elif ____:
+        zero_to_minus1 += 1
+    else:
+        above_zero += 1
+print(below_minus1, zero_to_minus1, above_zero, &quot;total&quot;, ____)</textarea></div>
+<h2 id="nbs03-1-part-4-zip-building-lists-while">Part 4 · zip, building lists, while</h2>
+
+<div class="cell" data-nb="s03-1" data-idx="7"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[7]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># Diurnal temperature range for each day: two lists side by side
+for tx, tn in zip(tmax_week, tmin_week):
+    print(&quot;Tmax&quot;, tx, &quot;Tmin&quot;, tn, &quot;DTR&quot;, round(tx - tn, 1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Tmax 7.6 Tmin -6.0 DTR 13.6
+Tmax 8.1 Tmin -1.7 DTR 9.8
+Tmax 5.3 Tmin -3.3 DTR 8.6
+Tmax 8.0 Tmin -5.5 DTR 13.5
+Tmax 8.6 Tmin -4.9 DTR 13.5
+Tmax 9.4 Tmin -5.3 DTR 14.7
+Tmax 7.8 Tmin -4.5 DTR 12.3</pre></div></div>
+<div class="box exercise-task"><div class="box-title">Exercise 4 · Keep only the severe nights</div><p>Start with an empty list <code>severe</code> and, in a loop over <code>tmin_week</code>, append every value of −5 °C or colder. Print the list and its length.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s03-1" data-idx="8"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[8]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">severe = []
+for t in tmin_week:
+    if ____:
+        severe.____(t)
+print(severe, len(severe))</textarea></div>
+<div class="cell" data-nb="s03-1" data-idx="9"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[9]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># while: days from 1 May 2024 until 100 growing degree days (base 10 °C) are reached
+tmean_may = [12.9, 15.8, 16.1, 15.1, 17.7, 19.0, 19.8, 20.9, 21.4, 18.3,
+             18.3, 14.8, 16.5, 18.6, 20.3, 21.2, 21.3, 20.8, 20.1, 19.9]     # real Tmean, 1-20 May 2024
+gdd = 0
+day = 0
+while gdd &lt; 100 and day &lt; len(tmean_may):
+    gdd += tmean_may[day] - 10
+    day += 1
+print(&quot;100 GDD reached after&quot;, day, &quot;days; total&quot;, round(gdd, 1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">100 GDD reached after 14 days; total 105.2</pre></div></div>
+<div class="box interp"><div class="box-title">Interpretation</div><p>A <code>while</code> loop repeats as long as its condition is true. <code>day &lt; len(tmean_may)</code> is a safety check: the loop stops at the end
+of the list even if 100 GDD were never reached. 100 GDD were reached after <strong>14</strong> days.</p>
+</div>
+<h2 id="nbs03-1-part-5-functions">Part 5 · Functions</h2>
+
+<div class="cell" data-nb="s03-1" data-idx="10"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[10]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def gdd_day(tmax, tmin, base=10):
+    &quot;&quot;&quot;Growing degree days for one day: mean temperature minus base, never below zero.&quot;&quot;&quot;
+    gdd = (tmax + tmin) / 2 - base
+    if gdd &lt; 0:
+        gdd = 0
+    return round(gdd, 2)
+
+print(gdd_day(33.4, 18.6))            # 16 July 2024
+print(gdd_day(33.4, 18.6, base=5))    # another crop&#x27;s base temperature
+print(gdd_day(7.6, -6.0))             # 21 December 2024: no growth</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">16.0
+21.0
+0</pre></div></div>
+<div class="box interp"><div class="box-title">Interpretation</div><p><code>def</code> makes a function: a name, parameters in brackets, a colon, an indented body and <code>return</code> with the result. <code>base=10</code>
+is a default value, used when you leave it out. Write the formula once; use it everywhere.</p>
+</div>
+<div class="box exercise-task"><div class="box-title">Exercise 5 · A function for chill days</div><p>Write <code>chill_day(tmean)</code> that returns <code>True</code> when 0 ≤ tmean ≤ 7.2 °C (a rough daily stand-in for the winter chilling that apple needs) and <code>False</code> otherwise. Test it on −0.2, 1.6 and 9.0.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s03-1" data-idx="11"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[11]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def chill_day(tmean):
+    return ____ &lt;= tmean &lt;= ____
+
+print(chill_day(-0.2), chill_day(1.6), chill_day(9.0))</textarea></div>
+<div class="box exercise-task"><div class="box-title">Exercise 6 · A function with a loop inside</div><p>Write <code>count_chill(temps)</code> that loops over a list of daily mean temperatures, uses <code>chill_day()</code> and returns the number of chill days. Use it on the real mean temperatures of 21–27 December 2024: <code>[-0.2, 1.6, 0.8, 0.3, 0.2, 0.7, 1.0]</code>.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s03-1" data-idx="12"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[12]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def count_chill(temps):
+    n = 0
+    for t in temps:
+        if ____:
+            n += 1
+    return ____
+
+tmean_week = [-0.2, 1.6, 0.8, 0.3, 0.2, 0.7, 1.0]
+print(&quot;Chill days:&quot;, count_chill(tmean_week))</textarea></div>
+<div class="cell" data-nb="s03-1" data-idx="13"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[13]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># return versus print: only return gives a value you can store
+def show_mean(a, b):
+    print((a + b) / 2)
+
+def get_mean(a, b):
+    return (a + b) / 2
+
+x = show_mean(7.6, -6.0)
+y = get_mean(7.6, -6.0)
+print(&quot;x is&quot;, x, &quot;| y is&quot;, round(y, 1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">0.7999999999999998
+x is None | y is 0.8</pre></div></div>
+<h2 id="nbs03-1-part-6-mini-project-a-weekly-agromet-bulletin">Part 6 · Mini project: a weekly agromet bulletin</h2>
+
+<div class="cell" data-nb="s03-1" data-idx="14"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[14]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">dates = [&quot;21 Dec&quot;, &quot;22 Dec&quot;, &quot;23 Dec&quot;, &quot;24 Dec&quot;, &quot;25 Dec&quot;, &quot;26 Dec&quot;, &quot;27 Dec&quot;]
+rh_week = [59, 62, 71, 68, 58, 52, 58]
+
+def frost_label(tmin):
+    if tmin &lt;= -4:
+        return &quot;Severe frost&quot;
+    elif tmin &lt;= 0:
+        return &quot;Frost&quot;
+    elif tmin &lt;= 4:
+        return &quot;Cold night&quot;
+    return &quot;No cold stress&quot;
+
+print(&quot;Weekly agromet bulletin · Srinagar · 21-27 December 2024&quot;)
+severe_nights = 0
+for d, tx, tn, rh in zip(dates, tmax_week, tmin_week, rh_week):
+    label = frost_label(tn)
+    if label == &quot;Severe frost&quot;:
+        severe_nights += 1
+    print(f&quot;{d}  Tmax {tx:4.1f}  Tmin {tn:5.1f}  RH {rh}%  {label}&quot;)
+print(f&quot;Mean Tmin {sum(tmin_week) / len(tmin_week):.1f} °C | severe frost nights: {severe_nights}&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Weekly agromet bulletin · Srinagar · 21-27 December 2024
+21 Dec  Tmax  7.6  Tmin  -6.0  RH 59%  Severe frost
+22 Dec  Tmax  8.1  Tmin  -1.7  RH 62%  Frost
+23 Dec  Tmax  5.3  Tmin  -3.3  RH 71%  Frost
+24 Dec  Tmax  8.0  Tmin  -5.5  RH 68%  Severe frost
+25 Dec  Tmax  8.6  Tmin  -4.9  RH 58%  Severe frost
+26 Dec  Tmax  9.4  Tmin  -5.3  RH 52%  Severe frost
+27 Dec  Tmax  7.8  Tmin  -4.5  RH 58%  Severe frost
+Mean Tmin -4.5 °C | severe frost nights: 5</pre></div></div>
+
+<div class="box exercise-task"><div class="box-title">Exercise 7 · Add growing degree days to the bulletin</div><p>Using <code>gdd_day()</code> from Part 5, loop over <code>tmax_week</code> and <code>tmin_week</code> with <code>zip</code> and add up the week's growing degree days (base 10 °C) and, separately, with base 0 °C. Print both totals rounded to 1 decimal.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s03-1" data-idx="15"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[15]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">gdd10 = 0
+gdd0 = 0
+for tx, tn in zip(____, ____):
+    gdd10 += gdd_day(tx, tn)
+    gdd0 += gdd_day(tx, tn, base=____)
+print(&quot;GDD base 10:&quot;, round(gdd10, 1), &quot;| GDD base 0:&quot;, round(gdd0, 1))</textarea></div>
+<h2 id="nbs03-1-part-7-errors-are-messages-not-failures">Part 7 · Errors are messages, not failures</h2>
+
+<p>Common errors in loops and functions: <code>IndentationError</code> (line under <code>for</code>, <code>while</code> or <code>def</code> not indented), a <code>while</code>
+loop that never ends (nothing changes the condition: press the stop button), a result of <code>None</code> (the function prints but
+does not <code>return</code>), <code>TypeError: missing 1 required positional argument</code> (too few values given to a function).</p>
+
+<div class="box exercise-task"><div class="box-title">Exercise 8 · Fix the bugs</div><p>The function below should return the number of frost nights, but it has three mistakes: a missing colon, a missing indent, and <code>print</code> instead of <code>return</code>. Fix it so that the last line prints <code>Frost nights: 7</code>.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s03-1" data-idx="16"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[16]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def count_frost(temps)
+    n = 0
+    for t in temps:
+    if t &lt;= 0:
+            n += 1
+    print(n)
+
+print(&quot;Frost nights:&quot;, count_frost(tmin_week))</textarea></div>
+<h2 id="nbs03-1-homework-before-day-4">Homework before Day 4</h2>
+<ol>
+<li>Finish all eight exercises and keep your copy in Google Drive.</li>
+<li>Write <code>rain_category(mm)</code> (the IMD categories from Day 2) as a function and use it in a loop over the rainfall list of Exercise 2.</li>
+<li>Take the Day 3 practice quiz on the course page.</li>
+</ol>
+
+</section>
+<section class="part" id="downloads"><div class="part-head"><span class="tag">Part C</span><h1>Downloads, data and references</h1></div>
+<h2>Course notes</h2><p><a class="btn" href="notes/S03_Loops_Functions_Notes.pdf" download>⬇ Notes (PDF)</a> <a class="btn" href="notes/S03_Loops_Functions_Notes.docx" download>⬇ Notes (Word)</a> </p><p>The same notes as Part A, ready to print or read offline.</p>
+<h2>Practical notebook</h2><table class="plain wide"><thead><tr><th>Notebook</th><th>Download</th><th>Colab</th></tr></thead><tbody><tr><td>Loops and functions</td><td><a href="notebooks/S03_NB1_Loops_Functions_Colab_STUDENT.ipynb" download>.ipynb</a></td><td><a href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S03_NB1_Loops_Functions_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Colab</a></td></tr></tbody></table>
+<h2>Data</h2><p>No data file is needed today. The weather lists are real daily values for the Srinagar grid cell (34.0 °N, 74.75 °E) of the ECMWF ERA5 reanalysis (January 2024, 1–20 May 2024, 21–27 December 2024) via the Open-Meteo Historical Weather API (CC BY 4.0). Rainfall values in the exercises are illustrative.</p>
+<h2>Sources and further reading</h2><ul class="refs"><li>The Python Tutorial (official documentation): <a href="https://docs.python.org/3/tutorial/controlflow.html" target="_blank" rel="noopener">control flow and defining functions</a>.</li><li>Hersbach, H. et al. (2020). The ERA5 global reanalysis. <i>Quarterly Journal of the Royal Meteorological Society</i> 146: 1999–2049. Data via the <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> Historical Weather API, CC BY 4.0.</li><li>India Meteorological Department: terminology for daily rainfall intensity and the definition of a rainy day (2.5 mm or more).</li><li>Avyagraha teaching material for Python in agriculture and life sciences (PyBio-10 and agromet capacity-building courses, 2026).</li></ul></section>
+</div><footer><div class="wrap foot">
+<a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha" class="foot-logo"></a>
+<div><strong>Dr. Avinash Gopa</strong> · Co-Course Director · Founder & CEO · <strong>Avyagraha Research and Analytics LLP</strong><br>
+AI/ML, data analytics and decision-support tools for agriculture and research: training, consulting, dashboards and AI assistants.<br>
+<a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a> · avinashstat@aviqlabs.com<br>
+<span class="small">Winter School on AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture · SKUAST-Kashmir &amp; Avyagraha · 21 Dec 2026 – 11 Jan 2027. Organised by the Division of Agrometeorology, Faculty of Horticulture, SKUAST-Kashmir, Shalimar, in collaboration with Avyagraha Research and Analytics LLP. Data: Srinagar daily weather 2015–2024: ECMWF ERA5 reanalysis via the Open-Meteo Historical Weather API, CC BY 4.0 (reanalysis, not observatory records; rainfall omitted). In-browser Python: Pyodide.</span></div>
+<img src="assets/skuast_logo.jpg" alt="SKUAST-Kashmir" class="foot-logo2">
+</div></footer></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="assets/runner.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const links=[...document.querySelectorAll("nav#side a[href^='#']")];
+ const targets=links.map(a=>[a,document.getElementById(a.getAttribute("href").slice(1))]).filter(p=>p[1]);
+ let ticking=false;
+ function update(){ticking=false;let cur=targets[0];for(const p of targets){if(p[1].getBoundingClientRect().top<=140)cur=p;}
+  links.forEach(l=>l.classList.remove("active"));if(cur){cur[0].classList.add("active");const r=cur[0].getBoundingClientRect();
+  if(r.top<60||r.bottom>window.innerHeight-20)cur[0].scrollIntoView({block:"nearest"});}}
+ window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});update();
+ const m=document.getElementById("menu");if(m)m.addEventListener("click",()=>document.getElementById("side").classList.toggle("open"));
+ links.forEach(a=>a.addEventListener("click",()=>document.getElementById("side").classList.remove("open")));
+ document.querySelectorAll("details.solution").forEach(d=>d.addEventListener("toggle",()=>d.querySelectorAll(".CodeMirror").forEach(c=>c.CodeMirror&&c.CodeMirror.refresh())));
+});
+</script>
+</body></html>

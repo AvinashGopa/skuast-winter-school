@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 2 · Thinking in Code I: Data Types and Conditions · SKUAST-K × Avyagraha Winter School</title><meta name="description" content="Day 2 of the SKUAST-Kashmir and Avyagraha winter school: data types (numbers, text, lists, tuples, sets, dictionaries) and conditions in Python.">
+<meta name="author" content="Dr. Avinash Gopa, Avyagraha Research and Analytics LLP">
+<link rel="icon" href="assets/avyagraha_logo_blue.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="assets/site.css"></head>
+<body data-files="" data-packages="matplotlib" data-micropip="">
+<button id="menu" aria-label="Contents">☰</button>
+<nav id="side"><a class="brand" href="index.html"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha"><b>Day 2<br><span>Data types and conditions</span></b></a><a class="nbh" href="#top">Overview</a><a href="#plan">The 90-minute plan</a><div class="grp">Part A · Notes</div><a href="#n-about-this-session">About this session</a><a href="#n-1-recap-of-day-1-variables-and-operators">1. Recap of Day 1: variables and operators</a><a href="#n-2-numbers-and-converting-types">2. Numbers and converting types</a><a href="#n-3-strings-text">3. Strings (text)</a><a href="#n-4-booleans-and-none">4. Booleans and None</a><a href="#n-5-lists">5. Lists</a><a href="#n-6-tuples">6. Tuples</a><a href="#n-7-sets">7. Sets</a><a href="#n-8-dictionaries">8. Dictionaries</a><a href="#n-9-which-collection-when">9. Which collection when?</a><a href="#n-10-making-decisions-if-elif-else">10. Making decisions: if, elif, else</a><a href="#n-11-more-conditions-in-nested-if-and-lists-of-rules">11. More conditions: in, nested if, and lists of rules</a><a href="#n-12-reading-error-messages">12. Reading error messages</a><a href="#n-13-what-comes-next">13. What comes next</a><a href="#n-appendix-a-quick-reference">Appendix A. Quick reference</a><a href="#n-appendix-b-think-first-questions-with-answers">Appendix B. Think-first questions (with answers)</a><a href="#n-appendix-c-homework-before-day-3">Appendix C. Homework before Day 3</a><a href="#n-sources-and-further-reading">Sources and further reading</a><div class="grp">Part B · Practical</div><a class="nbh" href="#nbs02-1">Colab notebook · Data types and conditions</a><a href="#nbs02-1-part-1-recap-and-converting-types">Part 1 · Recap and converting types</a><a href="#nbs02-1-part-2-strings-and-f-strings">Part 2 · Strings and f-strings</a><a href="#nbs02-1-part-3-lists">Part 3 · Lists</a><a href="#nbs02-1-part-4-tuples-sets-and-dictionaries">Part 4 · Tuples, sets and dictionaries</a><a href="#nbs02-1-part-5-making-decisions-if-elif-else">Part 5 · Making decisions: if, elif, else</a><a href="#nbs02-1-part-6-errors-are-messages-not-failures">Part 6 · Errors are messages, not failures</a><a href="#nbs02-1-homework-before-day-3">Homework before Day 3</a><div class="grp">Part C</div><a href="#downloads">Downloads &amp; references</a><div class="grp">More</div><a href="index.html">Winter School home</a><a href="quiz.html">📝 Practice quiz</a><a href="https://www.aviqlabs.com" target="_blank" rel="noopener">Avyagraha · aviqlabs.com</a></nav>
+<main><header class="hero" id="top"><div class="wrap">
+ <div class="hero-top"><a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha" class="hero-logo"></a>
+ <div><div class="kicker">Winter School on AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture · SKUAST-Kashmir &amp; Avyagraha · 21 Dec 2026 – 11 Jan 2027</div>
+ <h1>Day 2: Thinking in Code I: Data Types and Conditions</h1>
+ <div class="when">Tuesday 22 December 2026 · 4:00 to 5:30 PM IST · live via Zoom · Module M1</div></div><img src="assets/skuast_logo.jpg" alt="SKUAST-Kashmir" class="partner-logo"></div>
+ <p class="lead">The data types of Python and how a program decides: numbers and converting types, text and f-strings, lists, tuples, sets and dictionaries, and if/elif/else with the IMD rainfall categories and a frost advisory, all with real Srinagar weather values.</p>
+ <div class="person">Resource person: Mr. Rajesh A<small>Research Scientist, Avyagraha Research and Analytics LLP · material prepared by Dr. Avinash Gopa, Avyagraha Research and Analytics LLP · <a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a></small></div>
+ <div class="cta"><a class="btn" href="#plan">90-minute plan</a><a class="btn" href="#n-about-this-session">Notes</a>
+ <a class="btn" href="#nbs02-1">Practical</a><a class="btn colab" href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S02_NB1_Data_Types_Conditions_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+ <a class="btn ghost" href="#downloads">Notes PDF / DOCX</a><a class="btn ghost" href="quiz.html">📝 Quiz</a></div>
+</div></header>
+<div id="py-bar"><span id="py-status" class="py-status">Python is not started yet. It starts when you press ▶ on any code cell.</span>
+<button class="btn ghost start-py" type="button">Start Python now</button></div><div class="wrap">
+<div class="howto"><strong>How to use this page.</strong> <b>Part A</b> holds the complete notes of the session; every example in them
+can be run <b>here in your browser</b> with ▶ (nothing to install; the first start takes up to a minute), edited and run again.
+<b>Part B</b> is the hands-on notebook we use in class: open it in <b>Google Colab</b> (recommended: then <i>File → Save a copy in Drive</i>)
+or run it on this page. The notes are also available as <a href="#downloads">PDF and Word</a>.</div>
+<div class="glance"><div class="stat-tile"><div class="num">90 min</div><div class="lbl">4:00–5:30 PM IST, live via Zoom</div></div><div class="stat-tile"><div class="num">6 data types</div><div class="lbl">numbers, text, lists, tuples, sets and dictionaries</div></div><div class="stat-tile"><div class="num">45 examples</div><div class="lbl">in the notes, every one runnable on this page; outputs shown are real</div></div><div class="stat-tile"><div class="num">8 exercises</div><div class="lbl">in the Colab notebook (16 cells), from text to a frost advisory</div></div><div class="stat-tile"><div class="num">Real values</div><div class="lbl">Srinagar temperatures for Chillai Kalan week 2024 (21–27 Dec)</div></div><div class="stat-tile"><div class="num">30 questions</div><div class="lbl">practice quiz with instant feedback and explanations</div></div></div>
+<section class="part" id="plan"><div class="part-head"><span class="tag">Plan</span><h1>The 90-minute plan and learning outcomes</h1></div><table class="plain wide plan"><thead><tr><th>Time (IST)</th><th>Segment</th><th>What we do</th><th>Where</th></tr></thead><tbody><tr><td>4:00–4:08</td><td>Recap of Day 1</td><td>Variables, operators, the rice program; the types of Python at a glance</td><td><a href="#n-1-recap-of-day-1-variables-and-operators">Notes 1</a></td></tr><tr><td>4:08–4:18</td><td>Numbers and converting types</td><td>round, abs; int(), float(), str(); input()</td><td><a href="#n-2-numbers-and-converting-types">Notes 2</a> · notebook part 1</td></tr><tr><td>4:18–4:35</td><td>Strings and f-strings</td><td>positions from 0, slices, upper, lower, replace, in; f-strings</td><td><a href="#n-3-strings-text">Notes 3–4</a> · notebook part 2</td></tr><tr><td>4:35–4:50</td><td>Lists</td><td>Chillai Kalan week 2024: len, positions, slices, min/max/sum; append, insert, remove, sort</td><td><a href="#n-5-lists">Notes 5</a> · notebook part 3</td></tr><tr><td>4:50–5:05</td><td>Tuples, sets, dictionaries</td><td>fixed coordinates, distinct varieties, a station record; which collection when</td><td><a href="#n-6-tuples">Notes 6–9</a> · notebook part 4</td></tr><tr><td>5:05–5:20</td><td>Conditions</td><td>if, elif, else; indentation; IMD rainfall categories; frost advisory; in and nested if</td><td><a href="#n-10-making-decisions-if-elif-else">Notes 10–11</a> · notebook part 5</td></tr><tr><td>5:20–5:30</td><td>Errors and wrap-up</td><td>TypeError, ValueError, IndexError, KeyError; homework; questions</td><td><a href="#n-12-reading-error-messages">Notes 12</a> · <a href="quiz.html">Quiz</a></td></tr></tbody></table><div class="grid2"><div class="box key"><div class="box-title">After this session you can</div><ol><li>convert between numbers and text and read a typed value;</li><li>work with text: positions, slices, methods and f-strings;</li><li>store values in a list, tuple, set or dictionary and choose the right one;</li><li>let the program decide with if, elif and else;</li><li>read the error messages that belong to these topics.</li></ol></div><div class="box try"><div class="box-title">Before the session</div>A laptop with a modern browser (Chrome, Edge or Firefox) and a Google account. Nothing to install. Open <a href="https://colab.research.google.com" target="_blank" rel="noopener">colab.research.google.com</a> once and sign in, so that the notebook opens at once in class. Keep this page open in a second tab. Day 1 (variables and operators) is assumed.</div></div></section>
+<section class="part notes" id="notes"><div class="part-head"><span class="tag">Part A</span><h1>Course notes</h1></div><h2 id="n-about-this-session">About this session</h2>
+<table>
+<thead>
+<tr>
+  <th>Item</th>
+  <th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Programme</strong></td>
+  <td>Winter School on AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture (Python-Based Scientific Applications)</td>
+</tr>
+<tr>
+  <td><strong>Organised by</strong></td>
+  <td>Division of Agrometeorology, Faculty of Horticulture, SKUAST-Kashmir, Shalimar, in collaboration with Avyagraha Research and Analytics LLP</td>
+</tr>
+<tr>
+  <td><strong>Session</strong></td>
+  <td>Day 2 · Module M1 (Scientific Computing with Python for Agricultural Research) · Tuesday 22 December 2026 · 4:00 to 5:30 PM IST · live via Zoom</td>
+</tr>
+<tr>
+  <td><strong>Topic</strong></td>
+  <td>Thinking in code I: data types (numbers, text, lists, tuples, sets, dictionaries) and conditions</td>
+</tr>
+<tr>
+  <td><strong>Resource person</strong></td>
+  <td>Mr. Rajesh A, Research Scientist, Avyagraha Research and Analytics LLP</td>
+</tr>
+<tr>
+  <td><strong>You need</strong></td>
+  <td>A laptop, a Google account and a web browser. Day 1 (variables and operators) is assumed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What you will be able to do after this session</strong></p>
+<ol>
+<li>Convert between numbers and text, and read a value typed by the user.</li>
+<li>Work with text: positions, slices, methods and f-strings.</li>
+<li>Keep many values together in a list, tuple, set or dictionary, and choose the right one.</li>
+<li>Let the program decide with <code>if</code>, <code>elif</code> and <code>else</code>.</li>
+<li>Read the error messages that belong to today's topics.</li>
+</ol>
+<p><strong>How to use these notes.</strong> Every output shown was produced by running the code. The small weather lists are real daily values for the Srinagar grid cell of the ERA5 reanalysis. Read the code, guess the output, then type it in Colab and run it.</p>
+<blockquote class="box key"><p><strong>The 90 minutes.</strong> 4:00 recap of Day 1 · 4:08 numbers and converting types · 4:18 strings and f-strings · 4:35 lists · 4:50 tuples, sets, dictionaries · 5:05 if, elif, else · 5:20 errors, think-first questions, homework.</p>
+</blockquote>
+<h2 id="n-1-recap-of-day-1-variables-and-operators">1. Recap of Day 1: variables and operators</h2>
+<p>A variable stores a value; operators calculate and compare. Everything today builds on this:</p>
+<div class="cell" data-nb="s02-notes" data-idx="1"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[1]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 7.6                  # 21 December 2024, Srinagar (ERA5)
+tmin = -6.0
+tmean = (tmax + tmin) / 2
+print(&quot;Tmean:&quot;, round(tmean, 1))
+print(&quot;Frost night?&quot;, tmin &lt; 0)
+print(&quot;Warm and frost-free?&quot;, tmax &gt; 10 and tmin &gt; 0)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Tmean: 0.8
+Frost night? True
+Warm and frost-free? False</pre></div></div><p>Every value has a <strong>type</strong>: <code>int</code> (whole number), <code>float</code> (decimal), <code>str</code> (text) and <code>bool</code> (<code>True</code>/<code>False</code>). Today we add the types that hold <strong>many values at once</strong>: <code>list</code>, <code>tuple</code>, <code>set</code> and <code>dict</code>.</p>
+<table>
+<thead>
+<tr>
+  <th>Type</th>
+  <th>Meaning</th>
+  <th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>int</code></td>
+  <td>whole number</td>
+  <td><code>1587</code></td>
+</tr>
+<tr>
+  <td><code>float</code></td>
+  <td>decimal number</td>
+  <td><code>-6.0</code></td>
+</tr>
+<tr>
+  <td><code>str</code></td>
+  <td>text</td>
+  <td><code>&quot;Shalimar&quot;</code></td>
+</tr>
+<tr>
+  <td><code>bool</code></td>
+  <td>truth value</td>
+  <td><code>True</code></td>
+</tr>
+<tr>
+  <td><code>list</code></td>
+  <td>ordered, changeable collection</td>
+  <td><code>[-6.0, -1.7, -3.3]</code></td>
+</tr>
+<tr>
+  <td><code>tuple</code></td>
+  <td>ordered, fixed collection</td>
+  <td><code>(34.08, 74.83)</code></td>
+</tr>
+<tr>
+  <td><code>set</code></td>
+  <td>collection of unique values</td>
+  <td><code>{&quot;Ambri&quot;, &quot;Delicious&quot;}</code></td>
+</tr>
+<tr>
+  <td><code>dict</code></td>
+  <td>key: value pairs</td>
+  <td><code>{&quot;crop&quot;: &quot;saffron&quot;, &quot;area_ha&quot;: 2.5}</code></td>
+</tr>
+<tr>
+  <td><code>NoneType</code></td>
+  <td>&quot;no value&quot;</td>
+  <td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<div class="cell" data-nb="s02-notes" data-idx="2"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[2]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(type([-6.0, -1.7]))
+print(type((34.08, 74.83)))
+print(type({&quot;Ambri&quot;, &quot;Delicious&quot;}))
+print(type({&quot;crop&quot;: &quot;saffron&quot;}))
+print(type(None))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">&lt;class &#x27;list&#x27;&gt;
+&lt;class &#x27;tuple&#x27;&gt;
+&lt;class &#x27;set&#x27;&gt;
+&lt;class &#x27;dict&#x27;&gt;
+&lt;class &#x27;NoneType&#x27;&gt;</pre></div></div><h2 id="n-2-numbers-and-converting-types">2. Numbers and converting types</h2>
+<p>Two useful number commands: <code>round()</code> and <code>abs()</code> (the size of a number without its sign):</p>
+<div class="cell" data-nb="s02-notes" data-idx="3"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[3]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(round(3.14159, 2))
+print(round(26.0))
+print(abs(-6.0))
+print(max(7.6, 8.1, 5.3), min(7.6, 8.1, 5.3))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">3.14
+26
+6.0
+8.1 5.3</pre></div></div><p>You can convert a value from one type to another:</p>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th>Converts to</th>
+  <th>Example</th>
+  <th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>int()</code></td>
+  <td>whole number</td>
+  <td><code>int(27.9)</code></td>
+  <td><code>27</code> (cuts off, does not round)</td>
+</tr>
+<tr>
+  <td><code>float()</code></td>
+  <td>decimal number</td>
+  <td><code>float(&quot;-3.5&quot;)</code></td>
+  <td><code>-3.5</code></td>
+</tr>
+<tr>
+  <td><code>str()</code></td>
+  <td>text</td>
+  <td><code>str(1587)</code></td>
+  <td><code>&quot;1587&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Why this matters: values typed by a user or read from a text file arrive as <strong>text</strong>, even when they look like numbers. <code>+</code> joins two pieces of text instead of adding them.</p>
+<div class="cell" data-nb="s02-notes" data-idx="4"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[4]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">reading = &quot;-3.5&quot;              # a temperature that arrived as text
+print(reading + &quot;1&quot;)          # joins text: -3.51
+print(float(reading) + 1)     # converts first, then adds: -2.5
+print(int(27.9))              # cuts off the decimals
+print(str(1587) + &quot; m&quot;)       # number to text, then join</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">-3.51
+-2.5
+27
+1587 m</pre></div></div><div class="cell errdemo" data-nb="s02-notes" data-idx="5"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[5]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">&quot;Elevation: &quot; + 1587          # text and a number cannot be joined</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">TypeError: can only concatenate str (not &quot;int&quot;) to str</pre></div></div><p>Fix it with <code>&quot;Elevation: &quot; + str(1587)</code>, or simply <code>print(&quot;Elevation:&quot;, 1587)</code>.</p>
+<p><strong><code>input()</code></strong> asks the user to type something while the program runs. Whatever is typed always comes back as <strong>text</strong>, so convert it before calculating. Try this in Colab (it waits for you to type):</p>
+<div class="cell colab"><div class="cell-bar"><span class="badge colab-b">Google Colab only</span></div><pre class="static"><code><span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Your name: &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Welcome,&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+
+<span class="n">tmin</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Tonight&#39;s minimum temperature (°C): &quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;In Fahrenheit:&quot;</span><span class="p">,</span> <span class="n">tmin</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">32</span><span class="p">)</span>
+</code></pre></div><h2 id="n-3-strings-text">3. Strings (text)</h2>
+<p>A string is text inside quotes. Single <code>'...'</code> and double <code>&quot;...&quot;</code> quotes both work. Use double quotes when the text contains an apostrophe:</p>
+<div class="cell" data-nb="s02-notes" data-idx="6"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[6]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">crop = &#x27;saffron&#x27;
+station = &quot;Shalimar, Srinagar&quot;
+note = &quot;Kashmir&#x27;s saffron is grown at Pampore&quot;
+print(crop)
+print(station)
+print(note)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">saffron
+Shalimar, Srinagar
+Kashmir&#x27;s saffron is grown at Pampore</pre></div></div><p><strong>Length, positions and slices.</strong> <code>len()</code> counts the characters. Each character has a position (an <strong>index</strong>) that <strong>starts at 0</strong>. Negative positions count from the end.</p>
+<div class="cell" data-nb="s02-notes" data-idx="7"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[7]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">crop = &quot;saffron&quot;
+print(len(crop))       # 7 characters
+print(crop[0])         # first character
+print(crop[1])         # second character
+print(crop[-1])        # last character</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">7
+s
+a
+n</pre></div></div><pre class="static plain-block"><code>  s    a    f    f    r    o    n
+  0    1    2    3    4    5    6      &lt;- position from the start
+ -7   -6   -5   -4   -3   -2   -1      &lt;- position from the end</code></pre><p>A <strong>slice</strong> <code>[start:stop]</code> takes a piece. It includes <code>start</code> but stops <strong>before</strong> <code>stop</code>:</p>
+<div class="cell" data-nb="s02-notes" data-idx="8"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[8]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = &quot;Shalimar, Srinagar&quot;
+print(station[0:8])     # positions 0 to 7
+print(station[10:])     # from position 10 to the end
+print(station[:3])      # the first 3 characters
+print(station[::2])     # every second character</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Shalimar
+Srinagar
+Sha
+Saia,Siaa</pre></div></div><p><strong>String methods</strong> are actions written after a dot. They give back a <strong>new</strong> string; the original is not changed.</p>
+<div class="cell" data-nb="s02-notes" data-idx="9"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[9]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = &quot;Shalimar, Srinagar&quot;
+print(station.upper())
+print(station.lower())
+print(station.replace(&quot;Srinagar&quot;, &quot;SKUAST-K&quot;))
+print(&quot;  apple  &quot;.strip())          # removes spaces at both ends
+print(station.count(&quot;a&quot;))           # how many times &quot;a&quot; appears
+print(station)                      # unchanged</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">SHALIMAR, SRINAGAR
+shalimar, srinagar
+Shalimar, SKUAST-K
+apple
+4
+Shalimar, Srinagar</pre></div></div><p><strong>Joining and repeating.</strong> <code>+</code> joins strings; <code>*</code> repeats a string:</p>
+<div class="cell" data-nb="s02-notes" data-idx="10"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[10]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">first = &quot;Chillai&quot;
+second = &quot;Kalan&quot;
+print(first + &quot; &quot; + second)
+print(&quot;-&quot; * 20)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Chillai Kalan
+--------------------</pre></div></div><p><code>in</code> checks whether a piece of text is inside another:</p>
+<div class="cell" data-nb="s02-notes" data-idx="11"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[11]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(&quot;saffron&quot; in &quot;Pampore saffron fields&quot;)
+print(&quot;apple&quot; in &quot;Pampore saffron fields&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">True
+False</pre></div></div><p><strong>Special characters.</strong> <code>\n</code> starts a new line inside a string:</p>
+<div class="cell" data-nb="s02-notes" data-idx="12"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[12]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(&quot;Chillai Kalan\n21 December to 29 January&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Chillai Kalan
+21 December to 29 January</pre></div></div><p><strong>f-strings: putting values into text.</strong> Write <code>f</code> before the quotes and put variable names inside <code>{ }</code>. Add <code>:.1f</code> to show one decimal place:</p>
+<div class="cell" data-nb="s02-notes" data-idx="13"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[13]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = &quot;Srinagar&quot;
+tmin = -6.0
+tmean = (7.6 + -6.0) / 2       # prints as 0.7999999999999998 without formatting
+print(f&quot;{station}: Tmin {tmin} °C&quot;)
+print(f&quot;Mean temperature {tmean:.1f} °C&quot;)
+print(f&quot;Rain: {2.4 * 25.4:.1f} mm&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Srinagar: Tmin -6.0 °C
+Mean temperature 0.8 °C
+Rain: 61.0 mm</pre></div></div><p>f-strings are the neatest way to make readable results, and you will see them in every later session.</p>
+<h2 id="n-4-booleans-and-none">4. Booleans and None</h2>
+<p>Comparisons give <code>True</code> or <code>False</code> (Day 1). Two more facts are useful:</p>
+<ul>
+<li>Empty or zero values count as <code>False</code>; everything else counts as <code>True</code>.</li>
+<li><code>None</code> means &quot;no value yet&quot;, for example a reading that was not taken.</li>
+</ul>
+<div class="cell" data-nb="s02-notes" data-idx="14"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[14]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(bool(0), bool(0.0), bool(&quot;&quot;), bool([]))
+print(bool(5), bool(&quot;snow&quot;), bool([0]))
+reading = None
+print(reading is None)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">False False False False
+True True True
+True</pre></div></div><p><code>True</code> counts as 1 and <code>False</code> as 0, so adding booleans counts how many are true:</p>
+<div class="cell" data-nb="s02-notes" data-idx="15"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[15]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(True + True + False + True)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">3</pre></div></div><h2 id="n-5-lists">5. Lists</h2>
+<p>On Day 1 each variable held one value, and three replications needed three variables. A <strong>list</strong> holds many values, in order, inside square brackets <code>[ ]</code>. These are the real minimum temperatures for the first week of Chillai Kalan 2024 (21 to 27 December, Srinagar grid cell, ERA5):</p>
+<div class="cell" data-nb="s02-notes" data-idx="16"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[16]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+print(tmin_week)
+print(type(tmin_week))
+print(len(tmin_week))        # how many values</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+&lt;class &#x27;list&#x27;&gt;
+7</pre></div></div><p><strong>Positions and slices</strong> work exactly as for strings: the first item is at position 0.</p>
+<div class="cell" data-nb="s02-notes" data-idx="17"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[17]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+print(tmin_week[0])          # 21 December
+print(tmin_week[-1])         # 27 December
+print(tmin_week[1:4])        # positions 1, 2, 3</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">-6.0
+-4.5
+[-1.7, -3.3, -5.5]</pre></div></div><p><strong>Quick summaries</strong> with ready-made Python commands:</p>
+<div class="cell" data-nb="s02-notes" data-idx="18"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[18]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+print(&quot;Coldest:&quot;, min(tmin_week))
+print(&quot;Warmest:&quot;, max(tmin_week))
+print(&quot;Total:&quot;, sum(tmin_week))
+print(&quot;Mean:&quot;, round(sum(tmin_week) / len(tmin_week), 2))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Coldest: -6.0
+Warmest: -1.7
+Total: -31.2
+Mean: -4.46</pre></div></div><p>A list can hold text, and even a mix of types:</p>
+<div class="cell" data-nb="s02-notes" data-idx="19"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[19]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">varieties = [&quot;Delicious&quot;, &quot;Ambri&quot;, &quot;Maharaji&quot;]
+mixed = [&quot;Srinagar&quot;, 1587, 34.08, True]
+empty = []
+print(varieties)
+print(mixed)
+print(len(empty))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;Delicious&#x27;, &#x27;Ambri&#x27;, &#x27;Maharaji&#x27;]
+[&#x27;Srinagar&#x27;, 1587, 34.08, True]
+0</pre></div></div><p><strong>Changing a list.</strong> Lists can be changed after they are made:</p>
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>x.append(v)</code></td>
+  <td>adds <code>v</code> at the end</td>
+</tr>
+<tr>
+  <td><code>x.insert(i, v)</code></td>
+  <td>puts <code>v</code> at position <code>i</code></td>
+</tr>
+<tr>
+  <td><code>x.extend([a, b])</code></td>
+  <td>adds several values at the end</td>
+</tr>
+<tr>
+  <td><code>x.remove(v)</code></td>
+  <td>removes the first <code>v</code> it finds</td>
+</tr>
+<tr>
+  <td><code>x.pop()</code></td>
+  <td>removes the last item (or <code>x.pop(i)</code> the item at position <code>i</code>)</td>
+</tr>
+<tr>
+  <td><code>x.sort()</code></td>
+  <td>sorts the list</td>
+</tr>
+<tr>
+  <td><code>x.reverse()</code></td>
+  <td>reverses the order</td>
+</tr>
+<tr>
+  <td><code>x.count(v)</code></td>
+  <td>how many times <code>v</code> appears</td>
+</tr>
+<tr>
+  <td><code>x.index(v)</code></td>
+  <td>the position of the first <code>v</code></td>
+</tr>
+</tbody>
+</table>
+<div class="cell" data-nb="s02-notes" data-idx="20"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[20]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">varieties = [&quot;Delicious&quot;, &quot;Ambri&quot;, &quot;Maharaji&quot;]
+varieties.append(&quot;Golden Delicious&quot;)     # add at the end
+print(varieties)
+varieties.insert(1, &quot;Kullu Delicious&quot;)   # add at position 1
+print(varieties)
+varieties.remove(&quot;Maharaji&quot;)             # remove by value
+print(varieties)
+varieties.sort()                         # alphabetical order
+print(varieties)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;Delicious&#x27;, &#x27;Ambri&#x27;, &#x27;Maharaji&#x27;, &#x27;Golden Delicious&#x27;]
+[&#x27;Delicious&#x27;, &#x27;Kullu Delicious&#x27;, &#x27;Ambri&#x27;, &#x27;Maharaji&#x27;, &#x27;Golden Delicious&#x27;]
+[&#x27;Delicious&#x27;, &#x27;Kullu Delicious&#x27;, &#x27;Ambri&#x27;, &#x27;Golden Delicious&#x27;]
+[&#x27;Ambri&#x27;, &#x27;Delicious&#x27;, &#x27;Golden Delicious&#x27;, &#x27;Kullu Delicious&#x27;]</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="21"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[21]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+tmin_week[1] = -1.8          # correct one value
+print(tmin_week)
+print(-5.5 in tmin_week)     # is -5.5 in the list?
+print(tmin_week.index(-5.5)) # at which position?</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[-6.0, -1.8, -3.3, -5.5, -4.9, -5.3, -4.5]
+True
+3</pre></div></div><p>A common surprise: list methods change the list <strong>in place</strong> and give back nothing (<code>None</code>). So do not write <code>x = x.append(...)</code>:</p>
+<div class="cell" data-nb="s02-notes" data-idx="22"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[22]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">fruits = [&quot;apple&quot;, &quot;cherry&quot;]
+result = fruits.append(&quot;walnut&quot;)
+print(fruits)
+print(result)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;apple&#x27;, &#x27;cherry&#x27;, &#x27;walnut&#x27;]
+None</pre></div></div><div class="cell errdemo" data-nb="s02-notes" data-idx="23"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[23]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+print(tmin_week[7])          # 7 items: positions 0 to 6 only</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">IndexError: list index out of range</pre></div></div><h2 id="n-6-tuples">6. Tuples</h2>
+<p>A <strong>tuple</strong> is like a list but <strong>cannot be changed</strong> after it is made. It is written with round brackets <code>( )</code>. Use it for values that belong together and must stay fixed, such as coordinates.</p>
+<div class="cell" data-nb="s02-notes" data-idx="24"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[24]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">skuast_shalimar = (34.08, 74.83)      # (latitude, longitude)
+print(skuast_shalimar)
+print(skuast_shalimar[0])
+print(len(skuast_shalimar))
+lat, lon = skuast_shalimar            # &quot;unpack&quot; into two variables
+print(&quot;Latitude&quot;, lat, &quot;Longitude&quot;, lon)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">(34.08, 74.83)
+34.08
+2
+Latitude 34.08 Longitude 74.83</pre></div></div><div class="cell errdemo" data-nb="s02-notes" data-idx="25"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[25]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">skuast_shalimar = (34.08, 74.83)
+skuast_shalimar[0] = 34.2             # a tuple cannot be changed</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">TypeError: &#x27;tuple&#x27; object does not support item assignment</pre></div></div><h2 id="n-7-sets">7. Sets</h2>
+<p>A <strong>set</strong> keeps each value <strong>only once</strong> and has no fixed order. It is written with curly brackets <code>{ }</code>. Sets are useful for removing duplicates and comparing two groups. (Because a set has no order, we use <code>sorted()</code> to print it in a fixed order.)</p>
+<div class="cell" data-nb="s02-notes" data-idx="26"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[26]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">surveyed = [&quot;Delicious&quot;, &quot;Ambri&quot;, &quot;Delicious&quot;, &quot;Maharaji&quot;, &quot;Ambri&quot;, &quot;Golden&quot;]
+unique = set(surveyed)
+print(len(surveyed), &quot;names in the survey,&quot;, len(unique), &quot;different varieties&quot;)
+print(sorted(unique))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">6 names in the survey, 4 different varieties
+[&#x27;Ambri&#x27;, &#x27;Delicious&#x27;, &#x27;Golden&#x27;, &#x27;Maharaji&#x27;]</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="27"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[27]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">orchard_a = {&quot;Delicious&quot;, &quot;Ambri&quot;, &quot;Golden&quot;}
+orchard_b = {&quot;Delicious&quot;, &quot;Maharaji&quot;}
+print(sorted(orchard_a &amp; orchard_b))     # in both orchards
+print(sorted(orchard_a | orchard_b))     # in either orchard
+print(sorted(orchard_a - orchard_b))     # only in orchard A</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;Delicious&#x27;]
+[&#x27;Ambri&#x27;, &#x27;Delicious&#x27;, &#x27;Golden&#x27;, &#x27;Maharaji&#x27;]
+[&#x27;Ambri&#x27;, &#x27;Golden&#x27;]</pre></div></div><h2 id="n-8-dictionaries">8. Dictionaries</h2>
+<p>A <strong>dictionary</strong> stores <strong>key: value</strong> pairs, like a record card. You look a value up by its <strong>key</strong> (its name), not by position. It is written with curly brackets and colons.</p>
+<div class="cell" data-nb="s02-notes" data-idx="28"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[28]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = {&quot;name&quot;: &quot;Srinagar&quot;, &quot;lat&quot;: 34.08, &quot;lon&quot;: 74.83, &quot;elevation_m&quot;: 1587}
+print(station)
+print(station[&quot;name&quot;])
+print(station[&quot;elevation_m&quot;])
+print(len(station))          # number of key: value pairs</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">{&#x27;name&#x27;: &#x27;Srinagar&#x27;, &#x27;lat&#x27;: 34.08, &#x27;lon&#x27;: 74.83, &#x27;elevation_m&#x27;: 1587}
+Srinagar
+1587
+4</pre></div></div><p><strong>Adding and changing</strong> use the same form: if the key exists, its value is replaced; if not, the pair is added.</p>
+<div class="cell" data-nb="s02-notes" data-idx="29"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[29]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = {&quot;name&quot;: &quot;Srinagar&quot;, &quot;lat&quot;: 34.08, &quot;lon&quot;: 74.83, &quot;elevation_m&quot;: 1587}
+station[&quot;district&quot;] = &quot;Srinagar&quot;        # new key: added
+station[&quot;elevation_m&quot;] = 1590           # existing key: changed
+print(station)
+print(station.keys())
+print(station.values())
+print(&quot;lat&quot; in station)                 # is there a key &quot;lat&quot;?</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">{&#x27;name&#x27;: &#x27;Srinagar&#x27;, &#x27;lat&#x27;: 34.08, &#x27;lon&#x27;: 74.83, &#x27;elevation_m&#x27;: 1590, &#x27;district&#x27;: &#x27;Srinagar&#x27;}
+dict_keys([&#x27;name&#x27;, &#x27;lat&#x27;, &#x27;lon&#x27;, &#x27;elevation_m&#x27;, &#x27;district&#x27;])
+dict_values([&#x27;Srinagar&#x27;, 34.08, 74.83, 1590, &#x27;Srinagar&#x27;])
+True</pre></div></div><p>Asking for a key that does not exist gives a <code>KeyError</code>. <code>.get()</code> returns a value of your choice instead:</p>
+<div class="cell errdemo" data-nb="s02-notes" data-idx="30"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[30]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = {&quot;name&quot;: &quot;Srinagar&quot;, &quot;elevation_m&quot;: 1587}
+print(station[&quot;rain_mm&quot;])</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">KeyError: &#x27;rain_mm&#x27;</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="31"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[31]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = {&quot;name&quot;: &quot;Srinagar&quot;, &quot;elevation_m&quot;: 1587}
+print(station.get(&quot;rain_mm&quot;, &quot;not recorded&quot;))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">not recorded</pre></div></div><p>A dictionary value can be a list, which makes a small data record:</p>
+<div class="cell" data-nb="s02-notes" data-idx="32"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[32]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">week = {&quot;place&quot;: &quot;Srinagar&quot;,
+        &quot;dates&quot;: &quot;21-27 Dec 2024&quot;,
+        &quot;tmin&quot;: [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5],
+        &quot;tmax&quot;: [7.6, 8.1, 5.3, 8.0, 8.6, 9.4, 7.8]}
+print(week[&quot;place&quot;], week[&quot;dates&quot;])
+print(&quot;Coldest night:&quot;, min(week[&quot;tmin&quot;]))
+print(&quot;Warmest day:&quot;, max(week[&quot;tmax&quot;]))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Srinagar 21-27 Dec 2024
+Coldest night: -6.0
+Warmest day: 9.4</pre></div></div><h2 id="n-9-which-collection-when">9. Which collection when?</h2>
+<table>
+<thead>
+<tr>
+  <th></th>
+  <th>List</th>
+  <th>Tuple</th>
+  <th>Set</th>
+  <th>Dictionary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Written as</td>
+  <td><code>[1, 2, 3]</code></td>
+  <td><code>(1, 2, 3)</code></td>
+  <td><code>{1, 2, 3}</code></td>
+  <td><code>{&quot;a&quot;: 1, &quot;b&quot;: 2}</code></td>
+</tr>
+<tr>
+  <td>Ordered</td>
+  <td>yes</td>
+  <td>yes</td>
+  <td>no</td>
+  <td>yes</td>
+</tr>
+<tr>
+  <td>Can be changed</td>
+  <td>yes</td>
+  <td>no</td>
+  <td>yes</td>
+  <td>yes</td>
+</tr>
+<tr>
+  <td>Duplicates</td>
+  <td>allowed</td>
+  <td>allowed</td>
+  <td>not kept</td>
+  <td>keys are unique</td>
+</tr>
+<tr>
+  <td>Look up by</td>
+  <td>position</td>
+  <td>position</td>
+  <td>(membership only)</td>
+  <td>key</td>
+</tr>
+<tr>
+  <td>Typical use</td>
+  <td>daily readings</td>
+  <td>coordinates</td>
+  <td>distinct varieties</td>
+  <td>a station's details</td>
+</tr>
+</tbody>
+</table>
+<h2 id="n-10-making-decisions-if-elif-else">10. Making decisions: if, elif, else</h2>
+<p>So far every line of a program ran, top to bottom. With <code>if</code>, a block of lines runs <strong>only when a condition is true</strong>.</p>
+<div class="cell" data-nb="s02-notes" data-idx="33"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[33]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0
+if tmin &lt; 0:
+    print(&quot;Frost tonight&quot;)
+    print(&quot;Cover the nursery beds&quot;)
+print(&quot;Forecast checked&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Frost tonight
+Cover the nursery beds
+Forecast checked</pre></div></div><p>Three things to notice:</p>
+<ol>
+<li>The <code>if</code> line ends with a colon <code>:</code>.</li>
+<li>The lines that belong to the <code>if</code> are <strong>indented</strong> (moved right by 4 spaces). Colab indents automatically after the colon. Indentation is part of Python's grammar.</li>
+<li>The last line is not indented, so it always runs.</li>
+</ol>
+<p>Change <code>tmin = -6.0</code> to <code>tmin = 3.0</code> and run again: the two indented lines are skipped.</p>
+<p><strong><code>else</code></strong> gives the other path:</p>
+<div class="cell" data-nb="s02-notes" data-idx="34"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[34]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = 3.0
+if tmin &lt; 0:
+    print(&quot;Frost&quot;)
+else:
+    print(&quot;No frost&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">No frost</pre></div></div><p><strong><code>elif</code></strong> (&quot;else if&quot;) adds more choices. Python checks from the top and <strong>stops at the first true condition</strong>. A frost advisory for nurseries (these are simple classroom labels, not an official scale):</p>
+<div class="cell" data-nb="s02-notes" data-idx="35"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[35]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -4.9
+if tmin &lt;= -4:
+    advice = &quot;Severe frost: protect nurseries and young plants&quot;
+elif tmin &lt;= 0:
+    advice = &quot;Frost&quot;
+elif tmin &lt;= 4:
+    advice = &quot;Cold night&quot;
+else:
+    advice = &quot;No cold stress&quot;
+print(&quot;Tmin&quot;, tmin, &quot;°C:&quot;, advice)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Tmin -4.9 °C: Severe frost: protect nurseries and young plants</pre></div></div><p>The India Meteorological Department (IMD) classifies a day's rainfall at a station. Because Python checks in order and stops at the first true line, each line needs only the upper limit:</p>
+<div class="cell" data-nb="s02-notes" data-idx="36"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[36]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">rain_mm = 23.0
+if rain_mm == 0:
+    category = &quot;No rain&quot;
+elif rain_mm &lt; 2.5:
+    category = &quot;Very light rain&quot;
+elif rain_mm &lt; 15.6:
+    category = &quot;Light rain&quot;
+elif rain_mm &lt; 64.5:
+    category = &quot;Moderate rain&quot;
+elif rain_mm &lt; 115.6:
+    category = &quot;Heavy rain&quot;
+elif rain_mm &lt; 204.5:
+    category = &quot;Very heavy rain&quot;
+else:
+    category = &quot;Extremely heavy rain&quot;
+print(rain_mm, &quot;mm:&quot;, category)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">23.0 mm: Moderate rain</pre></div></div><p>Try <code>rain_mm = 1.2</code>, <code>70.5</code> and <code>250.0</code>. In Indian agrometeorology a <strong>rainy day</strong> is a day with 2.5 mm or more of rain.</p>
+<p>Conditions can be combined with <code>and</code> and <code>or</code>:</p>
+<div class="cell" data-nb="s02-notes" data-idx="37"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[37]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax = 29.7      # 18 July 2024
+rh = 64
+if tmax &gt; 28 and rh &gt; 80:
+    print(&quot;Warm and humid: watch for fungal disease&quot;)
+elif tmax &gt; 28:
+    print(&quot;Warm but not very humid&quot;)
+else:
+    print(&quot;Mild day&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Warm but not very humid</pre></div></div><p>A missing colon or a missing indent is the most common beginner error:</p>
+<div class="cell errdemo" data-nb="s02-notes" data-idx="38"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[38]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0
+if tmin &lt; 0
+    print(&quot;Frost&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">SyntaxError: expected &#x27;:&#x27;</pre></div></div><div class="cell errdemo" data-nb="s02-notes" data-idx="39"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[39]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0
+if tmin &lt; 0:
+print(&quot;Frost&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">IndentationError: expected an indented block after &#x27;if&#x27; statement on line 2</pre></div></div><h2 id="n-11-more-conditions-in-nested-if-and-lists-of-rules">11. More conditions: in, nested if, and lists of rules</h2>
+<p><code>in</code> works well inside conditions, with lists, strings and dictionaries:</p>
+<div class="cell" data-nb="s02-notes" data-idx="40"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[40]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">crop = &quot;saffron&quot;
+rabi_crops = [&quot;wheat&quot;, &quot;mustard&quot;, &quot;oats&quot;]
+if crop in rabi_crops:
+    print(crop, &quot;is sown in rabi&quot;)
+else:
+    print(crop, &quot;is not in the rabi list&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">saffron is not in the rabi list</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="41"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[41]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = {&quot;name&quot;: &quot;Srinagar&quot;, &quot;elevation_m&quot;: 1587}
+if &quot;rain_mm&quot; in station:
+    print(&quot;Rain:&quot;, station[&quot;rain_mm&quot;])
+else:
+    print(&quot;No rainfall recorded for&quot;, station[&quot;name&quot;])</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">No rainfall recorded for Srinagar</pre></div></div><p>An <code>if</code> can sit inside another <code>if</code> (<strong>nested</strong>). Indent once more for each level:</p>
+<div class="cell" data-nb="s02-notes" data-idx="42"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[42]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -4.9
+rh = 58
+if tmin &lt; 0:
+    if rh &gt; 80:
+        print(&quot;Frost with high humidity: hoar frost likely&quot;)
+    else:
+        print(&quot;Dry frost&quot;)
+else:
+    print(&quot;No frost&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Dry frost</pre></div></div><p>Conditions can use list results. A quick check of the first Chillai Kalan week of 2024:</p>
+<div class="cell" data-nb="s02-notes" data-idx="43"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[43]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+if max(tmin_week) &lt; 0:
+    print(&quot;Frost on every night of the week&quot;)
+elif min(tmin_week) &lt; 0:
+    print(&quot;Frost on some nights&quot;)
+else:
+    print(&quot;No frost this week&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Frost on every night of the week</pre></div></div><p>Checking each night one by one needs a <strong>loop</strong>, which is the topic of Day 3.</p>
+<h2 id="n-12-reading-error-messages">12. Reading error messages</h2>
+<p><strong>Read the last line first</strong>: it names the type of error and the reason. The errors that belong to today's topics:</p>
+<table>
+<thead>
+<tr>
+  <th>Error</th>
+  <th>Usual cause</th>
+  <th>Example</th>
+  <th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>TypeError</code></td>
+  <td>text joined to a number</td>
+  <td><code>&quot;Tmin: &quot; + -6.0</code></td>
+  <td><code>str()</code> or an f-string</td>
+</tr>
+<tr>
+  <td><code>ValueError</code></td>
+  <td>text that is not a number</td>
+  <td><code>float(&quot;NA&quot;)</code></td>
+  <td>clean the value first</td>
+</tr>
+<tr>
+  <td><code>IndexError</code></td>
+  <td>position beyond the end of a list</td>
+  <td><code>tmin_week[7]</code></td>
+  <td>positions go from 0 to len − 1</td>
+</tr>
+<tr>
+  <td><code>KeyError</code></td>
+  <td>key not in the dictionary</td>
+  <td><code>station[&quot;rain&quot;]</code></td>
+  <td>check the keys, or use <code>.get()</code></td>
+</tr>
+<tr>
+  <td><code>TypeError</code></td>
+  <td>changing a tuple</td>
+  <td><code>coords[0] = 1</code></td>
+  <td>use a list if it must change</td>
+</tr>
+<tr>
+  <td><code>SyntaxError</code></td>
+  <td>missing colon after <code>if</code></td>
+  <td><code>if tmin &lt; 0</code></td>
+  <td>add the <code>:</code></td>
+</tr>
+<tr>
+  <td><code>IndentationError</code></td>
+  <td>line under <code>if</code> not indented</td>
+  <td>see section 10</td>
+  <td>indent with 4 spaces</td>
+</tr>
+</tbody>
+</table>
+<div class="cell errdemo" data-nb="s02-notes" data-idx="44"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[44]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(float(&quot;NA&quot;))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">ValueError: could not convert string to float: &#x27;NA&#x27;</pre></div></div><div class="cell errdemo" data-nb="s02-notes" data-idx="45"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[45]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0
+print(&quot;Tmin: &quot; + tmin)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">TypeError: can only concatenate str (not &quot;float&quot;) to str</pre></div></div><p><strong>Routine:</strong> read the last line; look at the line it points to; print the variables and their <code>type()</code>; Restart session and Run all; use Colab's <strong>Explain error</strong> button to understand, not only to fix.</p>
+<h2 id="n-13-what-comes-next">13. What comes next</h2>
+<ul>
+<li><strong>Day 3:</strong> loops and functions. A loop repeats a step for every value in a list, so the frost check above can be done for every night of a month in three lines. A function packs a calculation under a name so it can be reused.</li>
+<li><strong>Day 4:</strong> NumPy, pandas and Matplotlib, with importing and exporting data files.</li>
+</ul>
+<h2 id="n-appendix-a-quick-reference">Appendix A. Quick reference</h2>
+<table>
+<thead>
+<tr>
+  <th>You want to</th>
+  <th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>convert</td>
+  <td><code>int(x)</code>, <code>float(x)</code>, <code>str(x)</code></td>
+</tr>
+<tr>
+  <td>ask the user</td>
+  <td><code>float(input(&quot;Tmin? &quot;))</code></td>
+</tr>
+<tr>
+  <td>length</td>
+  <td><code>len(x)</code></td>
+</tr>
+<tr>
+  <td>first, last item</td>
+  <td><code>x[0]</code>, <code>x[-1]</code></td>
+</tr>
+<tr>
+  <td>a slice</td>
+  <td><code>x[2:5]</code> (positions 2, 3, 4)</td>
+</tr>
+<tr>
+  <td>upper case, replace</td>
+  <td><code>s.upper()</code>, <code>s.replace(&quot;old&quot;, &quot;new&quot;)</code></td>
+</tr>
+<tr>
+  <td>value into text</td>
+  <td><code>f&quot;Tmin {tmin:.1f} °C&quot;</code></td>
+</tr>
+<tr>
+  <td>is it inside?</td>
+  <td><code>&quot;Ambri&quot; in varieties</code></td>
+</tr>
+<tr>
+  <td>smallest, largest, total</td>
+  <td><code>min(x)</code>, <code>max(x)</code>, <code>sum(x)</code></td>
+</tr>
+<tr>
+  <td>add to a list</td>
+  <td><code>x.append(v)</code></td>
+</tr>
+<tr>
+  <td>sort a list</td>
+  <td><code>x.sort()</code></td>
+</tr>
+<tr>
+  <td>fixed pair</td>
+  <td><code>coords = (34.08, 74.83)</code></td>
+</tr>
+<tr>
+  <td>unique values</td>
+  <td><code>set(x)</code></td>
+</tr>
+<tr>
+  <td>look up in a dictionary</td>
+  <td><code>d[&quot;key&quot;]</code>, <code>d.get(&quot;key&quot;, &quot;default&quot;)</code></td>
+</tr>
+<tr>
+  <td>decide</td>
+  <td><code>if ...:</code> / <code>elif ...:</code> / <code>else:</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="n-appendix-b-think-first-questions-with-answers">Appendix B. Think-first questions (with answers)</h2>
+<ol>
+<li><code>print(type(&quot;1587&quot;))</code> → <code>&lt;class 'str'&gt;</code></li>
+<li><code>x = &quot;25&quot;</code> then <code>print(x * 2)</code> → <code>2525</code></li>
+<li><code>print(int(9.99))</code> → <code>9</code></li>
+<li><code>print(float(&quot;2.5&quot;) + 1)</code> → <code>3.5</code></li>
+<li><code>crop = &quot;saffron&quot;</code> then <code>print(crop[2])</code> → <code>f</code></li>
+<li><code>crop = &quot;saffron&quot;</code> then <code>print(crop[-2])</code> → <code>o</code></li>
+<li><code>print(&quot;Srinagar&quot;[0:4])</code> → <code>Srin</code></li>
+<li><code>print(&quot;apple&quot;.upper())</code> → <code>APPLE</code></li>
+<li><code>t = -1.81</code> then <code>print(f&quot;{t:.1f}&quot;)</code> → <code>-1.8</code></li>
+<li><code>print(bool(&quot;&quot;), bool(&quot; &quot;))</code> → <code>False True</code> (a space is a character)</li>
+<li><code>t = [4, -1, 0, 3]</code> then <code>print(t[1:3])</code> → <code>[-1, 0]</code></li>
+<li><code>t = [4, -1, 0, 3]</code> then <code>print(min(t), max(t), len(t))</code> → <code>-1 4 4</code></li>
+<li><code>v = [&quot;a&quot;, &quot;b&quot;]</code>, <code>v.append(&quot;c&quot;)</code>, then <code>print(len(v))</code> → <code>3</code></li>
+<li><code>print(len(set([1, 1, 2, 3, 3, 3])))</code> → <code>3</code></li>
+<li><code>d = {&quot;crop&quot;: &quot;saffron&quot;, &quot;area_ha&quot;: 2.5}</code> then <code>print(d[&quot;area_ha&quot;])</code> → <code>2.5</code></li>
+<li><code>d = {&quot;crop&quot;: &quot;saffron&quot;}</code> then <code>print(d.get(&quot;area_ha&quot;, 0))</code> → <code>0</code></li>
+<li><code>p = (34.08, 74.83)</code> then <code>print(p[1])</code> → <code>74.83</code></li>
+<li>With <code>tmin = 2.0</code>, which label does the frost advisory in section 10 give? → <code>Cold night</code></li>
+<li>With <code>rain_mm = 64.5</code>, which IMD category? → <code>Heavy rain</code> (64.5 is not below 64.5)</li>
+<li>What is wrong with <code>if tmin &lt; 0 print(&quot;frost&quot;)</code>? → the colon is missing, and <code>print</code> must go on its own indented line.</li>
+</ol>
+<h2 id="n-appendix-c-homework-before-day-3">Appendix C. Homework before Day 3</h2>
+<ol>
+<li>Open the participant notebook in Colab, choose <strong>File → Save a copy in Drive</strong>, run every cell and complete the exercises.</li>
+<li>Make a dictionary for a crop or orchard you know (name, place, area in hectares, sowing or flowering month) and print it with an f-string.</li>
+<li>Using the frost advisory in section 10, find the label for each night of <code>tmin_week</code> by changing <code>tmin</code> and running the cell again. On Day 3 a loop will do all seven at once.</li>
+<li>Take the Day 2 practice quiz on the course page.</li>
+</ol>
+<h2 id="n-sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li>The Python Tutorial (official documentation), <a target="_blank" rel="noopener" href="https://docs.python.org/3/tutorial/">https://docs.python.org/3/tutorial/</a>.</li>
+<li>Hersbach, H. et al. (2020). The ERA5 global reanalysis. <em>Quarterly Journal of the Royal Meteorological Society</em> 146: 1999–2049. Daily values for the Srinagar grid cell (34.0 °N, 74.75 °E) via the Open-Meteo Historical Weather API (<a target="_blank" rel="noopener" href="https://open-meteo.com">https://open-meteo.com</a>), CC BY 4.0.</li>
+<li>India Meteorological Department, terminology for daily rainfall intensity (very light to extremely heavy rain).</li>
+<li>Avyagraha teaching material for Python in agriculture and life sciences (PyBio-10 Days 1 and 2, 2026).</li>
+</ul>
+</section>
+
+<section class="part nb" id="nbs02-1">
+<div class="part-head"><span class="tag">Notebook 1 of 1 · Converting types · strings and f-strings · lists · tuples, sets, dictionaries · if/elif/else · errors</span><h1>Data types and conditions</h1></div>
+<div class="nb-intro"><p>The practical of Day 2, in six parts. Run every cell, read the explanation under it, and do the eight exercises (fill in each <code>____</code>). All weather values are real Srinagar values.</p>
+</div>
+<div class="nb-actions">
+  <a class="btn colab" href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S02_NB1_Data_Types_Conditions_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
+  <a class="btn ghost" href="notebooks/S02_NB1_Data_Types_Conditions_Colab_STUDENT.ipynb" download>Download .ipynb</a>
+  <span class="grow"></span>
+  <button class="btn run-all" data-nb="s02-1" type="button">▶ Run all cells here</button>
+  <button class="btn ghost restart" data-nb="s02-1" type="button">Restart</button>
+</div><h2 id="nbs02-1-part-1-recap-and-converting-types">Part 1 · Recap and converting types</h2>
+
+
+<div class="cell" data-nb="s02-1" data-idx="1"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[1]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">reading = &quot;-3.5&quot;              # a value that arrived as text (from a file or input)
+print(type(reading))
+print(reading + &quot;1&quot;)          # + joins text
+print(float(reading) + 1)     # convert to a number first, then add
+print(int(27.9))              # int() cuts off the decimals, it does not round
+print(str(1587) + &quot; m&quot;)       # number to text, then join</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">&lt;class &#x27;str&#x27;&gt;
+-3.51
+-2.5
+27
+1587 m</pre></div></div>
+<div class="box exercise-task"><div class="box-title">Exercise 1 · Numbers that arrived as text</div><p>A logger file gave the maximum and minimum temperature of 21 December 2024 as text: <code>tmax_txt = &quot;7.6&quot;</code> and <code>tmin_txt = &quot;-6.0&quot;</code>. Convert both to decimal numbers and print the diurnal temperature range (tmax − tmin).</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="2"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[2]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax_txt = &quot;7.6&quot;
+tmin_txt = &quot;-6.0&quot;
+tmax = ____
+tmin = ____
+print(&quot;DTR:&quot;, ____)</textarea></div>
+<div class="cell colab"><div class="cell-bar"><span class="badge colab-b">Google Colab only</span></div><pre class="static"><code><span class="c1"># ▶ Google Colab only: this cell is not run on the web page or in Jupyter</span>
+<span class="c1"># input() waits for you to type. Run it, type a number and press Enter.</span>
+<span class="n">tmin</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Tonight&#39;s minimum temperature (°C): &quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;In Fahrenheit:&quot;</span><span class="p">,</span> <span class="n">tmin</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">32</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="nbs02-1-part-2-strings-and-f-strings">Part 2 · Strings and f-strings</h2>
+
+<div class="cell" data-nb="s02-1" data-idx="3"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[3]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">crop = &quot;saffron&quot;
+print(len(crop))       # number of characters
+print(crop[0])         # first character (positions start at 0)
+print(crop[-1])        # last character
+print(crop[0:3])       # positions 0, 1, 2 (the end is excluded)
+
+station = &quot;Shalimar, Srinagar&quot;
+print(station.upper())
+print(station.replace(&quot;Srinagar&quot;, &quot;SKUAST-K&quot;))
+print(&quot;saffron&quot; in &quot;Pampore saffron fields&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">7
+s
+n
+saf
+SHALIMAR, SRINAGAR
+Shalimar, SKUAST-K
+True</pre></div></div>
+<div class="cell" data-nb="s02-1" data-idx="4"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[4]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0
+tmean = (7.6 + -6.0) / 2
+print(f&quot;Srinagar: Tmin {tmin} °C, Tmean {tmean:.1f} °C&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Srinagar: Tmin -6.0 °C, Tmean 0.8 °C</pre></div></div>
+<div class="box interp"><div class="box-title">Interpretation</div><p>An f-string (<code>f&quot;...&quot;</code>) puts values into text: write the variable inside <code>{ }</code>, and add <code>:.1f</code> for one decimal place.</p>
+</div>
+<div class="box exercise-task"><div class="box-title">Exercise 2 · Working with text</div><p>With <code>place = &quot;Pampore saffron fields&quot;</code>: print its length, its first 7 characters, the text in capital letters, and an f-string sentence <code>Pampore has 22 characters</code> that uses <code>len(place)</code>.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="5"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[5]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">place = &quot;Pampore saffron fields&quot;
+print(len(____))
+print(place[____])
+print(place.____())
+print(f&quot;Pampore has {____} characters&quot;)</textarea></div>
+<h2 id="nbs02-1-part-3-lists">Part 3 · Lists</h2>
+
+<p>These are the real minimum and maximum temperatures for the first week of Chillai Kalan 2024 (21–27 December) at the Srinagar grid cell.</p>
+
+<div class="cell" data-nb="s02-1" data-idx="6"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[6]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]     # °C
+print(len(tmin_week))          # how many values
+print(tmin_week[0])            # first (21 December)
+print(tmin_week[-1])           # last (27 December)
+print(tmin_week[1:4])          # positions 1, 2, 3
+print(min(tmin_week), max(tmin_week))
+print(&quot;Mean:&quot;, round(sum(tmin_week) / len(tmin_week), 2))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">7
+-6.0
+-4.5
+[-1.7, -3.3, -5.5]
+-6.0 -1.7
+Mean: -4.46</pre></div></div>
+<div class="cell" data-nb="s02-1" data-idx="7"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[7]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">varieties = [&quot;Delicious&quot;, &quot;Ambri&quot;, &quot;Maharaji&quot;]
+varieties.append(&quot;Golden Delicious&quot;)       # add at the end
+varieties.insert(1, &quot;Kullu Delicious&quot;)     # add at position 1
+varieties.remove(&quot;Maharaji&quot;)               # remove by value
+print(varieties)
+varieties.sort()
+print(varieties)
+print(&quot;Ambri&quot; in varieties)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;Delicious&#x27;, &#x27;Kullu Delicious&#x27;, &#x27;Ambri&#x27;, &#x27;Golden Delicious&#x27;]
+[&#x27;Ambri&#x27;, &#x27;Delicious&#x27;, &#x27;Golden Delicious&#x27;, &#x27;Kullu Delicious&#x27;]
+True</pre></div></div>
+<div class="box exercise-task"><div class="box-title">Exercise 3 · A week of maximum temperatures</div><p>The maximum temperatures for the same week are in <code>tmax_week</code>. Print how many values there are, the highest, the lowest and the mean (rounded to 2 decimals). Then add the value for 28 December 2024 (5.7) at the end and print the list.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="8"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[8]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmax_week = [7.6, 8.1, 5.3, 8.0, 8.6, 9.4, 7.8]
+print(len(____))
+print(max(____), min(____))
+print(&quot;Mean:&quot;, round(____, 2))
+tmax_week.____(5.7)
+print(tmax_week)</textarea></div>
+<h2 id="nbs02-1-part-4-tuples-sets-and-dictionaries">Part 4 · Tuples, sets and dictionaries</h2>
+
+<div class="cell" data-nb="s02-1" data-idx="9"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[9]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">location = (34.08, 74.83)                  # tuple: fixed (latitude, longitude)
+lat, lon = location
+print(lat, lon)
+
+surveyed = [&quot;Delicious&quot;, &quot;Ambri&quot;, &quot;Delicious&quot;, &quot;Ambri&quot;, &quot;Golden&quot;]
+print(sorted(set(surveyed)))               # set: each variety only once
+
+station_card = {&quot;name&quot;: &quot;Srinagar&quot;, &quot;lat&quot;: 34.08, &quot;lon&quot;: 74.83, &quot;elevation_m&quot;: 1587}
+print(station_card[&quot;name&quot;])
+print(station_card.get(&quot;rain_mm&quot;, &quot;not recorded&quot;))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">34.08 74.83
+[&#x27;Ambri&#x27;, &#x27;Delicious&#x27;, &#x27;Golden&#x27;]
+Srinagar
+not recorded</pre></div></div>
+<div class="box exercise-task"><div class="box-title">Exercise 4 · Distinct varieties</div><p>An orchard survey recorded <code>[&quot;Ambri&quot;, &quot;Delicious&quot;, &quot;Ambri&quot;, &quot;Maharaji&quot;, &quot;Delicious&quot;, &quot;Ambri&quot;]</code>. Print how many names were recorded, how many <strong>different</strong> varieties there are, and the different varieties in alphabetical order.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="10"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[10]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">survey = [&quot;Ambri&quot;, &quot;Delicious&quot;, &quot;Ambri&quot;, &quot;Maharaji&quot;, &quot;Delicious&quot;, &quot;Ambri&quot;]
+print(len(____))
+print(len(set(____)))
+print(sorted(____))</textarea></div>
+<div class="box exercise-task"><div class="box-title">Exercise 5 · A dictionary for a crop</div><p>Make a dictionary <code>crop</code> with the keys <code>name</code> (&quot;saffron&quot;), <code>place</code> (&quot;Pampore&quot;) and <code>area_ha</code> (2.5). Add a new key <code>season</code> with the value &quot;autumn flowering&quot;, change <code>area_ha</code> to 3.0, then print the whole dictionary and its keys.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="11"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[11]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">crop = {&quot;name&quot;: ____, &quot;place&quot;: ____, &quot;area_ha&quot;: ____}
+crop[&quot;season&quot;] = ____
+crop[&quot;area_ha&quot;] = ____
+print(crop)
+print(crop.____())</textarea></div>
+<h2 id="nbs02-1-part-5-making-decisions-if-elif-else">Part 5 · Making decisions: if, elif, else</h2>
+
+<div class="cell" data-nb="s02-1" data-idx="12"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[12]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">rain_mm = 23.0
+if rain_mm == 0:
+    category = &quot;No rain&quot;
+elif rain_mm &lt; 2.5:
+    category = &quot;Very light rain&quot;
+elif rain_mm &lt; 15.6:
+    category = &quot;Light rain&quot;
+elif rain_mm &lt; 64.5:
+    category = &quot;Moderate rain&quot;
+elif rain_mm &lt; 115.6:
+    category = &quot;Heavy rain&quot;
+elif rain_mm &lt; 204.5:
+    category = &quot;Very heavy rain&quot;
+else:
+    category = &quot;Extremely heavy rain&quot;
+print(rain_mm, &quot;mm:&quot;, category)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">23.0 mm: Moderate rain</pre></div></div>
+<div class="box interp"><div class="box-title">Interpretation</div><p>These are the India Meteorological Department categories for a day's rainfall. Python checks the conditions <strong>from the
+top and stops at the first true one</strong>. The lines under each condition are <strong>indented</strong> by 4 spaces, and each condition
+line ends with a colon. Change <code>rain_mm</code> to 1.2, 70.5 or 250 and run again.</p>
+</div>
+<div class="box exercise-task"><div class="box-title">Exercise 6 · Frost advisory</div><p>For one night's minimum temperature <code>tmin</code>, print &quot;Severe frost&quot; when tmin ≤ −4, &quot;Frost&quot; when tmin ≤ 0, &quot;Cold night&quot; when tmin ≤ 4 and &quot;No cold stress&quot; otherwise (classroom labels). Start with tmin = −5.5, then try −1.7, 2.5 and 8.0.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="13"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[13]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -5.5
+if ____:
+    print(&quot;Severe frost&quot;)
+elif ____:
+    print(&quot;Frost&quot;)
+elif ____:
+    print(&quot;Cold night&quot;)
+else:
+    print(____)</textarea></div>
+<div class="cell" data-nb="s02-1" data-idx="14"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[14]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># Conditions on a whole list, and with &quot;in&quot;
+tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+if max(tmin_week) &lt; 0:
+    print(&quot;Frost on every night of the week&quot;)
+elif min(tmin_week) &lt; 0:
+    print(&quot;Frost on some nights&quot;)
+else:
+    print(&quot;No frost this week&quot;)
+
+crop = &quot;wheat&quot;
+if crop in [&quot;wheat&quot;, &quot;mustard&quot;, &quot;oats&quot;]:
+    print(crop, &quot;is a rabi crop&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Frost on every night of the week
+wheat is a rabi crop</pre></div></div>
+<div class="box exercise-task"><div class="box-title">Exercise 7 · Is it in the dictionary?</div><p>With <code>station = {&quot;name&quot;: &quot;Srinagar&quot;, &quot;elevation_m&quot;: 1587}</code>, write an if/else that prints the elevation when the key <code>&quot;elevation_m&quot;</code> is in the dictionary, and <code>No elevation recorded</code> otherwise. Then try it with the key <code>&quot;rain_mm&quot;</code>.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="15"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[15]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = {&quot;name&quot;: &quot;Srinagar&quot;, &quot;elevation_m&quot;: 1587}
+if &quot;elevation_m&quot; ____ station:
+    print(&quot;Elevation:&quot;, station[____], &quot;m&quot;)
+else:
+    print(____)</textarea></div>
+<h2 id="nbs02-1-part-6-errors-are-messages-not-failures">Part 6 · Errors are messages, not failures</h2>
+
+<p>Read the <strong>last line</strong> of an error first. Today's common ones: <code>TypeError</code> (text joined to a number), <code>ValueError</code>
+(text that is not a number), <code>IndexError</code> (position past the end of a list), <code>KeyError</code> (missing dictionary key),
+<code>SyntaxError</code> (missing colon after <code>if</code>), <code>IndentationError</code> (line under <code>if</code> not indented).</p>
+
+<div class="box exercise-task"><div class="box-title">Exercise 8 · Fix the bugs</div><p>The cell below has three mistakes: a missing colon, a misspelt name and text joined to a number. Run it, read the error, fix one mistake at a time, until it prints <code>Coldest night: -6.0 °C</code>.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="16"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[16]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+coldest = min(tmin_week)
+if coldest &lt; 0
+    print(&quot;Coldest night: &quot; + Coldest + &quot; °C&quot;)</textarea></div>
+<h2 id="nbs02-1-homework-before-day-3">Homework before Day 3</h2>
+<ol>
+<li>Finish all eight exercises and keep your copy in Google Drive.</li>
+<li>Make a dictionary for a crop or orchard you know and print it with an f-string.</li>
+<li>Find the frost-advisory label for each night of <code>tmin_week</code> by changing <code>tmin</code> in Exercise 6. On Day 3 a loop will do all seven at once.</li>
+<li>Take the Day 2 practice quiz on the course page.</li>
+</ol>
+
+</section>
+<section class="part" id="downloads"><div class="part-head"><span class="tag">Part C</span><h1>Downloads, data and references</h1></div>
+<h2>Course notes</h2><p><a class="btn" href="notes/S02_Data_Types_Conditions_Notes.pdf" download>⬇ Notes (PDF)</a> <a class="btn" href="notes/S02_Data_Types_Conditions_Notes.docx" download>⬇ Notes (Word)</a> </p><p>The same notes as Part A, ready to print or read offline.</p>
+<h2>Practical notebook</h2><table class="plain wide"><thead><tr><th>Notebook</th><th>Download</th><th>Colab</th></tr></thead><tbody><tr><td>Data types and conditions</td><td><a href="notebooks/S02_NB1_Data_Types_Conditions_Colab_STUDENT.ipynb" download>.ipynb</a></td><td><a href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S02_NB1_Data_Types_Conditions_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Colab</a></td></tr></tbody></table>
+<h2>Data</h2><p>No data file is needed today. The weather lists are real daily values for the Srinagar grid cell (34.0 °N, 74.75 °E) of the ECMWF ERA5 reanalysis, 21–28 December 2024, via the Open-Meteo Historical Weather API (CC BY 4.0).</p>
+<h2>Sources and further reading</h2><ul class="refs"><li>The Python Tutorial (official documentation): <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">docs.python.org/3/tutorial</a>.</li><li>Hersbach, H. et al. (2020). The ERA5 global reanalysis. <i>Quarterly Journal of the Royal Meteorological Society</i> 146: 1999–2049. Data via the <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> Historical Weather API, CC BY 4.0.</li><li>India Meteorological Department: terminology for daily rainfall intensity and the definition of a rainy day (2.5 mm or more).</li><li>Avyagraha teaching material for Python in agriculture and life sciences (PyBio-10 and agromet capacity-building courses, 2026).</li></ul></section>
+</div><footer><div class="wrap foot">
+<a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha" class="foot-logo"></a>
+<div><strong>Dr. Avinash Gopa</strong> · Co-Course Director · Founder & CEO · <strong>Avyagraha Research and Analytics LLP</strong><br>
+AI/ML, data analytics and decision-support tools for agriculture and research: training, consulting, dashboards and AI assistants.<br>
+<a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a> · avinashstat@aviqlabs.com<br>
+<span class="small">Winter School on AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture · SKUAST-Kashmir &amp; Avyagraha · 21 Dec 2026 – 11 Jan 2027. Organised by the Division of Agrometeorology, Faculty of Horticulture, SKUAST-Kashmir, Shalimar, in collaboration with Avyagraha Research and Analytics LLP. Data: Srinagar daily weather 2015–2024: ECMWF ERA5 reanalysis via the Open-Meteo Historical Weather API, CC BY 4.0 (reanalysis, not observatory records; rainfall omitted). In-browser Python: Pyodide.</span></div>
+<img src="assets/skuast_logo.jpg" alt="SKUAST-Kashmir" class="foot-logo2">
+</div></footer></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="assets/runner.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const links=[...document.querySelectorAll("nav#side a[href^='#']")];
+ const targets=links.map(a=>[a,document.getElementById(a.getAttribute("href").slice(1))]).filter(p=>p[1]);
+ let ticking=false;
+ function update(){ticking=false;let cur=targets[0];for(const p of targets){if(p[1].getBoundingClientRect().top<=140)cur=p;}
+  links.forEach(l=>l.classList.remove("active"));if(cur){cur[0].classList.add("active");const r=cur[0].getBoundingClientRect();
+  if(r.top<60||r.bottom>window.innerHeight-20)cur[0].scrollIntoView({block:"nearest"});}}
+ window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});update();
+ const m=document.getElementById("menu");if(m)m.addEventListener("click",()=>document.getElementById("side").classList.toggle("open"));
+ links.forEach(a=>a.addEventListener("click",()=>document.getElementById("side").classList.remove("open")));
+ document.querySelectorAll("details.solution").forEach(d=>d.addEventListener("toggle",()=>d.querySelectorAll(".CodeMirror").forEach(c=>c.CodeMirror&&c.CodeMirror.refresh())));
+});
+</script>
+</body></html>
