@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 2 · Python Fundamentals II: Data Structures, Conditions, Loops, Functions and NumPy · SKUAST-K × Avyagraha Winter School</title><meta name="description" content="Day 2 of the SKUAST-Kashmir and Avyagraha winter school: lists, tuples, dictionaries, sets, conditions, loops, functions, lambda and NumPy arrays in Python.">
+<meta name="author" content="Dr. Avinash Gopa, Avyagraha Research and Analytics LLP">
+<link rel="icon" href="assets/avyagraha_logo_blue.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="assets/site.css"></head>
+<body data-files="" data-packages="matplotlib,numpy" data-micropip="">
+<button id="menu" aria-label="Contents">☰</button>
+<nav id="side"><a class="brand" href="index.html"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha"><b>Day 2<br><span>Data structures, conditions, loops, functions, NumPy</span></b></a><a class="nbh" href="#top">Overview</a><a href="#plan">The 90-minute plan</a><div class="grp">Part A · Notes</div><a href="#n-about-this-session">About this session</a><a href="#n-1-list">1. list [ ]</a><a href="#n-2-tuple">2. tuple ( )</a><a href="#n-3-dict-key-value">3. dict { key: value }</a><a href="#n-4-set">4. set { }</a><a href="#n-5-conditional-statements-if-if-else-if-elif-else">5. Conditional statements: if, if-else, if-elif-else</a><a href="#n-6-looping-statements-for-and-while">6. Looping statements: for and while</a><a href="#n-7-functions">7. Functions</a><a href="#n-8-numpy">8. NumPy</a><a href="#n-9-reading-error-messages">9. Reading error messages</a><a href="#n-appendix-a-quick-reference">Appendix A. Quick reference</a><a href="#n-appendix-b-think-first-questions-with-answers">Appendix B. Think-first questions (with answers)</a><a href="#n-appendix-c-homework-before-day-3">Appendix C. Homework before Day 3</a><a href="#n-sources-and-further-reading">Sources and further reading</a><div class="grp">Part B · Practical</div><a class="nbh" href="#nbs02-1">Colab notebook · Data structures, conditions, loops, functions and NumPy</a><a href="#nbs02-1-part-1-lists">Part 1 · Lists</a><a href="#nbs02-1-part-2-tuples-dictionaries-and-sets">Part 2 · Tuples, dictionaries and sets</a><a href="#nbs02-1-part-3-conditions">Part 3 · Conditions</a><a href="#nbs02-1-part-4-loops">Part 4 · Loops</a><a href="#nbs02-1-part-5-functions-and-lambda">Part 5 · Functions and lambda</a><a href="#nbs02-1-part-6-numpy">Part 6 · NumPy</a><a href="#nbs02-1-homework-before-day-3">Homework before Day 3</a><div class="grp">Part C</div><a href="#downloads">Downloads &amp; references</a><div class="grp">More</div><a href="index.html">Winter School home</a><a href="quiz.html">📝 Practice quiz</a><a href="https://www.aviqlabs.com" target="_blank" rel="noopener">Avyagraha · aviqlabs.com</a></nav>
+<main><header class="hero" id="top"><div class="wrap">
+ <div class="hero-top"><a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha" class="hero-logo"></a>
+ <div><div class="kicker">Winter School on AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture · SKUAST-Kashmir &amp; Avyagraha · 21 Dec 2026 – 11 Jan 2027</div>
+ <h1>Day 2: Python Fundamentals II: Data Structures, Conditions, Loops, Functions and NumPy</h1>
+ <div class="when">Tuesday 22 December 2026 · 4:00 to 5:30 PM IST · live via Zoom · Module M1</div></div><img src="assets/skuast_logo.jpg" alt="SKUAST-Kashmir" class="partner-logo"></div>
+ <p class="lead">The building blocks for every analysis in this course: lists and their methods, tuples, dictionaries and sets; decisions with if, if-else and if-elif-else; repeating work with for and while loops; your own functions with positional, default and variable-length arguments and one-line lambda functions; and a first look at NumPy arrays: creating them, their dimensions and shape, reshape, indexing and slicing.</p>
+ <div class="person"><small>Material prepared by Dr. Avinash Gopa, Avyagraha Research and Analytics LLP · <a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a></small></div>
+ <div class="cta"><a class="btn" href="#plan">90-minute plan</a><a class="btn" href="#n-about-this-session">Notes</a>
+ <a class="btn" href="#nbs02-1">Practical</a><a class="btn colab" href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S02_NB1_Python_Fundamentals_II_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+ <a class="btn ghost" href="#downloads">Notes PDF / DOCX</a><a class="btn ghost" href="quiz.html">📝 Quiz</a></div>
+</div></header>
+<div id="py-bar"><span id="py-status" class="py-status">Python is not started yet. It starts when you press ▶ on any code cell.</span>
+<button class="btn ghost start-py" type="button">Start Python now</button></div><div class="wrap">
+<div class="howto"><strong>How to use this page.</strong> <b>Part A</b> holds the complete notes of the session; every example in them
+can be run <b>here in your browser</b> with ▶ (nothing to install; the first start takes up to a minute), edited and run again.
+<b>Part B</b> is the hands-on notebook we use in class: open it in <b>Google Colab</b> (recommended: then <i>File → Save a copy in Drive</i>)
+or run it on this page. The notes are also available as <a href="#downloads">PDF and Word</a>.</div>
+<div class="glance"><div class="stat-tile"><div class="num">90 min</div><div class="lbl">4:00–5:30 PM IST, live via Zoom</div></div><div class="stat-tile"><div class="num">4 data structures</div><div class="lbl">list, tuple, dictionary, set</div></div><div class="stat-tile"><div class="num">63 examples</div><div class="lbl">in the notes, every one runnable on this page; outputs shown are real</div></div><div class="stat-tile"><div class="num">8 exercises</div><div class="lbl">in the Colab notebook (16 cells), from a week of temperatures to NumPy</div></div><div class="stat-tile"><div class="num">Loops and functions</div><div class="lbl">for, while, def, default and *args arguments, lambda</div></div><div class="stat-tile"><div class="num">30 questions</div><div class="lbl">practice quiz with instant feedback and explanations</div></div></div>
+<section class="part" id="plan"><div class="part-head"><span class="tag">Plan</span><h1>The 90-minute plan and learning outcomes</h1></div><table class="plain wide plan"><thead><tr><th>Time (IST)</th><th>Segment</th><th>What we do</th><th>Where</th></tr></thead><tbody><tr><td>4:00–4:15</td><td>Lists</td><td>Indexing and slicing; append, insert, extend, remove, pop, clear, index, count, sort, reverse, copy</td><td><a href="#n-1-list">Notes 1</a> · notebook part 1</td></tr><tr><td>4:15–4:38</td><td>Tuples, dictionaries, sets</td><td>One-item tuple, unpacking, immutability; keys, get(), pop; unique values, union and intersection</td><td><a href="#n-2-tuple">Notes 2–4</a> · notebook part 2</td></tr><tr><td>4:38–4:52</td><td>Conditions</td><td>if, if-else, if-elif-else ladder, nested if, one-line if-else; colon and indentation</td><td><a href="#n-5-conditional-statements-if-if-else-if-elif-else">Notes 5</a> · notebook part 3</td></tr><tr><td>4:52–5:05</td><td>Loops</td><td>for with range, strings and lists; for-else; while with a counter; even/odd and tables</td><td><a href="#n-6-looping-statements-for-and-while">Notes 6</a> · notebook part 4</td></tr><tr><td>5:05–5:17</td><td>Functions and lambda</td><td>def, print vs return, positional, default and *args arguments; lambda with sort and filter</td><td><a href="#n-7-functions">Notes 7</a> · notebook part 5</td></tr><tr><td>5:17–5:27</td><td>NumPy</td><td>array vs list; ndim, shape, reshape; arange, zeros, ones, full, identity; indexing and slicing</td><td><a href="#n-8-numpy">Notes 8</a> · notebook part 6</td></tr><tr><td>5:27–5:30</td><td>Errors and wrap-up</td><td>ValueError, TypeError, KeyError, IndentationError; homework; questions</td><td><a href="#n-9-reading-error-messages">Notes 9</a> · <a href="quiz.html">Quiz</a></td></tr></tbody></table><div class="grid2"><div class="box key"><div class="box-title">After this session you can</div><ol><li>store many values in a list, tuple, dictionary or set and use their methods;</li><li>let a program choose with if, if-else and if-elif-else;</li><li>repeat work with for and while loops;</li><li>write functions with positional, default and variable-length arguments, and lambda functions;</li><li>create NumPy arrays and read their dimensions, shape, elements and slices.</li></ol></div><div class="box try"><div class="box-title">Before the session</div>A laptop with a modern browser (Chrome, Edge or Firefox) and a Google account. Nothing to install. Open <a href="https://colab.research.google.com" target="_blank" rel="noopener">colab.research.google.com</a> once and sign in, so that the notebook opens at once in class. Keep this page open in a second tab. Day 1 (variables, data types and operators) is assumed.</div></div></section>
+<section class="part notes" id="notes"><div class="part-head"><span class="tag">Part A</span><h1>Course notes</h1></div><h2 id="n-about-this-session">About this session</h2>
+<table>
+<thead>
+<tr>
+  <th>Item</th>
+  <th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Programme</strong></td>
+  <td>Winter School on AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture (Python-Based Scientific Applications)</td>
+</tr>
+<tr>
+  <td><strong>Organised by</strong></td>
+  <td>Division of Agrometeorology, Faculty of Horticulture, SKUAST-Kashmir, Shalimar, in collaboration with Avyagraha Research and Analytics LLP</td>
+</tr>
+<tr>
+  <td><strong>Session</strong></td>
+  <td>Day 2 · Module M1 (Scientific Computing with Python for Agricultural Research) · Tuesday 22 December 2026 · 4:00 to 5:30 PM IST · live via Zoom</td>
+</tr>
+<tr>
+  <td><strong>Topic</strong></td>
+  <td>list, tuple, dictionary and set; conditions (if, if-else, if-elif-else); loops (for, while); functions (positional, default and variable-length arguments, lambda); NumPy arrays</td>
+</tr>
+<tr>
+  <td><strong>You need</strong></td>
+  <td>A laptop, a Google account and a web browser. Day 1 (variables, data types and operators) is assumed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What you will be able to do after this session</strong></p>
+<ol>
+<li>Store many values in a list, tuple, dictionary or set, and use their methods.</li>
+<li>Let a program choose with <code>if</code>, <code>if-else</code> and <code>if-elif-else</code>.</li>
+<li>Repeat work with <code>for</code> and <code>while</code> loops.</li>
+<li>Write your own functions, with positional, default and variable-length arguments, and one-line <code>lambda</code> functions.</li>
+<li>Create NumPy arrays and read their dimensions, shape, elements and slices.</li>
+</ol>
+<p><strong>How to use these notes.</strong> Every output shown was produced by running the code. Read the code, guess the output, then type it in Colab and run it. Examples that ask the user to type a value with <code>input()</code> are run here with a fixed value; the <code>input()</code> line is shown in a comment so you can try it in Colab.</p>
+<blockquote class="box key"><p><strong>The 90 minutes.</strong> 4:00 lists · 4:15 tuples · 4:22 dictionaries · 4:30 sets · 4:38 conditions · 4:52 loops · 5:05 functions and lambda · 5:17 NumPy · 5:27 wrap-up.</p>
+</blockquote>
+<h2 id="n-1-list">1. list [ ]</h2>
+<p>A <strong>list</strong> is an ordered and changeable (mutable) collection that allows duplicate members. It is ideal for storing a sequence of items that you need to modify often.</p>
+<ul>
+<li><strong>Purpose:</strong> to store multiple values in one variable.</li>
+<li><strong>Heterogeneous:</strong> items can be of the same type or of different types, and duplicates are allowed.</li>
+<li><strong>Ordered:</strong> items keep their sequence; new items are normally placed at the end.</li>
+<li><strong>Operations:</strong> indexing and slicing.</li>
+<li><strong>Mutable:</strong> items can be changed after the list is made.</li>
+<li><strong>Syntax:</strong> <code>varname = []</code> or <code>varname = list()</code></li>
+</ul>
+<div class="cell" data-nb="s02-notes" data-idx="1"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[1]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># An empty list
+empty_list = []
+print(type(empty_list))
+print(len(empty_list))
+
+# A list with items of the same type
+fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+print(fruits, type(fruits))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">&lt;class &#x27;list&#x27;&gt;
+0
+[&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;cherry&#x27;] &lt;class &#x27;list&#x27;&gt;</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="2"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[2]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false"># A list with mixed data types
+mixed_list = [1, &quot;hello&quot;, 3.14, True]
+print(mixed_list, type(mixed_list))
+print(mixed_list[2])       # position 2 (positions start at 0)
+print(mixed_list[::2])     # every second item
+print(mixed_list[2:5])     # positions 2, 3, 4 (only 2 and 3 exist)
+print(mixed_list[-1])      # the last item</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[1, &#x27;hello&#x27;, 3.14, True] &lt;class &#x27;list&#x27;&gt;
+3.14
+[1, 3.14]
+[3.14, True]
+True</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="3"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[3]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">lst1 = [10, 20, 30, 40, 50, 20]
+print(lst1)
+print(lst1[2])
+print(lst1[::2])
+print(lst1[2:5])
+print(lst1[-1])
+
+# with the list() constructor
+lst = list()
+print(type(lst))
+print(len(lst))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[10, 20, 30, 40, 50, 20]
+30
+[10, 30, 50]
+[30, 40, 50]
+20
+&lt;class &#x27;list&#x27;&gt;
+0</pre></div></div><p>A slice <code>[start:stop]</code> includes <code>start</code> but stops <strong>before</strong> <code>stop</code>; <code>[::2]</code> takes every second item.</p>
+<h3 id="n-1-1-list-methods">1.1 List methods</h3>
+<p>Python's list type has built-in methods for adding, removing and organising data. Most of them change the list <strong>in place</strong> and return <code>None</code>.</p>
+<table>
+<thead>
+<tr>
+  <th>Group</th>
+  <th>Method</th>
+  <th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Add</td>
+  <td><code>append(element)</code></td>
+  <td>adds one item at the very end</td>
+</tr>
+<tr>
+  <td>Add</td>
+  <td><code>extend(iterable)</code></td>
+  <td>adds every element of another list (or string, tuple, ...) at the end</td>
+</tr>
+<tr>
+  <td>Add</td>
+  <td><code>insert(index, element)</code></td>
+  <td>inserts an item at a position, shifting the rest to the right</td>
+</tr>
+<tr>
+  <td>Remove</td>
+  <td><code>pop([index])</code></td>
+  <td>removes and returns the item at a position (the last item if no position is given)</td>
+</tr>
+<tr>
+  <td>Remove</td>
+  <td><code>remove(element)</code></td>
+  <td>removes the first occurrence of a value; <code>ValueError</code> if it is not there</td>
+</tr>
+<tr>
+  <td>Remove</td>
+  <td><code>clear()</code></td>
+  <td>removes every item, leaving <code>[]</code></td>
+</tr>
+<tr>
+  <td>Search</td>
+  <td><code>count(element)</code></td>
+  <td>how many times a value appears</td>
+</tr>
+<tr>
+  <td>Search</td>
+  <td><code>index(element, start, end)</code></td>
+  <td>the position of the first match, optionally searching from <code>start</code></td>
+</tr>
+<tr>
+  <td>Organise</td>
+  <td><code>sort(key=None, reverse=False)</code></td>
+  <td>sorts in place, ascending by default</td>
+</tr>
+<tr>
+  <td>Organise</td>
+  <td><code>reverse()</code></td>
+  <td>reverses the order</td>
+</tr>
+<tr>
+  <td>Copy</td>
+  <td><code>copy()</code></td>
+  <td>returns a (shallow) copy</td>
+</tr>
+</tbody>
+</table>
+<p><strong>append</strong>: <code>listname.append(element)</code></p>
+<div class="cell" data-nb="s02-notes" data-idx="4"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[4]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">flower = [&quot;Rose&quot;, &quot;jasmine&quot;, &quot;lily&quot;]
+flower.append(&quot;Goldmary&quot;)
+flower.append(3.142)
+print(flower, type(flower))
+
+# appending a list creates a nested list
+num = [1, 2, 3]
+num.append([4, 5])
+print(num)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;Rose&#x27;, &#x27;jasmine&#x27;, &#x27;lily&#x27;, &#x27;Goldmary&#x27;, 3.142] &lt;class &#x27;list&#x27;&gt;
+[1, 2, 3, [4, 5]]</pre></div></div><p><strong>insert</strong>: <code>listname.insert(index, element)</code></p>
+<div class="cell" data-nb="s02-notes" data-idx="5"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[5]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">flower = [&quot;Rose&quot;, &quot;jasmine&quot;, &quot;lily&quot;]
+flower.insert(0, 22)
+print(flower, type(flower))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[22, &#x27;Rose&#x27;, &#x27;jasmine&#x27;, &#x27;lily&#x27;] &lt;class &#x27;list&#x27;&gt;</pre></div></div><p><strong>extend</strong>: <code>list_name.extend(iterable)</code>. It goes through the iterable and adds each of its elements separately to the end.</p>
+<div class="cell" data-nb="s02-notes" data-idx="6"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[6]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">flower = [&quot;Rose&quot;, &quot;jasmine&quot;, &quot;lily&quot;]
+flower.extend([3, 4])
+print(flower)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;Rose&#x27;, &#x27;jasmine&#x27;, &#x27;lily&#x27;, 3, 4]</pre></div></div><p><strong>remove</strong>: <code>list_name.remove(element)</code> removes the <strong>first</strong> occurrence, from left to right.</p>
+<div class="cell" data-nb="s02-notes" data-idx="7"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[7]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">flower = [&quot;Rose&quot;, &quot;jasmine&quot;, &quot;lily&quot;]
+flower.remove(&quot;Rose&quot;)
+print(flower)
+
+flower = [&quot;Rose&quot;, &quot;jasmine&quot;, &quot;lily&quot;, &quot;Rose&quot;]
+flower.remove(&quot;Rose&quot;)
+print(flower)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;jasmine&#x27;, &#x27;lily&#x27;]
+[&#x27;jasmine&#x27;, &#x27;lily&#x27;, &#x27;Rose&#x27;]</pre></div></div><div class="cell errdemo" data-nb="s02-notes" data-idx="8"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[8]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">flower = [&quot;Jasmine&quot;, &quot;lily&quot;]
+flower.remove(&quot;Rose&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">ValueError: list.remove(x): x not in list</pre></div></div><p><strong>pop</strong>: <code>list_name.pop(index)</code></p>
+<div class="cell" data-nb="s02-notes" data-idx="9"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[9]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">lst = [&quot;p&quot;, &quot;y&quot;, &quot;t&quot;, &quot;h&quot;, &quot;o&quot;, &quot;n&quot;]
+lst.pop()          # no position: removes the last item
+print(lst)
+lst.pop(1)         # removes the item at position 1
+print(lst)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;]
+[&#x27;p&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;]</pre></div></div><p><strong>clear</strong>: <code>list_name.clear()</code></p>
+<div class="cell" data-nb="s02-notes" data-idx="10"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[10]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">lst = [&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;, &quot;n&quot;]
+print(lst)
+print(lst.clear())     # clear() changes the list and returns None
+print(lst)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;, &#x27;n&#x27;]
+None
+[]</pre></div></div><p><strong>index</strong> and <strong>count</strong></p>
+<div class="cell" data-nb="s02-notes" data-idx="11"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[11]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">lst = [&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;, &quot;n&quot;]
+print(lst.index(&quot;n&quot;))
+
+lst = [&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;, &quot;n&quot;, &#x27;p&#x27;]
+print(lst.index(&quot;n&quot;))
+print(&quot;List item found at&quot;, lst.index(&#x27;p&#x27;, 1), &quot;position&quot;)   # search from position 1
+print(lst.count(&quot;p&quot;))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">5
+5
+List item found at 6 position
+2</pre></div></div><p><strong>sort</strong>, <strong>reverse</strong> and <strong>copy</strong></p>
+<div class="cell" data-nb="s02-notes" data-idx="12"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[12]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">lst = [&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;, &quot;n&quot;, &#x27;p&#x27;]
+print(lst)
+lst.sort()
+print(lst)
+lst.sort(reverse=True)
+print(lst)
+
+lst = [&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;, &quot;n&quot;, &#x27;h&#x27;]
+lst.reverse()
+print(lst)
+
+nl = lst.copy()
+print(nl)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;, &#x27;n&#x27;, &#x27;p&#x27;]
+[&#x27;h&#x27;, &#x27;n&#x27;, &#x27;o&#x27;, &#x27;p&#x27;, &#x27;p&#x27;, &#x27;t&#x27;, &#x27;y&#x27;]
+[&#x27;y&#x27;, &#x27;t&#x27;, &#x27;p&#x27;, &#x27;p&#x27;, &#x27;o&#x27;, &#x27;n&#x27;, &#x27;h&#x27;]
+[&#x27;h&#x27;, &#x27;n&#x27;, &#x27;o&#x27;, &#x27;h&#x27;, &#x27;t&#x27;, &#x27;y&#x27;, &#x27;p&#x27;]
+[&#x27;h&#x27;, &#x27;n&#x27;, &#x27;o&#x27;, &#x27;h&#x27;, &#x27;t&#x27;, &#x27;y&#x27;, &#x27;p&#x27;]</pre></div></div><h2 id="n-2-tuple">2. tuple ( )</h2>
+<p>A <strong>tuple</strong> stores multiple items in a single variable. It is very similar to a list, but:</p>
+<ul>
+<li>it is <strong>immutable</strong>: it cannot be changed after it is made;</li>
+<li>it uses less memory than a list;</li>
+<li>purpose, mixed types, duplicates, indexing and slicing work as in a list.</li>
+<li>Empty tuple: <code>emptytuple = ()</code> or <code>tuple()</code></li>
+</ul>
+<p>To create a tuple with <strong>one</strong> item you must include a trailing comma:</p>
+<div class="cell" data-nb="s02-notes" data-idx="13"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[13]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">nt = (&quot;apple&quot;)        # just a string
+print(type(nt))
+ntt = (5)             # just an int
+print(type(ntt))
+is_a_tuple = (&quot;apple&quot;,)   # a tuple
+print(type(is_a_tuple))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">&lt;class &#x27;str&#x27;&gt;
+&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;tuple&#x27;&gt;</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="14"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[14]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tp = (&quot;apple&quot;, 1, 3.4)     # mixed types
+print(tp)
+tp1 = tuple(&quot;python&quot;)      # string to tuple
+print(tp1)
+tp1 = tuple([1, 2, 3, 4])  # list to tuple
+print(tp1)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">(&#x27;apple&#x27;, 1, 3.4)
+(&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;, &#x27;n&#x27;)
+(1, 2, 3, 4)</pre></div></div><p><strong>Accessing, nested tuples and slicing</strong></p>
+<div class="cell" data-nb="s02-notes" data-idx="15"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[15]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tp1 = tuple(&quot;python&quot;)
+print(tp1[0])
+print(tp1[-1])
+
+n = ((4, 5), (6, 7))
+print(n[0][0])
+
+print(tp1[1:3])
+print(tp1[::2])
+print(tp1[:3])</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">p
+n
+4
+(&#x27;y&#x27;, &#x27;t&#x27;)
+(&#x27;p&#x27;, &#x27;t&#x27;, &#x27;o&#x27;)
+(&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;)</pre></div></div><p><strong>count, joining and unpacking</strong></p>
+<div class="cell" data-nb="s02-notes" data-idx="16"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[16]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tp1 = tuple(&quot;pythonp&quot;)
+print(tp1.count(&quot;p&quot;))
+tp1 = tuple(&quot;123123536393&quot;)
+print(tp1.count(&quot;3&quot;))
+
+tp1 = tuple(&quot;python&quot;)
+tp2 = tuple(&quot;GVR&quot;)
+res = tp1 + tp2            # concatenating two tuples
+print(res)
+
+user = (&quot;GVR&quot;, 25, &quot;Engineer&quot;, &quot;python&quot;)
+name, age, job, tech = user   # unpacking
+print(name)
+print(age)
+print(tech)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">2
+5
+(&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;, &#x27;n&#x27;, &#x27;G&#x27;, &#x27;V&#x27;, &#x27;R&#x27;)
+GVR
+25
+python</pre></div></div><p>A tuple is immutable, so changing an item raises an error:</p>
+<div class="cell errdemo" data-nb="s02-notes" data-idx="17"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[17]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">user = (&quot;GVR&quot;, 25, &quot;Engineer&quot;, &quot;python&quot;)
+user[0] = &quot;a&quot;</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">TypeError: &#x27;tuple&#x27; object does not support item assignment</pre></div></div><p><strong>Difference between list and tuple</strong></p>
+<table>
+<thead>
+<tr>
+  <th></th>
+  <th>list</th>
+  <th>tuple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Brackets</td>
+  <td><code>[ ]</code></td>
+  <td><code>( )</code></td>
+</tr>
+<tr>
+  <td>Can be changed?</td>
+  <td>yes (mutable)</td>
+  <td>no (immutable)</td>
+</tr>
+<tr>
+  <td>Methods</td>
+  <td>many (append, insert, pop, sort, ...)</td>
+  <td>only <code>count</code> and <code>index</code></td>
+</tr>
+<tr>
+  <td>Memory</td>
+  <td>more</td>
+  <td>less</td>
+</tr>
+<tr>
+  <td>Use when</td>
+  <td>the values will change</td>
+  <td>the values must stay fixed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="n-3-dict-key-value">3. dict { key: value }</h2>
+<p>A <strong>dictionary</strong> stores data values in <code>key: value</code> pairs.</p>
+<ul>
+<li>Keys are unique; values need not be unique.</li>
+<li>There is no position: indexing and slicing cannot be used, because you reach a value through its key.</li>
+<li>Values are mutable; keys must be immutable (text, numbers, tuples).</li>
+</ul>
+<div class="cell" data-nb="s02-notes" data-idx="18"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[18]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">my_dict = {
+    &quot;key1&quot;: &quot;value1&quot;,
+    &quot;key2&quot;: &quot;value2&quot;
+}
+print(my_dict)
+
+dt = {}
+print(dt, type(dt))
+emptydt = dict()
+print(emptydt, type(emptydt))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">{&#x27;key1&#x27;: &#x27;value1&#x27;, &#x27;key2&#x27;: &#x27;value2&#x27;}
+{} &lt;class &#x27;dict&#x27;&gt;
+{} &lt;class &#x27;dict&#x27;&gt;</pre></div></div><p><strong>Adding items, keys, values, items and get</strong></p>
+<div class="cell" data-nb="s02-notes" data-idx="19"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[19]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">dt = {}
+dt[1] = [&quot;python&quot;]
+dt[0] = [&quot;c++&quot;]
+dt[2] = [&quot;java&quot;]
+dt[3] = [100]
+print(dt)
+print(dt.keys())      # all keys
+print(dt.values())    # all values
+print(dt.items())     # keys and values
+print(dt.get(&quot;k5&quot;))   # missing key: get() returns None</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">{1: [&#x27;python&#x27;], 0: [&#x27;c++&#x27;], 2: [&#x27;java&#x27;], 3: [100]}
+dict_keys([1, 0, 2, 3])
+dict_values([[&#x27;python&#x27;], [&#x27;c++&#x27;], [&#x27;java&#x27;], [100]])
+dict_items([(1, [&#x27;python&#x27;]), (0, [&#x27;c++&#x27;]), (2, [&#x27;java&#x27;]), (3, [100])])
+None</pre></div></div><div class="cell errdemo" data-nb="s02-notes" data-idx="20"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[20]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">dt = {1: [&quot;python&quot;], 0: [&quot;c++&quot;]}
+print(dt[&quot;k6&quot;])       # missing key with [ ]: KeyError</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">KeyError: &#x27;k6&#x27;</pre></div></div><p><strong>Looping over a dictionary</strong> (loops are explained in section 6):</p>
+<div class="cell" data-nb="s02-notes" data-idx="21"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[21]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">scores = {&quot;Alice&quot;: 90, &quot;Boby&quot;: 85, &quot;Charlie&quot;: 92}
+for name, score in scores.items():
+    print(f&quot;{name} scored {score}&quot;)
+
+dt = {&quot;k1&quot;: &#x27;1&#x27;, &quot;k2&quot;: [2, 3, 4], &quot;k3&quot;: {&quot;ik&quot;: 3}, &quot;k4&quot;: (1, 2)}
+for k, v in dt.items():
+    print(k, v)
+print(dt[&quot;k3&quot;][&quot;ik&quot;])     # a dictionary inside a dictionary</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Alice scored 90
+Boby scored 85
+Charlie scored 92
+k1 1
+k2 [2, 3, 4]
+k3 {&#x27;ik&#x27;: 3}
+k4 (1, 2)
+3</pre></div></div><p><strong>pop, popitem, del and clear</strong></p>
+<div class="cell" data-nb="s02-notes" data-idx="22"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[22]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">scores = {&quot;Alice&quot;: 90, &quot;Boby&quot;: 85, &quot;Charlie&quot;: 92}
+print(scores)
+v = scores.pop(&quot;Boby&quot;)    # removes the key and returns its value
+print(v)
+print(scores)
+
+dt = {1: [&#x27;python&#x27;], 0: [&#x27;c++&#x27;], 2: [&#x27;java&#x27;], 3: [100]}
+print(dt.popitem())       # removes and returns the last pair added
+print(dt)
+
+scores = {&quot;Alice&quot;: 90, &quot;Bob&quot;: 85, &quot;Charlie&quot;: 92}
+del scores[&quot;Alice&quot;]
+print(scores)
+print(scores.clear())     # clear() returns None
+print(scores)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">{&#x27;Alice&#x27;: 90, &#x27;Boby&#x27;: 85, &#x27;Charlie&#x27;: 92}
+85
+{&#x27;Alice&#x27;: 90, &#x27;Charlie&#x27;: 92}
+(3, [100])
+{1: [&#x27;python&#x27;], 0: [&#x27;c++&#x27;], 2: [&#x27;java&#x27;]}
+{&#x27;Bob&#x27;: 85, &#x27;Charlie&#x27;: 92}
+None
+{}</pre></div></div><blockquote class="box key"><p><strong>Careful:</strong> <code>pop(&quot;Boby&quot;)</code> works only once. Popping the same key again raises <code>KeyError</code>, because &quot;Boby&quot; has already been removed. <code>del scores</code> (without a key) deletes the whole dictionary variable.</p>
+</blockquote>
+<div class="cell errdemo" data-nb="s02-notes" data-idx="23"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[23]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">scores = {&quot;Alice&quot;: 90, &quot;Boby&quot;: 85, &quot;Charlie&quot;: 92}
+scores.pop(&quot;Boby&quot;)
+print(scores.pop(&quot;Boby&quot;))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">KeyError: &#x27;Boby&#x27;</pre></div></div><h2 id="n-4-set">4. set { }</h2>
+<p>A <strong>set</strong> is an unordered collection of unique elements. It removes duplicate values automatically and is very fast at checking membership.</p>
+<ul>
+<li><strong>Unordered:</strong> elements have no fixed position, so indexing and slicing are not allowed.</li>
+<li>Duplicates are removed when the set is made or when items are added.</li>
+<li>An empty set must be made with <code>set()</code>. Empty curly braces <code>{}</code> make an empty <strong>dictionary</strong>.</li>
+</ul>
+<blockquote>
+<p>The order in which a set prints can be different on your computer. That is normal: a set has no order.</p>
+</blockquote>
+<div class="cell" data-nb="s02-notes" data-idx="24"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[24]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">emptyset = set()
+print(type(emptyset), type({}))
+
+s1 = {10, 20, 3, 10, 10, &quot;a&quot;, &quot;BB&quot;}
+print(s1, type(s1))
+print(len(s1))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">&lt;class &#x27;set&#x27;&gt; &lt;class &#x27;dict&#x27;&gt;
+{3, &#x27;a&#x27;, 20, &#x27;BB&#x27;, 10} &lt;class &#x27;set&#x27;&gt;
+5</pre></div></div><div class="cell errdemo" data-nb="s02-notes" data-idx="25"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[25]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">s1 = {10, 20, 3, 10, 10, &quot;a&quot;, &quot;BB&quot;}
+s1[0] = &quot;hi&quot;</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">TypeError: &#x27;set&#x27; object does not support item assignment</pre></div></div><p><strong>add, update, remove, discard, pop, clear</strong></p>
+<div class="cell" data-nb="s02-notes" data-idx="26"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[26]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">chars = set(&quot;python&quot;)
+print(chars)
+chars.add(&quot;GVR&quot;)
+print(chars)
+
+lang = {&quot;python&quot;}
+lang.update([&quot;java&quot;], [&quot;ruby&quot;])      # several lists in one update()
+print(lang)
+
+car = {&quot;indica&quot;}
+car.update([&quot;sumo&quot;, &quot;safari&quot;], {&quot;punch&quot;, &quot;curvv&quot;})
+print(car)
+
+lang = {&quot;python&quot;}
+lang.update(&quot;java&quot;)                  # a string is split into letters!
+print(lang)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">{&#x27;t&#x27;, &#x27;p&#x27;, &#x27;o&#x27;, &#x27;y&#x27;, &#x27;n&#x27;, &#x27;h&#x27;}
+{&#x27;t&#x27;, &#x27;p&#x27;, &#x27;o&#x27;, &#x27;y&#x27;, &#x27;n&#x27;, &#x27;GVR&#x27;, &#x27;h&#x27;}
+{&#x27;java&#x27;, &#x27;python&#x27;, &#x27;ruby&#x27;}
+{&#x27;sumo&#x27;, &#x27;safari&#x27;, &#x27;curvv&#x27;, &#x27;punch&#x27;, &#x27;indica&#x27;}
+{&#x27;a&#x27;, &#x27;j&#x27;, &#x27;v&#x27;, &#x27;python&#x27;}</pre></div></div><p>To add the whole word &quot;java&quot;, use <code>lang.add(&quot;java&quot;)</code> or <code>lang.update([&quot;java&quot;])</code>.</p>
+<div class="cell" data-nb="s02-notes" data-idx="27"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[27]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">car = {&quot;indica&quot;, &quot;sumo&quot;, &quot;safari&quot;, &quot;punch&quot;, &quot;curvv&quot;}
+car.remove(&quot;sumo&quot;)
+print(car)
+car.discard(&quot;indica&quot;)    # if the item is not there, discard does nothing (no error)
+car.discard(&quot;nano&quot;)
+print(car)
+car.pop()                # removes some item (sets have no order)
+print(len(car))
+car.clear()
+print(car)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">{&#x27;safari&#x27;, &#x27;curvv&#x27;, &#x27;punch&#x27;, &#x27;indica&#x27;}
+{&#x27;safari&#x27;, &#x27;curvv&#x27;, &#x27;punch&#x27;}
+2
+set()</pre></div></div><p><strong>Union, intersection, difference, symmetric difference</strong></p>
+<div class="cell" data-nb="s02-notes" data-idx="28"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[28]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">car = {&quot;indica&quot;, &quot;sumo&quot;, &quot;safari&quot;, &quot;punch&quot;, &quot;curvv&quot;}
+suvs = {&quot;harrier&quot;, &quot;safari&quot;}
+
+print(sorted(car | suvs))               # union: all unique elements
+print(car.intersection(suvs))           # intersection (&amp;): in both
+print(sorted(car.difference(suvs)))     # difference (-): in car but not in suvs
+print(sorted(car ^ suvs))               # symmetric difference: everything except the common part</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;curvv&#x27;, &#x27;harrier&#x27;, &#x27;indica&#x27;, &#x27;punch&#x27;, &#x27;safari&#x27;, &#x27;sumo&#x27;]
+{&#x27;safari&#x27;}
+[&#x27;curvv&#x27;, &#x27;indica&#x27;, &#x27;punch&#x27;, &#x27;sumo&#x27;]
+[&#x27;curvv&#x27;, &#x27;harrier&#x27;, &#x27;indica&#x27;, &#x27;punch&#x27;, &#x27;sumo&#x27;]</pre></div></div><p>(<code>sorted()</code> gives the result as an alphabetical list so that it prints the same on every computer.)</p>
+<h2 id="n-5-conditional-statements-if-if-else-if-elif-else">5. Conditional statements: if, if-else, if-elif-else</h2>
+<p>Control statements decide the flow of a program. There are two kinds:</p>
+<ol>
+<li><strong>Conditional statements</strong> (<code>if</code>, <code>if-else</code>, <code>if-elif-else</code>): run a block of code only when a condition is True.</li>
+<li><strong>Looping statements</strong> (<code>for</code>, <code>while</code>): repeat a block of code (section 6).</li>
+</ol>
+<p><strong>Key rules for <code>if</code></strong></p>
+<ol>
+<li>The <code>if</code> keyword starts the statement.</li>
+<li>The <strong>condition</strong> is an expression that gives <code>True</code> or <code>False</code>.</li>
+<li>A <strong>colon</strong> <code>:</code> must follow the condition.</li>
+<li>The code inside the block must be <strong>indented</strong> (usually 4 spaces).</li>
+</ol>
+<h3 id="n-5-1-simple-if">5.1 Simple if</h3>
+<div class="cell" data-nb="s02-notes" data-idx="29"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[29]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">log_in = True
+if log_in:
+    print(&quot;welcome to the world of python&quot;)
+
+age = 20            # in Colab: age = int(input(&quot;enter your age: &quot;))
+if age &gt;= 18:
+    print(&quot;you are eligible to vote&quot;)
+
+marks = 55          # in Colab: marks = int(input(&quot;enter your marks: &quot;))
+if marks &gt;= 40:
+    print(&quot;PASS&quot;)
+
+a = 10
+b = 5
+if a &gt; b: print(&quot;A IS GREATER&quot;)      # a one-line if</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">welcome to the world of python
+you are eligible to vote
+PASS
+A IS GREATER</pre></div></div><blockquote class="box key"><p><strong>Careful with text answers.</strong> Any non-empty text counts as True, even &quot;n&quot;. So <code>if sports:</code> reserves a seat for everyone who types anything. Compare the answer instead:</p>
+</blockquote>
+<div class="cell" data-nb="s02-notes" data-idx="30"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[30]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">sports = &quot;n&quot;        # in Colab: sports = input(&quot;Do you have sports quota y/n: &quot;)
+if sports:
+    print(&quot;non-empty text is True, even &#x27;n&#x27;&quot;)
+if sports == &quot;y&quot;:
+    print(&quot;your seat is reserved under sports quota&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">non-empty text is True, even &#x27;n&#x27;</pre></div></div><h3 id="n-5-2-if-else">5.2 if-else</h3>
+<p><code>if ... else</code> chooses between two paths: one when the condition is True and another when it is False.</p>
+<div class="cell" data-nb="s02-notes" data-idx="31"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[31]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">age = 15
+if age &gt;= 18:
+    print(&quot;you are eligible to vote&quot;)
+else:
+    print(&quot;you are not eligible to vote&quot;)
+
+a = 10
+b = 55
+if a &gt; b:
+    print(&quot;A is Largest&quot;)
+else:
+    print(&quot;B is largest&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">you are not eligible to vote
+B is largest</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="32"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[32]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">num = 7             # in Colab: num = int(input(&quot;Enter a number: &quot;))
+if num % 2 == 0:
+    print(&quot;{} is Even&quot;.format(num))
+else:
+    print(&quot;{} is Odd&quot;.format(num))
+
+# one-line shortcut (ternary operator)
+result = &quot;Even&quot; if num % 2 == 0 else &quot;Odd&quot;
+print(result)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">7 is Odd
+Odd</pre></div></div><p><code>&quot;{} is Even&quot;.format(num)</code> puts the value of <code>num</code> in place of <code>{}</code>, like an f-string.</p>
+<h3 id="n-5-3-if-elif-else-ladder">5.3 if-elif-else ladder</h3>
+<p>Python checks the conditions from the top and runs only the <strong>first</strong> block whose condition is True. If none is True, the <code>else</code> block runs.</p>
+<div class="cell" data-nb="s02-notes" data-idx="33"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[33]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">score = 75          # in Colab: score = int(input(&quot;enter your marks: &quot;))
+if score &gt;= 90:
+    print(&quot;DISTINCTION&quot;)
+elif score &gt;= 80:
+    print(&quot;FIRST CLASS&quot;)
+elif score &gt;= 70:
+    print(&quot;SECOND CLASS&quot;)
+elif score &gt;= 50:
+    print(&quot;PASS&quot;)
+else:
+    print(&quot;FAIL&quot;)
+
+n = 0
+if n &gt; 0:
+    print(&quot;Positive&quot;)
+elif n &lt; 0:
+    print(&quot;Negative&quot;)
+else:
+    print(&quot;ORIGIN&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">SECOND CLASS
+ORIGIN</pre></div></div><p><strong>Largest of three numbers</strong>, first with nested if-else, then with logical operators:</p>
+<div class="cell" data-nb="s02-notes" data-idx="34"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[34]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">A, B, C = 4, 9, 7
+if A &gt;= B:
+    if A &gt;= C:
+        largest = A
+    else:
+        largest = C
+else:
+    if B &gt;= C:
+        largest = B
+    else:
+        largest = C
+print(&quot;The largest number is:&quot;, largest)
+
+a, b, c = 4, 9, 7
+if (a &gt; b) and (a &gt; c):
+    print(&quot;largest of ({},{},{}) is {}&quot;.format(a, b, c, a))
+elif (b &gt; a) and (b &gt; c):
+    print(&quot;largest of ({},{},{}) is {}&quot;.format(a, b, c, b))
+else:
+    print(&quot;largest of ({},{},{}) is {}&quot;.format(a, b, c, c))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">The largest number is: 9
+largest of (4,9,7) is 9</pre></div></div><p><strong>One-liners</strong></p>
+<div class="cell" data-nb="s02-notes" data-idx="35"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[35]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">score = 85
+result = (&quot;DISTINCTION&quot; if score &gt;= 90 else &quot;FIRST CLASS&quot; if score &gt;= 80
+          else &quot;SECOND CLASS&quot; if score &gt;= 70 else &quot;PASS&quot; if score &gt;= 50 else &quot;FAIL&quot;)
+print(result)
+
+print(max(4, 9, 7))     # in Colab: print(max(map(int, input(&quot;Enter 3 numbers: &quot;).split())))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">FIRST CLASS
+9</pre></div></div><div class="cell errdemo" data-nb="s02-notes" data-idx="36"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[36]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">if 5 &gt; 2:
+print(&quot;yes&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">IndentationError: expected an indented block after &#x27;if&#x27; statement on line 1</pre></div></div><h2 id="n-6-looping-statements-for-and-while">6. Looping statements: for and while</h2>
+<p>A loop runs a group of statements again and again, until a condition is met or the items run out.</p>
+<h3 id="n-6-1-for">6.1 for</h3>
+<p>Syntax: <code>for item in sequence:</code> followed by an indented block. <code>range(stop)</code>, <code>range(start, stop)</code> and <code>range(start, stop, step)</code> give numbers that stop <strong>before</strong> <code>stop</code>.</p>
+<div class="cell" data-nb="s02-notes" data-idx="37"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[37]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">for i in range(6):
+    print(i, end=&quot; &quot;)
+print()
+for i in range(1, 6):
+    print(i, end=&quot; &quot;)
+print()
+for i in range(0, 50, 5):
+    print(i, end=&quot;\t&quot;)
+print()</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">0 1 2 3 4 5 
+1 2 3 4 5 
+0	5	10	15	20	25	30	35	40	45</pre></div></div><p><code>end=&quot; &quot;</code> prints a space instead of a new line after each value; <code>end=&quot;\t&quot;</code> prints a tab.</p>
+<div class="cell" data-nb="s02-notes" data-idx="38"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[38]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">word = &quot;python&quot;
+for ch in word:
+    print(ch, end=&quot; &quot;)
+print()
+
+num = [10, 52, 89, 65, 45, 75, 12]
+for i in num:
+    print(i, end=&quot;\t&quot;)
+print()</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">p y t h o n 
+10	52	89	65	45	75	12</pre></div></div><p><strong>for-else</strong>: the <code>else</code> block runs once, after the loop finishes normally.</p>
+<div class="cell" data-nb="s02-notes" data-idx="39"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[39]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">for i in range(6):
+    print(i, end=&quot; &quot;)
+else:
+    print(&quot;\nloop completed&quot;)
+
+word = &quot;python&quot;
+for ch in word:
+    print(ch, end=&quot;&quot;)
+else:
+    print(&quot;\nloop completed&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">0 1 2 3 4 5 
+loop completed
+python
+loop completed</pre></div></div><p><strong>A condition inside a loop</strong> and a <strong>multiplication table</strong>:</p>
+<div class="cell" data-nb="s02-notes" data-idx="40"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[40]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">n = [10, 15, 20, 25, 30, 35]
+for i in n:
+    if i % 2 == 0:
+        print(&quot;EVEN {}&quot;.format(i))
+    else:
+        print(&quot;ODD {}&quot;.format(i))
+
+n = 7               # in Colab: n = int(input(&quot;Enter value of n: &quot;))
+for i in range(1, 11):
+    print(&quot;{} * {} = {}&quot;.format(n, i, n * i))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">EVEN 10
+ODD 15
+EVEN 20
+ODD 25
+EVEN 30
+ODD 35
+7 * 1 = 7
+7 * 2 = 14
+7 * 3 = 21
+7 * 4 = 28
+7 * 5 = 35
+7 * 6 = 42
+7 * 7 = 49
+7 * 8 = 56
+7 * 9 = 63
+7 * 10 = 70</pre></div></div><h3 id="n-6-2-while">6.2 while</h3>
+<p>Syntax: <code>while condition:</code> followed by an indented block that must also <strong>update</strong> the variable, or the loop never ends.</p>
+<div class="cell" data-nb="s02-notes" data-idx="41"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[41]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">count = 0
+while count &lt;= 5:
+    print(count, end=&quot; &quot;)
+    count += 1          # increase count by 1
+print()
+
+lst = [10.25, 3.142, &quot;PY&quot;, &quot;java&quot;, &quot;ATS&quot;]
+i = 0
+while i &lt; len(lst):
+    print(&quot;list item is {}&quot;.format(lst[i]))
+    i = i + 1</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">0 1 2 3 4 5 
+list item is 10.25
+list item is 3.142
+list item is PY
+list item is java
+list item is ATS</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="42"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[42]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">n = 10              # in Colab: n = int(input(&quot;Enter a limit: &quot;))
+total, i = 0, 1
+while i &lt;= n:
+    total += i
+    i += 1
+print(f&quot;The sum is: {total}&quot;)
+
+total, i = 0, 1     # sum of even numbers
+while i &lt;= n:
+    if i % 2 == 0:
+        total += i
+    i += 1
+print(f&quot;The sum of even numbers is: {total}&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">The sum is: 55
+The sum of even numbers is: 30</pre></div></div><p>(The docx used <code>sum</code> as the variable name. That works, but it hides Python's own <code>sum()</code> function, so <code>total</code> is safer.)</p>
+<div class="cell" data-nb="s02-notes" data-idx="43"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[43]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">n = 5
+i = 1
+while i &lt;= 10:
+    print(&quot;{} * {} = {}&quot;.format(n, i, n * i))
+    i += 1
+
+tasks = [&quot;email boss&quot;, &quot;debug code&quot;, &quot;lunch&quot;]
+while tasks:                      # a non-empty list is True
+    current_task = tasks.pop()
+    print(f&quot;Doing: {current_task}&quot;)
+print(f&quot;Remaining tasks: {tasks}&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">5 * 1 = 5
+5 * 2 = 10
+5 * 3 = 15
+5 * 4 = 20
+5 * 5 = 25
+5 * 6 = 30
+5 * 7 = 35
+5 * 8 = 40
+5 * 9 = 45
+5 * 10 = 50
+Doing: lunch
+Doing: debug code
+Doing: email boss
+Remaining tasks: []</pre></div></div><h2 id="n-7-functions">7. Functions</h2>
+<p>A <strong>function</strong> is a reusable block of code that performs a specific task, accepts inputs called <strong>arguments</strong>, and can return one or more values.</p>
+<pre class="static plain-block"><code>def function_name(parameters):
+    # body of the function
+    return value        # optional</code></pre><p><code>def</code> is a keyword, followed by the function name, brackets and a colon. Types of functions: <strong>user-defined functions</strong> (with <code>def</code>) and <strong>anonymous (lambda) functions</strong>.</p>
+<p><strong>Why write your own functions?</strong> Reusability (write once, use many times), modularity (split a big program into small parts), easier debugging (fix the logic in one place) and abstraction (a simple name hides the details).</p>
+<div class="cell" data-nb="s02-notes" data-idx="44"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[44]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def hi():
+    print(&quot;Hi Hello&quot;)
+
+hi()
+
+def add(a, b):
+    print(&quot;Addition of two numbers {}&quot;.format(a + b))
+
+add(10, 20)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Hi Hello
+Addition of two numbers 30</pre></div></div><p><strong>print or return?</strong> A function that only prints gives back <code>None</code>. Use <code>return</code> when you want to keep the result.</p>
+<div class="cell" data-nb="s02-notes" data-idx="45"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[45]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def add_print(a, b):
+    print(a + b)
+
+def add_return(a, b):
+    return a + b
+
+x = add_print(2, 3)
+print(x)
+y = add_return(2, 3)
+print(y * 10)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">5
+None
+50</pre></div></div><h3 id="n-7-1-positional-arguments">7.1 Positional arguments</h3>
+<p>Values are matched to the parameters by their <strong>order</strong>. The number of values in the call must equal the number of parameters.</p>
+<div class="cell" data-nb="s02-notes" data-idx="46"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[46]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def person(name, age):
+    print(&quot;Name {} Age {}&quot;.format(name, age))
+
+person(&quot;GVR&quot;, 60)
+person(60, &quot;GVR&quot;)        # wrong order: wrong result, no error
+
+def make_smoothie(main_fruit, topping):
+    print(f&quot;Mixing a smoothie with {main_fruit} and {topping} on top!&quot;)
+
+make_smoothie(&quot;Mango&quot;, &quot;Chia Seeds&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Name GVR Age 60
+Name 60 Age GVR
+Mixing a smoothie with Mango and Chia Seeds on top!</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="47"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[47]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def empinfo(eid, ename, doj, sal, city):
+    print(&quot;{}\t{}\t{}\t{}\t{}&quot;.format(eid, ename, doj, sal, city))
+
+print(&quot;+&quot; * 35)
+empinfo(1, &quot;GVR&quot;, &quot;20-2-2006&quot;, 10000, &quot;Blore&quot;)
+empinfo(2, &quot;CB&quot;, &quot;21-3-2007&quot;, 10000, &quot;Hyd&quot;)
+print(&quot;+&quot; * 35)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">+++++++++++++++++++++++++++++++++++
+1	GVR	20-2-2006	10000	Blore
+2	CB	21-3-2007	10000	Hyd
++++++++++++++++++++++++++++++++++++</pre></div></div><div class="cell errdemo" data-nb="s02-notes" data-idx="48"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[48]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def person(name, age):
+    print(&quot;Name {} Age {}&quot;.format(name, age))
+
+person(&quot;GVR&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">TypeError: person() missing 1 required positional argument: &#x27;age&#x27;</pre></div></div><h3 id="n-7-2-default-arguments">7.2 Default arguments</h3>
+<p>A default value is used when the call does not give that argument.</p>
+<div class="cell" data-nb="s02-notes" data-idx="49"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[49]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def pre_fruit(name, style=&quot;sliced&quot;):
+    print(f&quot;your {name} is served {style}&quot;)
+
+pre_fruit(&quot;apple&quot;)
+pre_fruit(&quot;Orange&quot;, &quot;as juice&quot;)      # overriding the default
+
+def empinfo(eid, ename, doj, sal, city=&quot;Mumbai&quot;):
+    print(&quot;{}\t{}\t{}\t{}\t{}&quot;.format(eid, ename, doj, sal, city))
+
+empinfo(1, &quot;GVRossum&quot;, &quot;20-2-2006&quot;, 10000, &quot;Blore&quot;)
+empinfo(3, &quot;Danny&quot;, &quot;19-03-2007&quot;, 25000)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">your apple is served sliced
+your Orange is served as juice
+1	GVRossum	20-2-2006	10000	Blore
+3	Danny	19-03-2007	25000	Mumbai</pre></div></div><h3 id="n-7-3-variable-length-arguments-args">7.3 Variable-length arguments: *args</h3>
+<p><code>*</code> collects any number of arguments into a <strong>tuple</strong>. Think of a shopping bag that expands to fit 2 fruits or 20.</p>
+<div class="cell" data-nb="s02-notes" data-idx="50"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[50]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def fruit_salad(*fruits):
+    print(f&quot;Adding to the bowl: {fruits}&quot;)
+    for fr in fruits:
+        print(f&quot;Chopping: {fr}...&quot;)
+
+fruit_salad(&quot;Apple&quot;, &quot;Banana&quot;, &quot;Orange&quot;)
+
+def sumnum(*a):
+    s = 0
+    for i in a:
+        s += i
+    print(&quot;Total is {}&quot;.format(s))
+
+sumnum(1, 2, 3, 4, 5)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Adding to the bowl: (&#x27;Apple&#x27;, &#x27;Banana&#x27;, &#x27;Orange&#x27;)
+Chopping: Apple...
+Chopping: Banana...
+Chopping: Orange...
+Total is 15</pre></div></div><h3 id="n-7-4-anonymous-lambda-functions">7.4 Anonymous (lambda) functions</h3>
+<p>A <strong>lambda</strong> is a small, one-line function without a name: <code>lambda arguments: expression</code>.</p>
+<div class="cell" data-nb="s02-notes" data-idx="51"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[51]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">square = lambda x: x ** 2
+print(&quot;SQUARE is&quot;, square(2))
+
+add = lambda a, b: a + b
+print(add(10, 2))
+
+result = (lambda x, y: x + y)(20, 30)
+print(result)
+
+def double_price(price):      # regular function
+    return price * 2
+print(double_price(5))
+
+double = lambda price: price * 2   # the same as a lambda
+print(double(5))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">SQUARE is 4
+12
+50
+10
+10</pre></div></div><p>Lambdas are most often used inside other functions such as <code>sort()</code>, <code>filter()</code> and <code>map()</code>. <code>filter(test, items)</code> keeps the items for which the test is True.</p>
+<div class="cell" data-nb="s02-notes" data-idx="52"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[52]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">fruits = [&quot;Apple&quot;, &quot;Banana&quot;, &quot;Kiwi&quot;, &quot;Pear&quot;]
+fruits.sort(key=lambda x: len(x))      # sort by the length of each name
+print(fruits)
+
+marks = [35, 72, 48, 90, 20]
+passed = list(filter(lambda m: m &gt;= 40, marks))
+print(passed)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[&#x27;Kiwi&#x27;, &#x27;Pear&#x27;, &#x27;Apple&#x27;, &#x27;Banana&#x27;]
+[72, 48, 90]</pre></div></div><h2 id="n-8-numpy">8. NumPy</h2>
+<ul>
+<li><strong>NumPy</strong> (Numerical Python) is the foundational open-source library for scientific and numerical computing in Python, created by Travis Oliphant in 2005 and written in C and Python.</li>
+<li>It provides large, multi-dimensional arrays and matrices. The array object is called <strong>ndarray</strong>; it is mutable.</li>
+<li>A third-party module: install it with <code>pip install numpy</code> (Colab already has it).</li>
+</ul>
+<p><strong>Why NumPy instead of lists?</strong></p>
+<ul>
+<li><strong>Faster:</strong> the core is optimised C code, so array operations run many times faster than loops over lists.</li>
+<li><strong>Less memory:</strong> an array stores items of one data type side by side in memory.</li>
+<li><strong>Vectorised operations:</strong> maths on a whole array at once, without writing a loop.</li>
+<li><strong>Broadcasting:</strong> arithmetic between arrays of different shapes is handled automatically.</li>
+</ul>
+<div class="cell colab"><div class="cell-bar"><span class="badge colab-b">Google Colab only</span></div><pre class="static"><code><span class="n">pip</span> <span class="n">install</span> <span class="n">numpy</span>        <span class="c1"># in a terminal; in Colab: !pip install numpy (already installed)</span>
+</code></pre></div><div class="cell" data-nb="s02-notes" data-idx="53"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[53]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">import numpy as np        # np is the usual short name (alias)
+print(np.__version__)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">2.3.5</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="54"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[54]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">prices = [10, 20, 30]
+print(prices * 2)                 # a list is repeated
+arr = np.array(prices)
+print(arr * 2)                    # an array is multiplied element by element</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[10, 20, 30, 10, 20, 30]
+[20 40 60]</pre></div></div><h3 id="n-8-1-creating-arrays">8.1 Creating arrays</h3>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th>What it makes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>np.array(obj)</code></td>
+  <td>an array from a list or tuple</td>
+</tr>
+<tr>
+  <td><code>np.arange(start, stop, step)</code></td>
+  <td>evenly spaced numbers, stopping before <code>stop</code></td>
+</tr>
+<tr>
+  <td><code>np.zeros(shape)</code></td>
+  <td>an array of zeros</td>
+</tr>
+<tr>
+  <td><code>np.ones(shape)</code></td>
+  <td>an array of ones</td>
+</tr>
+<tr>
+  <td><code>np.full(shape, value)</code></td>
+  <td>an array filled with one value</td>
+</tr>
+<tr>
+  <td><code>np.identity(n)</code></td>
+  <td>an n × n identity matrix</td>
+</tr>
+</tbody>
+</table>
+<p><strong>array()</strong>: 0-D, 1-D, 2-D and 3-D</p>
+<div class="cell" data-nb="s02-notes" data-idx="55"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[55]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">arr = np.array(42)                       # 0-D array: a scalar
+print(&quot;Array:&quot;, arr)
+print(&quot;Type&quot;, type(arr))
+print(&quot;Number of dimensions (ndim):&quot;, arr.ndim)
+print(&quot;Shape:&quot;, arr.shape)
+
+lst = [10, 20, 30, 40, 50, 60]
+arr1 = np.array(lst)                     # list to 1-D array
+print(arr1)
+print(&quot;ndim:&quot;, arr1.ndim, &quot;shape:&quot;, arr1.shape)
+
+arr2 = np.array([[1, 2], [3, 4]])        # 2-D array
+print(arr2)
+print(&quot;ndim:&quot;, arr2.ndim, &quot;shape:&quot;, arr2.shape)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Array: 42
+Type &lt;class &#x27;numpy.ndarray&#x27;&gt;
+Number of dimensions (ndim): 0
+Shape: ()
+[10 20 30 40 50 60]
+ndim: 1 shape: (6,)
+[[1 2]
+ [3 4]]
+ndim: 2 shape: (2, 2)</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="56"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[56]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">arr = np.array([
+    [[1, 2, 3], [4, 5, 6]],
+    [[7, 8, 9], [10, 11, 12]]
+])                                        # 3-D: 2 blocks, 2 rows, 3 columns
+print(&quot;3D Array:\n&quot;, arr)
+print(&quot;ndim:&quot;, arr.ndim)
+print(&quot;Shape:&quot;, arr.shape)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">3D Array:
+ [[[ 1  2  3]
+  [ 4  5  6]]
+
+ [[ 7  8  9]
+  [10 11 12]]]
+ndim: 3
+Shape: (2, 2, 3)</pre></div></div><p><strong>reshape</strong>: the new shape must hold exactly the same number of items.</p>
+<div class="cell" data-nb="s02-notes" data-idx="57"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[57]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">a = np.array([10, 20, 30, 40, 50, 60])
+b = a.reshape(2, 3)
+print(b)
+print(b.shape)
+
+d = arr.reshape(3, 2, 2)                 # the 12 numbers of the 3-D array
+print(d.shape)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[[10 20 30]
+ [40 50 60]]
+(2, 3)
+(3, 2, 2)</pre></div></div><p><strong>arange()</strong></p>
+<div class="cell" data-nb="s02-notes" data-idx="58"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[58]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(np.arange(4))
+print(np.arange(10, 23, 2))
+print(np.arange(10))
+arr_2d = np.arange(10, 70, 10).reshape(2, 3)
+print(arr_2d)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[0 1 2 3]
+[10 12 14 16 18 20 22]
+[0 1 2 3 4 5 6 7 8 9]
+[[10 20 30]
+ [40 50 60]]</pre></div></div><p><strong>zeros()</strong>: often used to reserve space before filling it with calculated values.</p>
+<div class="cell" data-nb="s02-notes" data-idx="59"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[59]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">az = np.zeros(8)
+print(az)
+az = np.zeros(12, dtype=int)
+print(az)
+print(az.reshape(3, 4))
+print(az.reshape(2, 2, 3).shape)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[0. 0. 0. 0. 0. 0. 0. 0.]
+[0 0 0 0 0 0 0 0 0 0 0 0]
+[[0 0 0 0]
+ [0 0 0 0]
+ [0 0 0 0]]
+(2, 2, 3)</pre></div></div><div class="cell errdemo" data-nb="s02-notes" data-idx="60"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[60]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">az = np.zeros(12, dtype=int)
+az.reshape(2, 2, 2, 2)          # 16 places for 12 items</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">ValueError: cannot reshape array of size 12 into shape (2,2,2,2)</pre></div></div><p><strong>ones()</strong>, <strong>full()</strong> and <strong>identity()</strong></p>
+<div class="cell" data-nb="s02-notes" data-idx="61"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[61]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">print(np.ones(5))
+print(np.ones((2, 3)))
+print(np.ones((2, 3, 4)).shape)
+
+print(np.full(4, 7))
+print(np.full((2, 3), 3.14))
+print(np.full((2, 2), True))
+
+print(np.identity(2))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[1. 1. 1. 1. 1.]
+[[1. 1. 1.]
+ [1. 1. 1.]]
+(2, 3, 4)
+[7 7 7 7]
+[[3.14 3.14 3.14]
+ [3.14 3.14 3.14]]
+[[ True  True]
+ [ True  True]]
+[[1. 0.]
+ [0. 1.]]</pre></div></div><p>Uses: <code>ones()</code> for neutral masks and the bias column in regression; <code>full()</code> for default placeholders; <code>identity()</code> in linear algebra (multiplying by the identity matrix leaves a matrix unchanged).</p>
+<h3 id="n-8-2-indexing-and-slicing">8.2 Indexing and slicing</h3>
+<div class="cell" data-nb="s02-notes" data-idx="62"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[62]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">arr = np.array([1, 2, 3, 4, 5, 6])
+print(&quot;index value is&quot;, arr[0])
+
+arr = np.array([[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]])
+print(&quot;2nd element on 1st row:&quot;, arr[0, 1])
+
+a = np.array([10, 20, 30, 40, 50, 60, 70, 80])
+rs = a.reshape(2, 2, 2)
+print(rs)
+print(rs[0, 0, 0])
+print(rs[-1, 0, 0])
+print(rs[-2, 1, 1])</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">index value is 1
+2nd element on 1st row: 2
+[[[10 20]
+  [30 40]]
+
+ [[50 60]
+  [70 80]]]
+10
+50
+40</pre></div></div><div class="cell" data-nb="s02-notes" data-idx="63"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[63]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">a = np.array([10, 20, 30, 40, 50, 60, 70, 80])
+print(a[::-1])          # reversed
+
+a = np.array([[10, 20, 30], [40, 50, 60]])
+print(a)
+print(a[0:, :1])        # all rows, first column
+print(a[0:, 1:2])       # all rows, second column
+print(a[1:, :])         # second row, all columns</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[80 70 60 50 40 30 20 10]
+[[10 20 30]
+ [40 50 60]]
+[[10]
+ [40]]
+[[20]
+ [50]]
+[[40 50 60]]</pre></div></div><h2 id="n-9-reading-error-messages">9. Reading error messages</h2>
+<p>Read the <strong>last line</strong> first. Today's common errors:</p>
+<table>
+<thead>
+<tr>
+  <th>Error</th>
+  <th>Typical cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>ValueError</code></td>
+  <td><code>list.remove()</code> of a value that is not in the list; <code>reshape</code> to a shape of the wrong size</td>
+</tr>
+<tr>
+  <td><code>TypeError</code></td>
+  <td>changing a tuple or indexing a set; calling a function with too few arguments</td>
+</tr>
+<tr>
+  <td><code>KeyError</code></td>
+  <td>a dictionary key that does not exist (use <code>get()</code> instead)</td>
+</tr>
+<tr>
+  <td><code>IndexError</code></td>
+  <td>a position past the end of a list</td>
+</tr>
+<tr>
+  <td><code>IndentationError</code></td>
+  <td>the line under <code>if</code>, <code>for</code>, <code>while</code> or <code>def</code> is not indented</td>
+</tr>
+<tr>
+  <td><code>SyntaxError</code></td>
+  <td>the colon after <code>if</code>, <code>for</code>, <code>while</code> or <code>def</code> is missing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="n-appendix-a-quick-reference">Appendix A. Quick reference</h2>
+<p>| You want to | Write |
+|---|---|
+| make a list, tuple, dict, set | <code>[1, 2]</code>, <code>(1, 2)</code>, <code>{&quot;k&quot;: 1}</code>, <code>{1, 2}</code> / <code>set()</code> |
+| add to a list | <code>x.append(v)</code>, <code>x.insert(i, v)</code>, <code>x.extend([...])</code> |
+| remove from a list | <code>x.remove(v)</code>, <code>x.pop()</code>, <code>x.pop(i)</code>, <code>x.clear()</code> |
+| dictionary value | <code>d[&quot;key&quot;]</code>, <code>d.get(&quot;key&quot;)</code> |
+| set operations | <code>a | b</code>, <code>a &amp; b</code>, <code>a - b</code>, <code>a ^ b</code> |
+| decide | <code>if ...:</code> / <code>elif ...:</code> / <code>else:</code> |
+| repeat for each item | <code>for v in items:</code> |
+| repeat while true | <code>while condition:</code> |
+| numbers 0 to 9 | <code>range(10)</code> |
+| a function | <code>def name(a, b=1):</code> ... <code>return ...</code> |
+| one-line function | <code>lambda x: x * 2</code> |
+| a NumPy array | <code>np.array([...])</code>, <code>np.arange()</code>, <code>np.zeros()</code>, <code>np.ones()</code>, <code>np.full()</code> |
+| dimensions, shape | <code>arr.ndim</code>, <code>arr.shape</code>, <code>arr.reshape(r, c)</code> |</p>
+<h2 id="n-appendix-b-think-first-questions-with-answers">Appendix B. Think-first questions (with answers)</h2>
+<ol>
+<li><code>x = [10, 20, 30, 40, 50]</code> then <code>print(x[1:4])</code> → <code>[20, 30, 40]</code></li>
+<li><code>x = [1, 2]</code>, <code>x.append([3, 4])</code>, then <code>print(len(x))</code> → <code>3</code></li>
+<li><code>x = [1, 2]</code>, <code>x.extend([3, 4])</code>, then <code>print(len(x))</code> → <code>4</code></li>
+<li><code>print(type((&quot;a&quot;)))</code> → <code>&lt;class 'str'&gt;</code></li>
+<li><code>d = {&quot;a&quot;: 1}</code> then <code>print(d.get(&quot;b&quot;))</code> → <code>None</code></li>
+<li><code>print(len({1, 1, 2, 2, 3}))</code> → <code>3</code></li>
+<li><code>print(type({}))</code> → <code>&lt;class 'dict'&gt;</code></li>
+<li>With <code>score = 82</code>, which grade does the ladder in 5.3 print? → <code>FIRST CLASS</code></li>
+<li><code>print(list(range(2, 10, 3)))</code> → <code>[2, 5, 8]</code></li>
+<li>How many times does <code>while i &lt; 5:</code> run if <code>i</code> starts at 0 and <code>i += 1</code> is inside? → 5 times</li>
+<li><code>def f(a, b=2): return a * b</code> then <code>print(f(5))</code> → <code>10</code></li>
+<li><code>print((lambda x: x + 1)(9))</code> → <code>10</code></li>
+<li><code>print(np.arange(1, 10, 4))</code> → <code>[1 5 9]</code></li>
+<li><code>print(np.zeros((2, 3)).shape)</code> → <code>(2, 3)</code></li>
+<li><code>print(np.array([[1, 2], [3, 4]])[1, 0])</code> → <code>3</code></li>
+</ol>
+<h2 id="n-appendix-c-homework-before-day-3">Appendix C. Homework before Day 3</h2>
+<ol>
+<li>Open the participant notebook in Colab, choose <strong>File → Save a copy in Drive</strong>, run every cell and complete the exercises.</li>
+<li>Write a function <code>grade(score)</code> that returns the grade of the if-elif-else ladder, and call it for five scores with a <code>for</code> loop.</li>
+<li>Make a NumPy array of seven daily temperatures and print its <code>ndim</code>, <code>shape</code>, the first and the last value.</li>
+<li>Take the Day 2 quiz on the course page.</li>
+</ol>
+<h2 id="n-sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li>Day 2 class notes: list, tuple, dict, set, conditions, looping, functions and NumPy (SKUAST-Kashmir × Avyagraha Winter School, 2026).</li>
+<li>The Python Tutorial (official documentation), <a target="_blank" rel="noopener" href="https://docs.python.org/3/tutorial/">https://docs.python.org/3/tutorial/</a>.</li>
+<li>NumPy documentation: absolute basics for beginners, <a target="_blank" rel="noopener" href="https://numpy.org/doc/stable/user/absolute_beginners.html">https://numpy.org/doc/stable/user/absolute_beginners.html</a>.</li>
+<li>Harris, C. R. et al. (2020). Array programming with NumPy. <em>Nature</em> 585: 357–362.</li>
+</ul>
+</section>
+
+<section class="part nb" id="nbs02-1">
+<div class="part-head"><span class="tag">Notebook 1 of 1 · Lists · tuples, dictionaries, sets · conditions · loops · functions and lambda · NumPy</span><h1>Data structures, conditions, loops, functions and NumPy</h1></div>
+<div class="nb-intro"><p>The practical of Day 2, in six parts. Run every cell, read the explanation, and do the eight exercises (fill in each <code>____</code>).</p>
+</div>
+<div class="nb-actions">
+  <a class="btn colab" href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S02_NB1_Python_Fundamentals_II_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
+  <a class="btn ghost" href="notebooks/S02_NB1_Python_Fundamentals_II_Colab_STUDENT.ipynb" download>Download .ipynb</a>
+  <span class="grow"></span>
+  <button class="btn run-all" data-nb="s02-1" type="button">▶ Run all cells here</button>
+  <button class="btn ghost restart" data-nb="s02-1" type="button">Restart</button>
+</div><h2 id="nbs02-1-part-1-lists">Part 1 · Lists</h2>
+
+
+<div class="cell" data-nb="s02-1" data-idx="1"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[1]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">lst1 = [10, 20, 30, 40, 50, 20]
+print(lst1[2], lst1[-1])     # position 2 and the last item
+print(lst1[2:5])             # positions 2, 3, 4
+print(lst1[::2])             # every second item
+
+flower = [&quot;Rose&quot;, &quot;jasmine&quot;, &quot;lily&quot;]
+flower.append(&quot;Goldmary&quot;)    # one item at the end
+flower.insert(0, &quot;Tulip&quot;)    # at position 0
+flower.extend([&quot;Lotus&quot;, &quot;Daisy&quot;])
+print(flower, len(flower))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">30 20
+[30, 40, 50]
+[10, 30, 50]
+[&#x27;Tulip&#x27;, &#x27;Rose&#x27;, &#x27;jasmine&#x27;, &#x27;lily&#x27;, &#x27;Goldmary&#x27;, &#x27;Lotus&#x27;, &#x27;Daisy&#x27;] 7</pre></div></div>
+<div class="cell" data-nb="s02-1" data-idx="2"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[2]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">lst = [&quot;p&quot;, &quot;y&quot;, &quot;t&quot;, &quot;h&quot;, &quot;o&quot;, &quot;n&quot;, &quot;p&quot;]
+print(lst.count(&quot;p&quot;), lst.index(&quot;p&quot;, 1))
+x = lst.pop()        # removes and returns the last item
+print(x, lst)
+lst.remove(&quot;y&quot;)      # removes the first &quot;y&quot;
+lst.sort()
+print(lst)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">2 6
+p [&#x27;p&#x27;, &#x27;y&#x27;, &#x27;t&#x27;, &#x27;h&#x27;, &#x27;o&#x27;, &#x27;n&#x27;]
+[&#x27;h&#x27;, &#x27;n&#x27;, &#x27;o&#x27;, &#x27;p&#x27;, &#x27;t&#x27;]</pre></div></div>
+<div class="box exercise-task"><div class="box-title">Exercise 1 · A week of minimum temperatures</div><p><code>tmin_week</code> holds the minimum temperature (°C) of Srinagar for 21–27 December 2024. Add the value of 28 December (<code>-3.9</code>) at the end, then print the number of nights, the coldest and the warmest night, and the list sorted from coldest to warmest.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="3"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[3]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+tmin_week.____(-3.9)
+print(&quot;Nights:&quot;, len(____))
+print(&quot;Coldest:&quot;, min(tmin_week), &quot;Warmest:&quot;, ____(tmin_week))
+tmin_week.____()
+print(tmin_week)</textarea></div>
+<h2 id="nbs02-1-part-2-tuples-dictionaries-and-sets">Part 2 · Tuples, dictionaries and sets</h2>
+
+
+<div class="cell" data-nb="s02-1" data-idx="4"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[4]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">station = (&quot;Srinagar&quot;, 34.08, 74.83)     # a tuple: fixed values
+name, lat, lon = station                 # unpacking
+print(name, lat, lon)
+print(type((&quot;apple&quot;)), type((&quot;apple&quot;,)))
+
+scores = {&quot;Alice&quot;: 90, &quot;Boby&quot;: 85, &quot;Charlie&quot;: 92}
+scores[&quot;Dana&quot;] = 78          # add a key
+print(scores[&quot;Alice&quot;], scores.get(&quot;Zara&quot;))
+print(scores.pop(&quot;Boby&quot;), scores)
+for k, v in scores.items():
+    print(k, &quot;scored&quot;, v)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">Srinagar 34.08 74.83
+&lt;class &#x27;str&#x27;&gt; &lt;class &#x27;tuple&#x27;&gt;
+90 None
+85 {&#x27;Alice&#x27;: 90, &#x27;Charlie&#x27;: 92, &#x27;Dana&#x27;: 78}
+Alice scored 90
+Charlie scored 92
+Dana scored 78</pre></div></div>
+<div class="cell" data-nb="s02-1" data-idx="5"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[5]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">varieties = [&quot;Ambri&quot;, &quot;Delicious&quot;, &quot;Ambri&quot;, &quot;Kullu Delicious&quot;, &quot;Delicious&quot;, &quot;Ambri&quot;]
+unique = set(varieties)          # duplicates removed
+print(len(unique))
+print(sorted(unique))            # sorted() for a fixed order
+
+car = {&quot;indica&quot;, &quot;sumo&quot;, &quot;safari&quot;, &quot;punch&quot;, &quot;curvv&quot;}
+suvs = {&quot;harrier&quot;, &quot;safari&quot;}
+print(car &amp; suvs)                # in both
+print(sorted(car - suvs))        # in car, not in suvs</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">3
+[&#x27;Ambri&#x27;, &#x27;Delicious&#x27;, &#x27;Kullu Delicious&#x27;]
+{&#x27;safari&#x27;}
+[&#x27;curvv&#x27;, &#x27;indica&#x27;, &#x27;punch&#x27;, &#x27;sumo&#x27;]</pre></div></div>
+<div class="box interp"><div class="box-title">Interpretation</div><p>A set prints in any order (it has no positions), so <code>sorted()</code> is used to show it the same way on every computer.</p>
+</div>
+<div class="box exercise-task"><div class="box-title">Exercise 2 · A station record</div><p>Make a dictionary <code>rec</code> for Srinagar with the keys <code>&quot;name&quot;</code> (&quot;Srinagar&quot;), <code>&quot;elevation_m&quot;</code> (1587) and <code>&quot;tmin&quot;</code> (-6.0). Add the key <code>&quot;tmax&quot;</code> with the value 7.6, then print the diurnal range <code>rec[&quot;tmax&quot;] - rec[&quot;tmin&quot;]</code>.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="6"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[6]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">rec = {&quot;name&quot;: &quot;Srinagar&quot;, &quot;elevation_m&quot;: ____, &quot;tmin&quot;: ____}
+rec[____] = 7.6
+print(rec)
+print(&quot;DTR:&quot;, rec[&quot;tmax&quot;] - ____)</textarea></div>
+<div class="box exercise-task"><div class="box-title">Exercise 3 · Distinct crops</div><p>Two surveys listed the crops grown by farmers. Use sets to print (a) every crop that appears in either survey, sorted, and (b) the crops that appear in both.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="7"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[7]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">survey1 = [&quot;paddy&quot;, &quot;maize&quot;, &quot;saffron&quot;, &quot;paddy&quot;, &quot;apple&quot;]
+survey2 = [&quot;apple&quot;, &quot;walnut&quot;, &quot;paddy&quot;, &quot;apple&quot;]
+s1 = set(survey1)
+s2 = ____(survey2)
+print(sorted(s1 ____ s2))
+print(sorted(s1 ____ s2))</textarea></div>
+<h2 id="nbs02-1-part-3-conditions">Part 3 · Conditions</h2>
+
+
+<div class="cell" data-nb="s02-1" data-idx="8"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[8]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">score = 75
+if score &gt;= 90:
+    print(&quot;DISTINCTION&quot;)
+elif score &gt;= 80:
+    print(&quot;FIRST CLASS&quot;)
+elif score &gt;= 70:
+    print(&quot;SECOND CLASS&quot;)
+elif score &gt;= 50:
+    print(&quot;PASS&quot;)
+else:
+    print(&quot;FAIL&quot;)
+
+num = 7
+print(&quot;Even&quot; if num % 2 == 0 else &quot;Odd&quot;)    # one-line if-else</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">SECOND CLASS
+Odd</pre></div></div>
+<div class="cell colab"><div class="cell-bar"><span class="badge colab-b">Google Colab only</span></div><pre class="static"><code><span class="c1"># ▶ Google Colab only: this cell is not run on the web page or in Jupyter</span>
+<span class="c1"># input() waits for you to type. Run it, type a number and press Enter.</span>
+<span class="n">age</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;enter your age: &quot;</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">age</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;you are eligible to vote&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;you are not eligible to vote&quot;</span><span class="p">)</span>
+</code></pre></div>
+<div class="box exercise-task"><div class="box-title">Exercise 4 · Frost advisory</div><p>Write an if-elif-else ladder for the minimum temperature <code>tmin</code>: below -5 °C print <code>Severe frost</code>, below 0 °C print <code>Frost</code>, below 4 °C print <code>Cold night</code>, otherwise <code>No frost risk</code>. Test it with -6.0, -1.7, 2.0 and 6.0.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="9"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[9]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin = -6.0
+if tmin &lt; -5:
+    print(&quot;Severe frost&quot;)
+____ tmin &lt; 0:
+    print(&quot;Frost&quot;)
+elif tmin &lt; ____:
+    print(&quot;Cold night&quot;)
+____:
+    print(&quot;No frost risk&quot;)</textarea></div>
+<h2 id="nbs02-1-part-4-loops">Part 4 · Loops</h2>
+
+
+<div class="cell" data-nb="s02-1" data-idx="10"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[10]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">for i in range(0, 50, 5):
+    print(i, end=&quot; &quot;)
+print()
+
+n = [10, 15, 20, 25]
+for i in n:
+    if i % 2 == 0:
+        print(&quot;EVEN&quot;, i)
+    else:
+        print(&quot;ODD&quot;, i)
+
+count = 0
+while count &lt;= 5:
+    print(count, end=&quot; &quot;)
+    count += 1
+print()</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">0 5 10 15 20 25 30 35 40 45 
+EVEN 10
+ODD 15
+EVEN 20
+ODD 25
+0 1 2 3 4 5</pre></div></div>
+<div class="box exercise-task"><div class="box-title">Exercise 5 · Frost nights in a week</div><p>Use a <code>for</code> loop over <code>tmin_week</code> to count the frost nights (below 0 °C) and the severe frost nights (below -5 °C). Print both counts.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="11"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[11]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+frost = 0
+severe = 0
+for t in ____:
+    if t &lt; 0:
+        frost += 1
+    if t &lt; ____:
+        severe ____ 1
+print(&quot;Frost nights:&quot;, frost, &quot;Severe:&quot;, severe)</textarea></div>
+<div class="box exercise-task"><div class="box-title">Exercise 6 · Sum with a while loop</div><p>Use a <code>while</code> loop to add the numbers 1 to 100 and print the total. (Check: it should be 5050.)</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="12"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[12]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">total, i = 0, 1
+while i &lt;= ____:
+    total += ____
+    i += 1
+print(&quot;Total:&quot;, total)</textarea></div>
+<h2 id="nbs02-1-part-5-functions-and-lambda">Part 5 · Functions and lambda</h2>
+
+
+<div class="cell" data-nb="s02-1" data-idx="13"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[13]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def pre_fruit(name, style=&quot;sliced&quot;):
+    print(f&quot;your {name} is served {style}&quot;)
+
+pre_fruit(&quot;apple&quot;)
+pre_fruit(&quot;Orange&quot;, &quot;as juice&quot;)
+
+def sumnum(*a):
+    s = 0
+    for i in a:
+        s += i
+    return s
+
+print(sumnum(1, 2, 3, 4, 5))
+
+square = lambda x: x ** 2
+marks = [35, 72, 48, 90, 20]
+print(square(4), list(filter(lambda m: m &gt;= 40, marks)))</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">your apple is served sliced
+your Orange is served as juice
+15
+16 [72, 48, 90]</pre></div></div>
+<div class="box exercise-task"><div class="box-title">Exercise 7 · A GDD function</div><p>Write a function <code>gdd(tmax, tmin, base=10)</code> that RETURNS the growing degree days <code>(tmax + tmin) / 2 - base</code>. Print <code>gdd(33.4, 18.6)</code> and <code>gdd(33.4, 18.6, base=8)</code>.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="14"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[14]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">def gdd(tmax, tmin, base=____):
+    return ____
+
+print(gdd(33.4, 18.6))
+print(gdd(33.4, 18.6, base=8))</textarea></div>
+<h2 id="nbs02-1-part-6-numpy">Part 6 · NumPy</h2>
+
+
+<div class="cell" data-nb="s02-1" data-idx="15"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[15]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">import numpy as np
+prices = [10, 20, 30]
+print(prices * 2)              # list: repeated
+print(np.array(prices) * 2)    # array: multiplied
+
+a = np.arange(10, 70, 10)
+b = a.reshape(2, 3)
+print(b)
+print(b.ndim, b.shape, b[1, 2])
+print(np.zeros(4), np.ones((2, 2)), np.full(3, 7), sep=&quot;\n&quot;)</textarea><div class="output saved-out"><div class="out-label">Output · saved from the executed notebook (press ▶ to run it yourself)</div><pre class="out-text">[10, 20, 30, 10, 20, 30]
+[20 40 60]
+[[10 20 30]
+ [40 50 60]]
+2 (2, 3) 60
+[0. 0. 0. 0.]
+[[1. 1.]
+ [1. 1.]]
+[7 7 7]</pre></div></div>
+<div class="box exercise-task"><div class="box-title">Exercise 8 · The week as an array</div><p>Turn <code>tmin_week</code> into a NumPy array <code>t</code>. Print its <code>ndim</code> and <code>shape</code>, the mean with <code>t.mean()</code>, and every value converted to Fahrenheit with ONE line (<code>t * 9 / 5 + 32</code>), without a loop.</p>
+</div>
+<div class="cell exercise" title="Your turn: fill in every ____" data-nb="s02-1" data-idx="16"><div class="cell-bar"><button class="run" type="button" title="Run (Shift+Enter)">▶ Run</button><span class="cell-no">[16]</span><span class="grow"></span><button class="reset-code" type="button" title="Undo your edits">Reset</button><button class="copy" type="button">Copy</button></div><textarea class="src" spellcheck="false">import numpy as np
+tmin_week = [-6.0, -1.7, -3.3, -5.5, -4.9, -5.3, -4.5]
+t = np.____(tmin_week)
+print(t.ndim, t.____)
+print(&quot;Mean:&quot;, round(t.mean(), 2))
+print(____)</textarea></div>
+<h2 id="nbs02-1-homework-before-day-3">Homework before Day 3</h2>
+<ol>
+<li>Finish all eight exercises and keep your copy in Google Drive.</li>
+<li>Write a function <code>grade(score)</code> that returns the grade of the if-elif-else ladder, and call it for five scores with a <code>for</code> loop.</li>
+<li>Take the Day 2 quiz on the course page.</li>
+</ol>
+
+</section>
+<section class="part" id="downloads"><div class="part-head"><span class="tag">Part C</span><h1>Downloads, data and references</h1></div>
+<h2>Course notes</h2><p><a class="btn" href="notes/S02_Python_Fundamentals_II_Notes.pdf" download>⬇ Notes (PDF)</a> <a class="btn" href="notes/S02_Python_Fundamentals_II_Notes.docx" download>⬇ Notes (Word)</a> </p><p>The same notes as Part A, ready to print or read offline.</p>
+<h2>Practical notebook</h2><table class="plain wide"><thead><tr><th>Notebook</th><th>Download</th><th>Colab</th></tr></thead><tbody><tr><td>Data structures, conditions, loops, functions and NumPy</td><td><a href="notebooks/S02_NB1_Python_Fundamentals_II_Colab_STUDENT.ipynb" download>.ipynb</a></td><td><a href="https://colab.research.google.com/github/AvinashGopa/skuast-winter-school/blob/main/notebooks/S02_NB1_Python_Fundamentals_II_Colab_STUDENT.ipynb" target="_blank" rel="noopener">Open in Colab</a></td></tr></tbody></table>
+<h2>Data</h2><p>No data file is needed today. The few weather values in the notebook are real daily minimum temperatures for the Srinagar grid cell (34.0 °N, 74.75 °E) of the ECMWF ERA5 reanalysis, 21–27 December 2024, via the Open-Meteo Historical Weather API (CC BY 4.0).</p>
+<h2>Sources and further reading</h2><ul class="refs"><li>The Python Tutorial (official documentation): <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">docs.python.org/3/tutorial</a>.</li><li>NumPy documentation: <a href="https://numpy.org/doc/stable/user/absolute_beginners.html" target="_blank" rel="noopener">NumPy: the absolute basics for beginners</a>.</li><li>Harris, C. R. et al. (2020). Array programming with NumPy. <i>Nature</i> 585: 357–362.</li><li>Avyagraha teaching material for Python in agriculture and life sciences (PyBio-10 and agromet capacity-building courses, 2026).</li></ul></section>
+</div><footer><div class="wrap foot">
+<a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha" class="foot-logo"></a>
+<div><strong>Dr. Avinash Gopa</strong> · Co-Course Director · Founder & CEO · <strong>Avyagraha Research and Analytics LLP</strong><br>
+AI/ML, data analytics and decision-support tools for agriculture and research: training, consulting, dashboards and AI assistants.<br>
+<a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a> · avinashstat@aviqlabs.com<br>
+<span class="small">Winter School on AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture · SKUAST-Kashmir &amp; Avyagraha · 21 Dec 2026 – 11 Jan 2027. Organised by the Division of Agrometeorology, Faculty of Horticulture, SKUAST-Kashmir, Shalimar, in collaboration with Avyagraha Research and Analytics LLP. Data: Srinagar daily weather 2015–2024: ECMWF ERA5 reanalysis via the Open-Meteo Historical Weather API, CC BY 4.0 (reanalysis, not observatory records; rainfall omitted). In-browser Python: Pyodide.</span></div>
+<img src="assets/skuast_logo.jpg" alt="SKUAST-Kashmir" class="foot-logo2">
+</div></footer></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="assets/runner.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const links=[...document.querySelectorAll("nav#side a[href^='#']")];
+ const targets=links.map(a=>[a,document.getElementById(a.getAttribute("href").slice(1))]).filter(p=>p[1]);
+ let ticking=false;
+ function update(){ticking=false;let cur=targets[0];for(const p of targets){if(p[1].getBoundingClientRect().top<=140)cur=p;}
+  links.forEach(l=>l.classList.remove("active"));if(cur){cur[0].classList.add("active");const r=cur[0].getBoundingClientRect();
+  if(r.top<60||r.bottom>window.innerHeight-20)cur[0].scrollIntoView({block:"nearest"});}}
+ window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});update();
+ const m=document.getElementById("menu");if(m)m.addEventListener("click",()=>document.getElementById("side").classList.toggle("open"));
+ links.forEach(a=>a.addEventListener("click",()=>document.getElementById("side").classList.remove("open")));
+ document.querySelectorAll("details.solution").forEach(d=>d.addEventListener("toggle",()=>d.querySelectorAll(".CodeMirror").forEach(c=>c.CodeMirror&&c.CodeMirror.refresh())));
+});
+</script>
+</body></html>

@@ -425,6 +425,372 @@ window.QUIZ = {
      "level": "code"
     }
    ]
+  },
+  "s02": {
+   "title": "Day 2 · Conditions, loops, functions and NumPy",
+   "page": "s02.html",
+   "questions": [
+    {
+     "q": "What is the output?<pre class='qz-code'>a = 10\nb = 55\nif a &gt; b:\n    print(&quot;A is Largest&quot;)\nelse:\n    print(&quot;B is largest&quot;)</pre>",
+     "options": [
+      "A is Largest",
+      "Nothing is printed",
+      "B is largest",
+      "A is Largest\nB is largest"
+     ],
+     "answer": 2,
+     "explain": "10 > 55 is False, so the else block runs.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>score = 75\nif score &gt;= 90:\n    print(&quot;DISTINCTION&quot;)\nelif score &gt;= 80:\n    print(&quot;FIRST CLASS&quot;)\nelif score &gt;= 70:\n    print(&quot;SECOND CLASS&quot;)\nelif score &gt;= 50:\n    print(&quot;PASS&quot;)\nelse:\n    print(&quot;FAIL&quot;)</pre>",
+     "options": [
+      "SECOND CLASS",
+      "SECOND CLASS\nPASS",
+      "FIRST CLASS",
+      "PASS"
+     ],
+     "answer": 0,
+     "explain": "Python checks each condition from the top and runs only the FIRST block that is True: 75 >= 70.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>n = 0\nif n &gt; 0:\n    print(&quot;Positive&quot;)\nelif n &lt; 0:\n    print(&quot;Negative&quot;)\nelse:\n    print(&quot;ORIGIN&quot;)</pre>",
+     "options": [
+      "Nothing is printed",
+      "ORIGIN",
+      "Negative",
+      "Positive"
+     ],
+     "answer": 1,
+     "explain": "0 > 0 and 0 < 0 are both False, so the else block runs.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>num = 7\nresult = &quot;Even&quot; if num % 2 == 0 else &quot;Odd&quot;\nprint(result)</pre>",
+     "options": [
+      "Odd",
+      "1",
+      "True",
+      "Even"
+     ],
+     "answer": 0,
+     "explain": "7 % 2 is 1, not 0, so the one-line if-else gives 'Odd'.",
+     "level": "code"
+    },
+    {
+     "q": "The user typed n (for No). What is the output?<pre class='qz-code'>sports = &quot;n&quot;\nif sports:\n    print(&quot;Seat reserved&quot;)</pre>",
+     "options": [
+      "Nothing is printed",
+      "Error",
+      "False",
+      "Seat reserved"
+     ],
+     "answer": 3,
+     "explain": "Any non-empty text counts as True, even \"n\". To test the answer, compare it: if sports == \"y\":",
+     "level": "code"
+    },
+    {
+     "q": "Which error does this code raise?<pre class='qz-code'>if 5 &gt; 2:\nprint(&quot;yes&quot;)</pre>",
+     "options": [
+      "No error, it prints yes",
+      "NameError",
+      "IndentationError",
+      "TypeError"
+     ],
+     "answer": 2,
+     "explain": "The code inside an if block must be indented (usually 4 spaces).",
+     "level": "code"
+    },
+    {
+     "q": "Largest of three numbers with nested if-else. What is the output?<pre class='qz-code'>A, B, C = 4, 9, 7\nif A &gt;= B:\n    if A &gt;= C:\n        largest = A\n    else:\n        largest = C\nelse:\n    if B &gt;= C:\n        largest = B\n    else:\n        largest = C\nprint(&quot;The largest number is:&quot;, largest)</pre>",
+     "options": [
+      "Nothing is printed",
+      "The largest number is: 9",
+      "The largest number is: 7",
+      "The largest number is: 4"
+     ],
+     "answer": 1,
+     "explain": "A >= B is False, so the outer else runs; there B >= C (9 >= 7) is True, so largest = B = 9.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>for i in range(1, 6):\n    print(i, end=&quot; &quot;)</pre>",
+     "options": [
+      "0 1 2 3 4 5",
+      "1 2 3 4 5",
+      "1 2 3 4 5 6",
+      "0 1 2 3 4"
+     ],
+     "answer": 1,
+     "explain": "range(1, 6) starts at 1 and stops BEFORE 6.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>for i in range(0, 20, 5):\n    print(i, end=&quot; &quot;)</pre>",
+     "options": [
+      "0 5 10 15",
+      "0 5 10 15 20",
+      "5 10 15 20",
+      "0 1 2 3 4"
+     ],
+     "answer": 0,
+     "explain": "range(start, stop, step): start at 0, jump by 5, stop BEFORE 20.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>word = &quot;python&quot;\nfor ch in word:\n    print(ch, end=&quot;-&quot;)</pre>",
+     "options": [
+      "p y t h o n",
+      "-p-y-t-h-o-n",
+      "python-",
+      "p-y-t-h-o-n-"
+     ],
+     "answer": 3,
+     "explain": "A for loop over text visits one character at a time; end=\"-\" prints - after each one instead of a new line.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>for i in range(3):\n    print(i, end=&quot; &quot;)\nelse:\n    print(&quot;done&quot;)</pre>",
+     "options": [
+      "0 1 2 done",
+      "0 1 2 3 done",
+      "0 1 2",
+      "done"
+     ],
+     "answer": 0,
+     "explain": "The else block of a for loop runs once, after the loop finishes normally.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>n = [10, 15, 20]\nfor i in n:\n    if i % 2 == 0:\n        print(&quot;EVEN&quot;, i)\n    else:\n        print(&quot;ODD&quot;, i)</pre>",
+     "options": [
+      "ODD 15",
+      "EVEN 10\nODD 15\nEVEN 20",
+      "EVEN 10\nODD 15\nEVEN 20\nODD 25",
+      "EVEN 10\nEVEN 20"
+     ],
+     "answer": 1,
+     "explain": "The loop takes each number in turn, and the if-else inside the loop tests it.",
+     "level": "code"
+    },
+    {
+     "q": "After this loop ends, what is the output?<pre class='qz-code'>count = 0\nwhile count &lt;= 5:\n    count += 1\nprint(count)</pre>",
+     "options": [
+      "0",
+      "6",
+      "The loop never ends",
+      "5"
+     ],
+     "answer": 1,
+     "explain": "The loop runs while count <= 5. It stops when count becomes 6, which is then printed.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>total, i = 0, 1\nwhile i &lt;= 10:\n    if i % 2 == 0:\n        total += i\n    i += 1\nprint(total)</pre>",
+     "options": [
+      "20",
+      "55",
+      "30",
+      "25"
+     ],
+     "answer": 2,
+     "explain": "The loop adds only the even numbers from 1 to 10: 2 + 4 + 6 + 8 + 10 = 30.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>tasks = [&quot;email&quot;, &quot;debug&quot;, &quot;lunch&quot;]\nwhile tasks:\n    print(tasks.pop(), end=&quot; &quot;)</pre>",
+     "options": [
+      "lunch",
+      "lunch debug email",
+      "email debug lunch",
+      "email"
+     ],
+     "answer": 1,
+     "explain": "pop() takes the LAST item each time, and the loop stops when the list is empty.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>def person(name, age):\n    print(&quot;Name {} Age {}&quot;.format(name, age))\n\nperson(60, &quot;GVR&quot;)</pre>",
+     "options": [
+      "Name 60 Age GVR",
+      "Name GVR Age 60",
+      "Name GVR Age GVR",
+      "TypeError"
+     ],
+     "answer": 0,
+     "explain": "Positional arguments are matched by ORDER: the first value goes to name, the second to age.",
+     "level": "code"
+    },
+    {
+     "q": "Which error does this code raise?<pre class='qz-code'>def person(name, age):\n    print(&quot;Name {} Age {}&quot;.format(name, age))\n\nperson(&quot;GVR&quot;)</pre>",
+     "options": [
+      "TypeError",
+      "No error",
+      "ValueError",
+      "NameError"
+     ],
+     "answer": 0,
+     "explain": "The function needs two positional arguments; the call gives only one.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>def pre_fruit(name, style=&quot;sliced&quot;):\n    print(f&quot;your {name} is served {style}&quot;)\n\npre_fruit(&quot;apple&quot;)\npre_fruit(&quot;Orange&quot;, &quot;as juice&quot;)</pre>",
+     "options": [
+      "TypeError",
+      "your apple is served sliced\nyour Orange is served as juice",
+      "your apple is served sliced\nyour Orange is served sliced",
+      "your apple is served\nyour Orange is served as juice"
+     ],
+     "answer": 1,
+     "explain": "The default 'sliced' is used when no style is given, and replaced when one is given.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>def add(a, b):\n    print(a + b)\n\nx = add(2, 3)\nprint(x)</pre>",
+     "options": [
+      "None",
+      "5\n5",
+      "5",
+      "5\nNone"
+     ],
+     "answer": 3,
+     "explain": "add() PRINTS 5 but has no return, so x gets None. Use return a + b to keep the result.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>def sumnum(*a):\n    s = 0\n    for i in a:\n        s += i\n    print(s)\n\nsumnum(1, 2, 3, 4, 5)</pre>",
+     "options": [
+      "15",
+      "TypeError",
+      "5",
+      "(1, 2, 3, 4, 5)"
+     ],
+     "answer": 0,
+     "explain": "*a collects all the arguments into one tuple, and the loop adds them up.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>square = lambda x: x ** 2\nadd = lambda a, b: a + b\nprint(square(3), add(10, 2))</pre>",
+     "options": [
+      "9 12",
+      "9 102",
+      "6 12",
+      "3 12"
+     ],
+     "answer": 0,
+     "explain": "A lambda is a one-line function without a name: square(3) = 3 ** 2 = 9 and add(10, 2) = 12.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>fruits = [&quot;Apple&quot;, &quot;Banana&quot;, &quot;Kiwi&quot;, &quot;Pear&quot;]\nfruits.sort(key=lambda x: len(x))\nprint(fruits)</pre>",
+     "options": [
+      "[&#x27;Kiwi&#x27;, &#x27;Pear&#x27;, &#x27;Apple&#x27;, &#x27;Banana&#x27;]",
+      "[&#x27;Pear&#x27;, &#x27;Kiwi&#x27;, &#x27;Banana&#x27;, &#x27;Apple&#x27;]",
+      "[&#x27;Banana&#x27;, &#x27;Apple&#x27;, &#x27;Pear&#x27;, &#x27;Kiwi&#x27;]",
+      "[&#x27;Apple&#x27;, &#x27;Banana&#x27;, &#x27;Kiwi&#x27;, &#x27;Pear&#x27;]"
+     ],
+     "answer": 0,
+     "explain": "key=lambda x: len(x) sorts by the LENGTH of each name: 4, 4, 5, 6 letters (ties keep their order).",
+     "level": "code"
+    },
+    {
+     "q": "Why is a NumPy array faster than a Python list for numbers?",
+     "options": [
+      "Its core is written in C and it stores items of one type side by side in memory",
+      "It runs only on Google computers",
+      "It removes duplicate values",
+      "It stores numbers as text"
+     ],
+     "answer": 0,
+     "explain": "NumPy (Travis Oliphant, 2005) keeps same-type values in one block of memory and runs the maths in optimised C code.",
+     "level": "concept"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import numpy as np\nprint(np.arange(10, 23, 2))</pre>",
+     "options": [
+      "[12 14 16 18 20 22]",
+      "[10 12 14 16 18 20 22 24]",
+      "[10 12 14 16 18 20]",
+      "[10 12 14 16 18 20 22]"
+     ],
+     "answer": 3,
+     "explain": "arange(start, stop, step) stops BEFORE 23, counting up in steps of 2.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import numpy as np\narr2 = np.array([[1, 2], [3, 4]])\nprint(arr2.ndim, arr2.shape)</pre>",
+     "options": [
+      "4 (2, 2)",
+      "1 (2, 2)",
+      "2 (4,)",
+      "2 (2, 2)"
+     ],
+     "answer": 3,
+     "explain": "Two levels of brackets give a 2-dimensional array with 2 rows and 2 columns.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import numpy as np\narr = np.array(42)\nprint(arr.ndim, arr.shape)</pre>",
+     "options": [
+      "0 (1,)",
+      "0 ()",
+      "1 ()",
+      "1 (1,)"
+     ],
+     "answer": 1,
+     "explain": "np.array(42) is a 0-D array (a scalar): no dimensions and an empty shape.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import numpy as np\na = np.array([10, 20, 30, 40, 50, 60])\nb = a.reshape(2, 3)\nprint(b[1, 2])</pre>",
+     "options": [
+      "IndexError",
+      "30",
+      "50",
+      "60"
+     ],
+     "answer": 3,
+     "explain": "reshape(2, 3) makes 2 rows of 3: [[10 20 30] [40 50 60]]. b[1, 2] is row 1, column 2.",
+     "level": "code"
+    },
+    {
+     "q": "Which error does this code raise?<pre class='qz-code'>import numpy as np\naz = np.zeros(12)\naz.reshape(2, 2, 2, 2)</pre>",
+     "options": [
+      "TypeError",
+      "IndexError",
+      "ValueError",
+      "No error"
+     ],
+     "answer": 2,
+     "explain": "12 zeros cannot fill a 2 x 2 x 2 x 2 shape (16 places); the new shape must hold exactly the same number of items.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import numpy as np\na = np.array([10, 20, 30, 40, 50, 60, 70, 80])\nprint(np.full(4, 7), a[::-1])</pre>",
+     "options": [
+      "[7. 7. 7. 7.] [10 80]",
+      "[7 7 7 7] [10 20 30 40 50 60 70 80]",
+      "[4 4 4 4 4 4 4] [80 70 60 50 40 30 20 10]",
+      "[7 7 7 7] [80 70 60 50 40 30 20 10]"
+     ],
+     "answer": 3,
+     "explain": "full(4, 7) fills 4 places with 7; [::-1] reads the array backwards.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import numpy as np\nprint(np.identity(2))</pre>",
+     "options": [
+      "[[0. 1.]\n [1. 0.]]",
+      "[[1. 1.]\n [1. 1.]]",
+      "[[1 2]\n [3 4]]",
+      "[[1. 0.]\n [0. 1.]]"
+     ],
+     "answer": 3,
+     "explain": "identity(2) gives a 2 x 2 matrix with 1 on the main diagonal and 0 elsewhere (as floats, hence the dots).",
+     "level": "code"
+    }
+   ]
   }
  }
 };
