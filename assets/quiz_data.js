@@ -1157,6 +1157,372 @@ window.QUIZ = {
      "level": "concept"
     }
    ]
+  },
+  "s04": {
+   "title": "Day 4 · pandas and Matplotlib",
+   "page": "s04.html",
+   "questions": [
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;crop&quot;: [&quot;rice&quot;, &quot;maize&quot;, &quot;wheat&quot;, &quot;rice&quot;],\n                   &quot;yield_t&quot;: [4.2, 5.1, 3.8, 4.6],\n                   &quot;area_ha&quot;: [2, 1, 3, 2]})\nprint(df.shape)</pre>",
+     "options": [
+      "(4, 3)",
+      "[4, 3]",
+      "(3, 4)",
+      "12"
+     ],
+     "answer": 0,
+     "explain": "shape is (rows, columns): 4 rows (one per record) and 3 columns. It is a tuple, written with round brackets.",
+     "level": "code"
+    },
+    {
+     "q": "Your data is in an Excel file, yield.xlsx. Which line reads it into a DataFrame?",
+     "options": [
+      "df.to_excel(&quot;yield.xlsx&quot;)",
+      "pd.open_excel(&quot;yield.xlsx&quot;)",
+      "pd.read_csv(&quot;yield.xlsx&quot;)",
+      "pd.read_excel(&quot;yield.xlsx&quot;)"
+     ],
+     "answer": 3,
+     "explain": "read_excel reads an Excel sheet. read_csv is for comma-separated text files, and to_excel goes the other way: it writes a file.",
+     "level": "concept"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;crop&quot;: [&quot;rice&quot;, &quot;maize&quot;, &quot;wheat&quot;, &quot;rice&quot;],\n                   &quot;yield_t&quot;: [4.2, 5.1, 3.8, 4.6],\n                   &quot;area_ha&quot;: [2, 1, 3, 2]})\nprint(len(df.columns), df.columns[1])</pre>",
+     "options": [
+      "4 yield_t",
+      "3 yield_t",
+      "3 crop",
+      "2 area_ha"
+     ],
+     "answer": 1,
+     "explain": "There are 3 columns. Column positions start at 0, so columns[1] is the second name, yield_t.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;crop&quot;: [&quot;rice&quot;, &quot;maize&quot;, &quot;wheat&quot;, &quot;rice&quot;],\n                   &quot;yield_t&quot;: [4.2, 5.1, 3.8, 4.6],\n                   &quot;area_ha&quot;: [2, 1, 3, 2]})\nprint(df.head(2)[&quot;crop&quot;].tolist())</pre>",
+     "options": [
+      "[&#x27;maize&#x27;, &#x27;wheat&#x27;]",
+      "[&#x27;rice&#x27;, &#x27;maize&#x27;, &#x27;wheat&#x27;]",
+      "[&#x27;rice&#x27;, &#x27;maize&#x27;]",
+      "[&#x27;wheat&#x27;, &#x27;rice&#x27;]"
+     ],
+     "answer": 2,
+     "explain": "head(2) keeps the first 2 rows. Without a number, head() shows 5.",
+     "level": "code"
+    },
+    {
+     "q": "In the table that describe() prints, which row holds the median?",
+     "options": [
+      "median",
+      "std",
+      "mean",
+      "50%"
+     ],
+     "answer": 3,
+     "explain": "The median is the 50th percentile: half the values are below it. describe() labels the quartiles 25%, 50% and 75%.",
+     "level": "concept"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;rain&quot;: [0.0, None, 12.5, None],\n                   &quot;tmax&quot;: [21, 23, None, 25]})\nprint(df.isna().sum().tolist())</pre>",
+     "options": [
+      "[2, 1]",
+      "[1, 2]",
+      "3",
+      "[2, 2]"
+     ],
+     "answer": 0,
+     "explain": "isna() marks every blank as True and sum() counts the Trues in each column: rain has 2 blanks, tmax has 1.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([4, None, 8])\nprint(s.mean())</pre>",
+     "options": [
+      "TypeError",
+      "4.0",
+      "6.0",
+      "nan"
+     ],
+     "answer": 2,
+     "explain": "pandas leaves blanks out of mean(): (4 + 8) / 2 = 6.0. Blanks do not make the answer blank, which is exactly why you count them first.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([10, None, 20])\nprint(s.fillna(s.mean()).tolist())</pre>",
+     "options": [
+      "[10.0, nan, 20.0]",
+      "[10.0, 30.0, 20.0]",
+      "[10.0, 15.0, 20.0]",
+      "[10.0, 0.0, 20.0]"
+     ],
+     "answer": 2,
+     "explain": "s.mean() is 15.0 (blanks left out), and fillna puts it in the blank. The column holds decimals because it had a blank.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([&quot;UPI&quot;, &quot;Card&quot;, &quot;UPI&quot;, &quot;Cash&quot;, &quot;UPI&quot;, &quot;Card&quot;])\nvc = s.value_counts()\nprint(vc.index[0], vc.iloc[0])</pre>",
+     "options": [
+      "Card 2",
+      "Cash 1",
+      "UPI 3",
+      "UPI 6"
+     ],
+     "answer": 2,
+     "explain": "value_counts() lists each category with its count, the most common first: UPI appears 3 times.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([&quot;Srinagar&quot;, &quot;Jammu&quot;, &quot;srinagar&quot;, &quot;Jammu&quot;])\nprint(s.nunique())</pre>",
+     "options": [
+      "3",
+      "4",
+      "2",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "nunique() counts the different values. \"Srinagar\" and \"srinagar\" differ by one capital letter, so pandas counts them as two cities. Spelling must be cleaned first.",
+     "level": "code"
+    },
+    {
+     "q": "The dates are written month/day/year. What is the output?<pre class='qz-code'>import pandas as pd\nd = pd.to_datetime(pd.Series([&quot;03/07/2024&quot;, &quot;12/25/2024&quot;]), format=&quot;%m/%d/%Y&quot;)\nprint(d.dt.month.tolist())</pre>",
+     "options": [
+      "[7, 25]",
+      "[3, 12]",
+      "[7, 12]",
+      "[3, 25]"
+     ],
+     "answer": 1,
+     "explain": "format=\"%m/%d/%Y\" says the month comes first, so 03/07/2024 is 7 March and 12/25/2024 is 25 December. dt.month gives 3 and 12.",
+     "level": "code"
+    },
+    {
+     "q": "How many rows are marked High?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;amt&quot;: [500, 12000, 9999, 10000]})\ndf[&quot;cls&quot;] = &quot;Normal&quot;\ndf.loc[df[&quot;amt&quot;] &gt;= 10000, &quot;cls&quot;] = &quot;High&quot;\nprint(df[&quot;cls&quot;].tolist().count(&quot;High&quot;))</pre>",
+     "options": [
+      "2",
+      "4",
+      "1",
+      "3"
+     ],
+     "answer": 0,
+     "explain": "loc[condition, column] changes only the rows where the condition is True: 12000 and 10000 are >= 10000. 9999 is not.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;crop&quot;: [&quot;rice&quot;, &quot;maize&quot;, &quot;wheat&quot;, &quot;rice&quot;],\n                   &quot;yield_t&quot;: [4.2, 5.1, 3.8, 4.6],\n                   &quot;area_ha&quot;: [2, 1, 3, 2]})\nprint(type(df[&quot;crop&quot;]).__name__, type(df[[&quot;crop&quot;]]).__name__)</pre>",
+     "options": [
+      "Series Series",
+      "list DataFrame",
+      "Series DataFrame",
+      "DataFrame DataFrame"
+     ],
+     "answer": 2,
+     "explain": "One name in single brackets gives one column, a Series. A list of names in double brackets gives a table, a DataFrame, even with one name in the list.",
+     "level": "code"
+    },
+    {
+     "q": "How many rows are kept?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;city&quot;: [&quot;Srinagar&quot;, &quot;Jammu&quot;, &quot;Srinagar&quot;, &quot;Leh&quot;],\n                   &quot;qty&quot;: [3, 1, 5, 2]})\nkept = df[(df[&quot;city&quot;] == &quot;Srinagar&quot;) &amp; (df[&quot;qty&quot;] &gt; 3)]\nprint(len(kept))</pre>",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "answer": 1,
+     "explain": "& means and: both must be True. Srinagar rows have qty 3 and 5; only 5 is more than 3.",
+     "level": "code"
+    },
+    {
+     "q": "How many rows are kept?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;city&quot;: [&quot;Srinagar&quot;, &quot;Jammu&quot;, &quot;Srinagar&quot;, &quot;Leh&quot;],\n                   &quot;qty&quot;: [3, 1, 5, 2]})\nkept = df[(df[&quot;city&quot;] == &quot;Leh&quot;) | (df[&quot;qty&quot;] &gt;= 3)]\nprint(len(kept))</pre>",
+     "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+     ],
+     "answer": 2,
+     "explain": "| means or: one of them is enough. Leh (qty 2) passes the first test; the two Srinagar rows (3 and 5) pass the second. Jammu (1) fails both.",
+     "level": "code"
+    },
+    {
+     "q": "The round brackets around each condition are missing. What happens?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;city&quot;: [&quot;Srinagar&quot;, &quot;Jammu&quot;, &quot;Srinagar&quot;, &quot;Leh&quot;],\n                   &quot;qty&quot;: [3, 1, 5, 2]})\nprint(len(df[df[&quot;city&quot;] == &quot;Leh&quot; &amp; df[&quot;qty&quot;] &gt; 1]))</pre>",
+     "options": [
+      "1",
+      "2",
+      "TypeError",
+      "KeyError"
+     ],
+     "answer": 2,
+     "explain": "& is done before == and >, so Python first tries \"Leh\" & df[\"qty\"], which is not allowed: TypeError. Put every condition in its own ( ).",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;city&quot;: [&quot;Srinagar&quot;, &quot;Jammu&quot;, &quot;Srinagar&quot;, &quot;Leh&quot;],\n                   &quot;qty&quot;: [3, 1, 5, 2]})\nprint(df[df[&quot;city&quot;].isin([&quot;Jammu&quot;, &quot;Leh&quot;])][&quot;qty&quot;].sum())</pre>",
+     "options": [
+      "8",
+      "1",
+      "3",
+      "2"
+     ],
+     "answer": 2,
+     "explain": "isin keeps rows whose city is one of the list: Jammu (1) and Leh (2). Their qty adds to 3.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;city&quot;: [&quot;Srinagar&quot;, &quot;Jammu&quot;, &quot;Srinagar&quot;, &quot;Leh&quot;],\n                   &quot;qty&quot;: [3, 1, 5, 2]})\nr = df[&quot;qty&quot;].idxmax()\nprint(r, df.loc[r, &quot;city&quot;])</pre>",
+     "options": [
+      "1 Jammu",
+      "3 Srinagar",
+      "2 Srinagar",
+      "5 Srinagar"
+     ],
+     "answer": 2,
+     "explain": "idxmax() gives the row label of the largest value (5 is in row 2, counting from 0), not the value itself. loc then reads the city in that row.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;city&quot;: [&quot;Srinagar&quot;, &quot;Jammu&quot;, &quot;Srinagar&quot;, &quot;Leh&quot;],\n                   &quot;qty&quot;: [3, 1, 5, 2]})\nprint(df.sort_values(&quot;qty&quot;)[&quot;qty&quot;].tolist())</pre>",
+     "options": [
+      "[5, 3, 2, 1]",
+      "[3, 1, 5, 2]",
+      "[1, 3, 2, 5]",
+      "[1, 2, 3, 5]"
+     ],
+     "answer": 3,
+     "explain": "sort_values sorts from smallest to largest unless you write ascending=False.",
+     "level": "code"
+    },
+    {
+     "q": "What happens?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;city&quot;: [&quot;Srinagar&quot;, &quot;Jammu&quot;, &quot;Srinagar&quot;, &quot;Leh&quot;],\n                   &quot;qty&quot;: [3, 1, 5, 2]})\nprint(df[&quot;City&quot;])</pre>",
+     "options": [
+      "NameError",
+      "TypeError",
+      "It prints the city column",
+      "KeyError"
+     ],
+     "answer": 3,
+     "explain": "Column names are case-sensitive: the column is \"city\", not \"City\". A missing column name gives KeyError. Check df.columns.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;crop&quot;: [&quot;rice&quot;, &quot;wheat&quot;, &quot;rice&quot;, &quot;wheat&quot;, &quot;maize&quot;],\n                   &quot;t&quot;: [4, 3, 6, 5, 7]})\nprint(df.groupby(&quot;crop&quot;)[&quot;t&quot;].sum().tolist())</pre>",
+     "options": [
+      "[10, 8, 7, 3]",
+      "[10, 8, 7]",
+      "[8, 7, 10]",
+      "[7, 10, 8]"
+     ],
+     "answer": 3,
+     "explain": "groupby puts the groups in alphabetical order: maize (7), rice (4 + 6 = 10), wheat (3 + 5 = 8).",
+     "level": "code"
+    },
+    {
+     "q": "Which crop has the highest average? What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;crop&quot;: [&quot;rice&quot;, &quot;wheat&quot;, &quot;rice&quot;, &quot;wheat&quot;, &quot;maize&quot;],\n                   &quot;t&quot;: [4, 3, 6, 5, 7]})\ng = df.groupby(&quot;crop&quot;)[&quot;t&quot;].mean()\nprint(g.idxmax(), g.max())</pre>",
+     "options": [
+      "maize 7.0",
+      "rice 10",
+      "rice 5.0",
+      "wheat 4.0"
+     ],
+     "answer": 0,
+     "explain": "The means are maize 7.0, rice 5.0, wheat 4.0. rice has the highest total, but maize has the highest average: sum and mean answer different questions.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;crop&quot;: [&quot;rice&quot;, &quot;wheat&quot;, &quot;rice&quot;, &quot;wheat&quot;, &quot;maize&quot;],\n                   &quot;t&quot;: [4, 3, 6, 5, 7]})\nprint(df.groupby(&quot;crop&quot;)[&quot;t&quot;].count()[&quot;rice&quot;])</pre>",
+     "options": [
+      "10",
+      "5.0",
+      "2",
+      "1"
+     ],
+     "answer": 2,
+     "explain": "count() gives the number of rows in each group, not their total. rice appears in 2 rows.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;crop&quot;: [&quot;rice&quot;, &quot;wheat&quot;, &quot;rice&quot;, &quot;wheat&quot;, &quot;maize&quot;],\n                   &quot;t&quot;: [4, 3, 6, 5, 7]})\nr = df.groupby(&quot;crop&quot;)[&quot;t&quot;].agg([&quot;sum&quot;, &quot;mean&quot;])\nprint(r.shape)</pre>",
+     "options": [
+      "(3, 2)",
+      "(5, 2)",
+      "(2, 3)",
+      "(3, 1)"
+     ],
+     "answer": 0,
+     "explain": "agg makes one row per group (3 crops) and one column per summary (sum and mean).",
+     "level": "code"
+    },
+    {
+     "q": "You want to show how monthly rainfall changed from January to December. Which graph fits best?",
+     "options": [
+      "a line chart: ax.plot(months, rain)",
+      "a vertical line: ax.axvline(rain)",
+      "a sideways bar chart: ax.barh(months, rain)",
+      "a histogram: ax.hist(rain)"
+     ],
+     "answer": 0,
+     "explain": "Change over time is a line chart: the months stay in order and the line shows rises and falls.",
+     "level": "concept"
+    },
+    {
+     "q": "What does a histogram, ax.hist(values, bins=20), show?",
+     "options": [
+      "How a value changes over time",
+      "How the values of one column are spread: how many fall in each range",
+      "One bar for each category with its total",
+      "The relation between two columns"
+     ],
+     "answer": 1,
+     "explain": "A histogram cuts the range into bins and counts the values in each. It shows where most values lie and how far they spread.",
+     "level": "concept"
+    },
+    {
+     "q": "In Colab you ran plt.show() and then plt.savefig(\"rain.png\"). The saved picture is blank. Why?",
+     "options": [
+      "savefig needs dpi=300",
+      "plt.show() draws and closes the figure, so savefig saved a new empty one: save first, then show",
+      "The file name must end in .jpg",
+      "Colab cannot save pictures"
+     ],
+     "answer": 1,
+     "explain": "Always call savefig before plt.show(). After show() the finished figure is gone.",
+     "level": "concept"
+    },
+    {
+     "q": "What does dpi=200 in plt.savefig(\"fig.png\", dpi=200) set?",
+     "options": [
+      "The sharpness: dots per inch, so more dpi gives a sharper, larger file",
+      "The width of the figure in cm",
+      "The font size of the labels",
+      "The number of bars"
+     ],
+     "answer": 0,
+     "explain": "dpi = dots per inch. The figure size (figsize) stays the same; a higher dpi gives more pixels, so print and slides look sharp.",
+     "level": "concept"
+    },
+    {
+     "q": "to_csv() without a file name returns the text it would write. What is the first line?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;crop&quot;: [&quot;rice&quot;, &quot;wheat&quot;, &quot;rice&quot;, &quot;wheat&quot;, &quot;maize&quot;],\n                   &quot;t&quot;: [4, 3, 6, 5, 7]})\ntext = df.to_csv(index=False)\nprint(text.splitlines()[0])</pre>",
+     "options": [
+      "crop,t",
+      "0,rice,4",
+      ",crop,t",
+      "crop t"
+     ],
+     "answer": 0,
+     "explain": "With index=False the row numbers are not written, so the first line is just the column names.",
+     "level": "code"
+    },
+    {
+     "q": "The same table, but without index=False. What is the first line now?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;crop&quot;: [&quot;rice&quot;, &quot;wheat&quot;, &quot;rice&quot;, &quot;wheat&quot;, &quot;maize&quot;],\n                   &quot;t&quot;: [4, 3, 6, 5, 7]})\ntext = df.to_csv()\nprint(text.splitlines()[0])</pre>",
+     "options": [
+      "crop,t",
+      "index,crop,t",
+      ",crop,t",
+      "0,1,2"
+     ],
+     "answer": 2,
+     "explain": "By default to_csv also writes the row labels as an extra first column with no name. Read the file back and you get an unwanted 'Unnamed: 0' column, which is why we write index=False.",
+     "level": "code"
+    }
+   ]
   }
  }
 };
