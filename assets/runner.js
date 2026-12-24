@@ -18,9 +18,16 @@ if not hasattr(_hc, "HTTPSConnection"):
     class HTTPSConnection(_hc.HTTPConnection):
         pass
     _hc.HTTPSConnection = HTTPSConnection
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+try:                                     # a page without graphs (e.g. Day 4, pandas only) does not load matplotlib
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+except ImportError:
+    class _NoPlot:
+        show = staticmethod(lambda *a, **k: None)
+        get_fignums = staticmethod(lambda: [])
+        close = staticmethod(lambda *a, **k: None)
+    plt = _NoPlot()
 _NS = {}
 IN_BROWSER = True
 try:                                     # course data URLs -> the copies already loaded into this browser session

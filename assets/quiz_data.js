@@ -1159,7 +1159,7 @@ window.QUIZ = {
    ]
   },
   "s04": {
-   "title": "Day 4 · pandas and Matplotlib",
+   "title": "Day 4 · pandas",
    "page": "s04.html",
    "questions": [
     {
@@ -1451,52 +1451,52 @@ window.QUIZ = {
      "level": "code"
     },
     {
-     "q": "You want to show how monthly rainfall changed from January to December. Which graph fits best?",
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;district&quot;: [&quot;Anantnag&quot;, &quot;Baramulla&quot;, &quot;Anantnag&quot;, &quot;Pulwama&quot;, &quot;Anantnag&quot;],\n                   &quot;crop&quot;: [&quot;apple&quot;, &quot;rice&quot;, &quot;rice&quot;, &quot;apple&quot;, &quot;apple&quot;],\n                   &quot;t&quot;: [12, 4, 5, 10, 14]})\nprint(df[&quot;crop&quot;].value_counts(normalize=True).iloc[0])</pre>",
      "options": [
-      "a line chart: ax.plot(months, rain)",
-      "a vertical line: ax.axvline(rain)",
-      "a sideways bar chart: ax.barh(months, rain)",
-      "a histogram: ax.hist(rain)"
+      "0.6",
+      "0.2",
+      "60",
+      "3"
      ],
      "answer": 0,
-     "explain": "Change over time is a line chart: the months stay in order and the line shows rises and falls.",
-     "level": "concept"
+     "explain": "normalize=True turns counts into shares: apple is in 3 of the 5 rows, 3 / 5 = 0.6. The shares of all crops add up to 1.",
+     "level": "code"
     },
     {
-     "q": "What does a histogram, ax.hist(values, bins=20), show?",
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;district&quot;: [&quot;Anantnag&quot;, &quot;Baramulla&quot;, &quot;Anantnag&quot;, &quot;Pulwama&quot;, &quot;Anantnag&quot;],\n                   &quot;crop&quot;: [&quot;apple&quot;, &quot;rice&quot;, &quot;rice&quot;, &quot;apple&quot;, &quot;apple&quot;],\n                   &quot;t&quot;: [12, 4, 5, 10, 14]})\nprint(len(df.groupby([&quot;district&quot;, &quot;crop&quot;])[&quot;t&quot;].sum()))</pre>",
      "options": [
-      "How a value changes over time",
-      "How the values of one column are spread: how many fall in each range",
-      "One bar for each category with its total",
-      "The relation between two columns"
+      "6",
+      "4",
+      "5",
+      "3"
      ],
      "answer": 1,
-     "explain": "A histogram cuts the range into bins and counts the values in each. It shows where most values lie and how far they spread.",
-     "level": "concept"
+     "explain": "Grouping by two columns gives one row for every pair that occurs: (Anantnag, apple), (Anantnag, rice), (Baramulla, rice), (Pulwama, apple). The two Anantnag apple rows join into one group.",
+     "level": "code"
     },
     {
-     "q": "In Colab you ran plt.show() and then plt.savefig(\"rain.png\"). The saved picture is blank. Why?",
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;district&quot;: [&quot;Anantnag&quot;, &quot;Baramulla&quot;, &quot;Anantnag&quot;, &quot;Pulwama&quot;, &quot;Anantnag&quot;],\n                   &quot;crop&quot;: [&quot;apple&quot;, &quot;rice&quot;, &quot;rice&quot;, &quot;apple&quot;, &quot;apple&quot;],\n                   &quot;t&quot;: [12, 4, 5, 10, 14]})\nct = pd.crosstab(df[&quot;district&quot;], df[&quot;crop&quot;])\nprint(ct.loc[&quot;Baramulla&quot;, &quot;apple&quot;])</pre>",
      "options": [
-      "savefig needs dpi=300",
-      "plt.show() draws and closes the figure, so savefig saved a new empty one: save first, then show",
-      "The file name must end in .jpg",
-      "Colab cannot save pictures"
+      "KeyError",
+      "0",
+      "nan",
+      "1"
      ],
      "answer": 1,
-     "explain": "Always call savefig before plt.show(). After show() the finished figure is gone.",
-     "level": "concept"
+     "explain": "crosstab counts the rows for every pair of district (down) and crop (across). Baramulla has no apple row, so its cell is 0, not blank.",
+     "level": "code"
     },
     {
-     "q": "What does dpi=200 in plt.savefig(\"fig.png\", dpi=200) set?",
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;district&quot;: [&quot;Anantnag&quot;, &quot;Baramulla&quot;, &quot;Anantnag&quot;, &quot;Pulwama&quot;, &quot;Anantnag&quot;],\n                   &quot;crop&quot;: [&quot;apple&quot;, &quot;rice&quot;, &quot;rice&quot;, &quot;apple&quot;, &quot;apple&quot;],\n                   &quot;t&quot;: [12, 4, 5, 10, 14]})\npt = df.pivot_table(index=&quot;district&quot;, columns=&quot;crop&quot;, values=&quot;t&quot;, aggfunc=&quot;mean&quot;)\nprint(pt.loc[&quot;Anantnag&quot;, &quot;apple&quot;])</pre>",
      "options": [
-      "The sharpness: dots per inch, so more dpi gives a sharper, larger file",
-      "The width of the figure in cm",
-      "The font size of the labels",
-      "The number of bars"
+      "13.0",
+      "26",
+      "2",
+      "12"
      ],
      "answer": 0,
-     "explain": "dpi = dots per inch. The figure size (figsize) stays the same; a higher dpi gives more pixels, so print and slides look sharp.",
-     "level": "concept"
+     "explain": "pivot_table takes the mean of t for each pair: the Anantnag apple rows are 12 and 14, so (12 + 14) / 2 = 13.0. 26 would be aggfunc=\"sum\", and 2 is the count.",
+     "level": "code"
     },
     {
      "q": "to_csv() without a file name returns the text it would write. What is the first line?<pre class='qz-code'>import pandas as pd\ndf = pd.DataFrame({&quot;crop&quot;: [&quot;rice&quot;, &quot;wheat&quot;, &quot;rice&quot;, &quot;wheat&quot;, &quot;maize&quot;],\n                   &quot;t&quot;: [4, 3, 6, 5, 7]})\ntext = df.to_csv(index=False)\nprint(text.splitlines()[0])</pre>",
