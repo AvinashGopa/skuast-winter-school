@@ -1523,6 +1523,372 @@ window.QUIZ = {
      "level": "code"
     }
    ]
+  },
+  "s05": {
+   "title": "Day 5 · Descriptive statistics and EDA",
+   "page": "s05.html",
+   "questions": [
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([2, 3, 3, 4, 18])\nprint(s.mean(), s.median())</pre>",
+     "options": [
+      "6.0 3.0",
+      "6.0 6.0",
+      "3.0 3.0",
+      "3.0 6.0"
+     ],
+     "answer": 0,
+     "explain": "The mean adds all values and divides by 5: 30 / 5 = 6.0. The median is the middle value of the sorted list: 3.0. One large value (18) pulls the mean up but hardly moves the median.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([&quot;Tall&quot;, &quot;Dwarf&quot;, &quot;Tall&quot;, &quot;Medium&quot;])\nprint(s.mode()[0])</pre>",
+     "options": [
+      "Tall",
+      "2",
+      "Dwarf",
+      "Medium"
+     ],
+     "answer": 0,
+     "explain": "The mode is the most frequent value. Tall appears twice. The mode is the only centre that works for categories.",
+     "level": "code"
+    },
+    {
+     "q": "Rainfall data has a few very heavy cloudburst days. Which pair should you report for a typical day?",
+     "options": [
+      "mode with range",
+      "mean with range",
+      "median with IQR",
+      "mean with SD"
+     ],
+     "answer": 2,
+     "explain": "The median and IQR are robust: a few extreme values barely move them. Report the mean with SD only for roughly symmetric data.",
+     "level": "concept"
+    },
+    {
+     "q": "A population grows 2 times in year 1 and 8 times in year 2. The average growth factor is the geometric mean. What is the output?<pre class='qz-code'>from scipy import stats\nprint(round(stats.gmean([2, 8]), 2))</pre>",
+     "options": [
+      "3.2",
+      "4.0",
+      "5.0",
+      "16.0"
+     ],
+     "answer": 1,
+     "explain": "Geometric mean = (2 x 8)^(1/2) = 4.0. For growth rates and ratios, the arithmetic mean (5.0) overstates the average change.",
+     "level": "code"
+    },
+    {
+     "q": "A tractor ploughs one field at 4 ha/h and an equal field at 6 ha/h. The average rate is the harmonic mean. What is the output?<pre class='qz-code'>from scipy import stats\nprint(round(stats.hmean([4, 6]), 2))</pre>",
+     "options": [
+      "4.9",
+      "10.0",
+      "4.8",
+      "5.0"
+     ],
+     "answer": 2,
+     "explain": "Harmonic mean = 2 / (1/4 + 1/6) = 4.8. It is the right average for rates over equal amounts of work; the slower field takes longer, so it pulls the average down.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([12, 7, 15, 9])\nprint(s.max() - s.min())</pre>",
+     "options": [
+      "7",
+      "10.75",
+      "15",
+      "8"
+     ],
+     "answer": 3,
+     "explain": "Range = max - min = 15 - 7 = 8. It uses only two values, so one extreme value changes it completely.",
+     "level": "code"
+    },
+    {
+     "q": "pandas divides by n - 1 for the sample variance. What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([2, 4, 6])\nprint(s.var())</pre>",
+     "options": [
+      "2.0",
+      "2.6666666666666665",
+      "4.0",
+      "8.0"
+     ],
+     "answer": 2,
+     "explain": "Mean = 4. Squared deviations: 4 + 0 + 4 = 8. Divided by n - 1 = 2 gives 4.0. Variance is in squared units.",
+     "level": "code"
+    },
+    {
+     "q": "Two varieties have mean yields of 50 and 25 q/ha and the same SD of 5 q/ha. Which is relatively more variable?",
+     "options": [
+      "both equally: the SD is the same",
+      "the 50 q/ha variety: it has the bigger mean",
+      "the 25 q/ha variety: CV 20 % against 10 %",
+      "it cannot be compared without the range"
+     ],
+     "answer": 2,
+     "explain": "CV = SD / mean x 100 removes the scale: 5/50 = 10 % and 5/25 = 20 %. Use CV to compare variability between means of different size.",
+     "level": "concept"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([40, 50, 60])\nprint(round(s.std() / s.mean() * 100, 1))</pre>",
+     "options": [
+      "10.0",
+      "20.0",
+      "16.33",
+      "0.2"
+     ],
+     "answer": 1,
+     "explain": "SD = 10 (sample SD of 40, 50, 60) and mean = 50, so CV = 10 / 50 x 100 = 20.0 %.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([1, 2, 3, 4, 5, 6, 7, 8, 9])\nprint(s.quantile(0.75) - s.quantile(0.25))</pre>",
+     "options": [
+      "2.0",
+      "8",
+      "4.0",
+      "5.0"
+     ],
+     "answer": 2,
+     "explain": "Q1 = 3 and Q3 = 7, so IQR = Q3 - Q1 = 4.0: the spread of the middle 50 % of the values.",
+     "level": "code"
+    },
+    {
+     "q": "A sample of n = 9 plants has SD = 6 cm. What is the standard error of the mean?<pre class='qz-code'>sd, n = 6, 9\nprint(sd / n ** 0.5)</pre>",
+     "options": [
+      "2.0",
+      "6.0",
+      "18.0",
+      "0.67"
+     ],
+     "answer": 0,
+     "explain": "SE = SD / sqrt(n) = 6 / 3 = 2.0 cm. SE tells how precise the sample mean is; SD tells how much single plants vary.",
+     "level": "code"
+    },
+    {
+     "q": "A histogram of farm incomes has a long tail to the right. Which is true?",
+     "options": [
+      "skewness is negative and the mean is below the median",
+      "skewness is 0 because the data are normal",
+      "skewness is positive and the mean is usually above the median",
+      "kurtosis is negative, so there are no extreme values"
+     ],
+     "answer": 2,
+     "explain": "A longer right tail means positive skewness. The few large values pull the mean above the median (a rule of thumb, not a law).",
+     "level": "concept"
+    },
+    {
+     "q": "Excess kurtosis of a variable is +2.5. What does this mean?",
+     "options": [
+      "the data are perfectly symmetric",
+      "the right tail is longer than the left",
+      "the variance is 2.5",
+      "heavier tails than a normal distribution: more extreme values"
+     ],
+     "answer": 3,
+     "explain": "Kurtosis is about tail heaviness. Excess kurtosis above 0 means more values far from the centre than a normal distribution would give. Asymmetry is skewness, not kurtosis.",
+     "level": "concept"
+    },
+    {
+     "q": "You count the number of aphids per yellow sticky trap. Which distribution fits such counts, with mean = variance?",
+     "options": [
+      "Poisson",
+      "Exponential",
+      "Binomial",
+      "Normal"
+     ],
+     "answer": 0,
+     "explain": "Counts of events per unit (insects per trap, lesions per leaf) follow the Poisson; its mean and variance are both lambda. Binomial is successes out of a fixed n (germinated out of 50).",
+     "level": "concept"
+    },
+    {
+     "q": "A Shapiro-Wilk test on leaf length gives p = 0.31. What do you conclude at the 5 % level?",
+     "options": [
+      "the data are proven to be normal",
+      "there are outliers in the data",
+      "the data depart from normality",
+      "no evidence against normality"
+     ],
+     "answer": 3,
+     "explain": "p > 0.05: no evidence against normality. A test never proves normality; check the Q-Q plot as well.",
+     "level": "concept"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([5, None, 7, None, 9])\nprint(s.isnull().mean() * 100)</pre>",
+     "options": [
+      "2",
+      "60.0",
+      "0.4",
+      "40.0"
+     ],
+     "answer": 3,
+     "explain": "isnull() marks the 2 blanks as True; mean() of True/False gives the share 2/5 = 0.4; x 100 = 40.0 % missing.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\ns = pd.Series([3, None, 5, 100])\nprint(s.fillna(s.median()).tolist())</pre>",
+     "options": [
+      "[3.0, 5.0, 5.0, 100.0]",
+      "[3.0, nan, 5.0, 100.0]",
+      "[3.0, 36.0, 5.0, 100.0]",
+      "[3.0, 0.0, 5.0, 100.0]"
+     ],
+     "answer": 0,
+     "explain": "The median of 3, 5 and 100 is 5.0, and fillna puts it in the blank. The mean (36) would be pulled up by the 100: that is why the median is preferred for filling.",
+     "level": "code"
+    },
+    {
+     "q": "In a yield survey, farmers with very poor harvests did not report their yield. What kind of missingness is this?",
+     "options": [
+      "MAR: missing at random",
+      "MNAR: missing not at random",
+      "not missing data at all",
+      "MCAR: missing completely at random"
+     ],
+     "answer": 1,
+     "explain": "The value is missing because of the unrecorded value itself (a low yield). Filling with the median would bias the mean upwards.",
+     "level": "concept"
+    },
+    {
+     "q": "A few soil samples were lost because the courier van broke down, unrelated to the soil. What kind of missingness is this?",
+     "options": [
+      "MCAR: missing completely at random",
+      "MAR: missing at random",
+      "systematic error",
+      "MNAR: missing not at random"
+     ],
+     "answer": 0,
+     "explain": "The loss has nothing to do with any recorded or unrecorded value, so it is missing completely at random. Deleting these rows loses data but does not bias the results.",
+     "level": "concept"
+    },
+    {
+     "q": "Using the IQR rule (fences at Q1 - 1.5 IQR and Q3 + 1.5 IQR), which values are flagged?<pre class='qz-code'>import pandas as pd\ns = pd.Series([10, 12, 13, 14, 15, 16, 40])\nQ1, Q3 = s.quantile(0.25), s.quantile(0.75)\nIQR = Q3 - Q1\nlow, high = Q1 - 1.5 * IQR, Q3 + 1.5 * IQR\nprint(s[(s &lt; low) | (s &gt; high)].tolist())</pre>",
+     "options": [
+      "[16, 40]",
+      "[]",
+      "[10, 40]",
+      "[40]"
+     ],
+     "answer": 3,
+     "explain": "Q1 = 12.5, Q3 = 15.5, IQR = 3. The fences are 8.0 and 20.0, so only 40 lies outside.",
+     "level": "code"
+    },
+    {
+     "q": "What is the z-score of the value 9?<pre class='qz-code'>import pandas as pd\ns = pd.Series([3, 5, 7])\nz = (9 - s.mean()) / s.std()\nprint(z)</pre>",
+     "options": [
+      "9.0",
+      "1.0",
+      "3.0",
+      "2.0"
+     ],
+     "answer": 3,
+     "explain": "z = (x - mean) / SD = (9 - 5) / 2 = 2.0. The rule flags |z| > 3, so 9 is not flagged here.",
+     "level": "code"
+    },
+    {
+     "q": "In a small sample, one extreme value has z = 2.6, so the z-score rule misses it, but the IQR rule flags it. Why?",
+     "options": [
+      "the IQR rule always flags more values",
+      "the value must be a typing mistake",
+      "the extreme value inflates the mean and SD, which hides it (masking)",
+      "the z-score rule only works for counts"
+     ],
+     "answer": 2,
+     "explain": "The mean and SD include the outlier itself, so it makes its own z smaller. The IQR and the median-based (modified z) rules are robust to this.",
+     "level": "concept"
+    },
+    {
+     "q": "A plant height of 310 cm is flagged in a wheat trial. What should you do first?",
+     "options": [
+      "keep it and say nothing",
+      "replace it with the mean straight away",
+      "check the field book, units and data entry before changing anything",
+      "delete the row: it spoils the analysis"
+     ],
+     "answer": 2,
+     "explain": "Investigate first. Correct it only if a recording error is confirmed; keep genuine extremes. Never delete a value only because it is inconvenient, and report the analysis with and without it.",
+     "level": "concept"
+    },
+    {
+     "q": "The true weight is 250 g and the balance reads 245 g. What is the percentage error?<pre class='qz-code'>true, measured = 250, 245\nprint(abs(measured - true) / true * 100)</pre>",
+     "options": [
+      "5",
+      "98.0",
+      "0.02",
+      "2.0"
+     ],
+     "answer": 3,
+     "explain": "Absolute error = |245 - 250| = 5 g; relative error = 5 / 250 = 0.02; percentage error = 0.02 x 100 = 2.0 %.",
+     "level": "code"
+    },
+    {
+     "q": "A balance was not set to zero and reads 3 g too high every time. What kind of error is this, and does replication remove it?",
+     "options": [
+      "systematic error; replication does not remove it",
+      "random error; replication removes it",
+      "random error; replication does not remove it",
+      "gross error; replication removes it"
+     ],
+     "answer": 0,
+     "explain": "A consistent shift in one direction is systematic error (bias). Averaging many readings keeps the same 3 g shift: fix it by calibrating. Replication reduces random error.",
+     "level": "concept"
+    },
+    {
+     "q": "A Type I error is:",
+     "options": [
+      "an error that always goes in one direction",
+      "not rejecting H0 when H0 is false",
+      "rejecting H0 when H0 is true",
+      "a mistake in typing a value"
+     ],
+     "answer": 2,
+     "explain": "Type I (probability alpha) = a false alarm: declaring an effect that is not there. Type II (beta) = missing a real effect.",
+     "level": "concept"
+    },
+    {
+     "q": "You want to compare the spread of yield across three varieties, showing the median, quartiles and outliers. Which chart fits?",
+     "options": [
+      "a count plot of the varieties",
+      "a pie chart of the varieties",
+      "a line plot of yield against plot number",
+      "a box plot: sns.boxplot(data=df, x=&quot;variety&quot;, y=&quot;yield&quot;)"
+     ],
+     "answer": 3,
+     "explain": "Comparing groups is a box, violin or strip plot. The box shows the median, the IQR (box) and outliers (points).",
+     "level": "concept"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import matplotlib\nmatplotlib.use(&quot;Agg&quot;)\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots(2, 3)\nprint(ax.shape)</pre>",
+     "options": [
+      "2",
+      "(3, 2)",
+      "(2, 3)",
+      "6"
+     ],
+     "answer": 2,
+     "explain": "plt.subplots(2, 3) makes one figure (the canvas) with 2 rows x 3 columns of Axes (plots); ax is a 2 x 3 array, and ax[0, 1] is the second plot in the first row.",
+     "level": "code"
+    },
+    {
+     "q": "What is the output?<pre class='qz-code'>import pandas as pd\nx = pd.Series([1, 2, 3, 4])\ny = pd.Series([10, 8, 6, 4])\nprint(round(x.corr(y), 2))</pre>",
+     "options": [
+      "1.0",
+      "0.0",
+      "-0.5",
+      "-1.0"
+     ],
+     "answer": 3,
+     "explain": "y falls by exactly 2 every time x rises by 1: a perfect straight-line, downward relation, so Pearson r = -1.0.",
+     "level": "code"
+    },
+    {
+     "q": "Four data sets have almost the same mean, SD and correlation, yet their scatter plots look completely different (Anscombe 1973). What is the lesson?",
+     "options": [
+      "use a pie chart instead of numbers",
+      "always plot the data before trusting summary numbers",
+      "correlation proves causation when it is high",
+      "the mean is wrong for small samples"
+     ],
+     "answer": 1,
+     "explain": "Summary statistics can hide curves, outliers and clusters. Look before you model: plot first.",
+     "level": "concept"
+    }
+   ]
   }
  }
 };
